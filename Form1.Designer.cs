@@ -269,6 +269,7 @@
             // panelEnTete
             // 
             panelEnTete.BackColor = SystemColors.ControlDarkDark;
+            panelEnTete.BorderStyle = BorderStyle.Fixed3D;
             panelEnTete.Controls.Add(lblTitreApplication);
             panelEnTete.Dock = DockStyle.Top;
             panelEnTete.Location = new Point(300, 0);
@@ -278,14 +279,13 @@
             // 
             // lblTitreApplication
             // 
-            lblTitreApplication.AutoSize = true;
             lblTitreApplication.BackColor = SystemColors.ControlDarkDark;
-            lblTitreApplication.BorderStyle = BorderStyle.Fixed3D;
+            lblTitreApplication.Dock = DockStyle.Fill;
             lblTitreApplication.Font = new Font("Goudy Stout", 21.75F);
             lblTitreApplication.ForeColor = SystemColors.ControlLightLight;
-            lblTitreApplication.Location = new Point(0, 36);
+            lblTitreApplication.Location = new Point(0, 0);
             lblTitreApplication.Name = "lblTitreApplication";
-            lblTitreApplication.Size = new Size(401, 42);
+            lblTitreApplication.Size = new Size(1042, 108);
             lblTitreApplication.TabIndex = 0;
             lblTitreApplication.Text = "SGBD - Joseph";
             lblTitreApplication.TextAlign = ContentAlignment.MiddleCenter;
@@ -305,7 +305,6 @@
             panelContenu.ResumeLayout(false);
             panelContenu.PerformLayout();
             panelEnTete.ResumeLayout(false);
-            panelEnTete.PerformLayout();
             ResumeLayout(false);
         }
 
