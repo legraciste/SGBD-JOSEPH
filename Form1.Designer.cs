@@ -39,6 +39,7 @@
             btnDepartements = new Button();
             panelContenu = new Panel();
             panelProjetsUnEmploye = new Panel();
+            label1 = new Label();
             panelDepartements = new Panel();
             panelProjets = new Panel();
             panelEmployesProjets = new Panel();
@@ -79,6 +80,7 @@
             btnEmployes.TabIndex = 0;
             btnEmployes.Text = "Employés";
             btnEmployes.UseVisualStyleBackColor = true;
+            btnEmployes.Click += btnEmployes_Click;
             // 
             // lblMenu
             // 
@@ -102,6 +104,7 @@
             btnEmployesProjets.TabIndex = 8;
             btnEmployesProjets.Text = "Employés_Projets";
             btnEmployesProjets.UseVisualStyleBackColor = true;
+            btnEmployesProjets.Click += btnEmployesProjets_Click;
             // 
             // btnProjetsEmploye
             // 
@@ -113,6 +116,7 @@
             btnProjetsEmploye.TabIndex = 7;
             btnProjetsEmploye.Text = "Projets d'un employé";
             btnProjetsEmploye.UseVisualStyleBackColor = true;
+            btnProjetsEmploye.Click += btnProjetsEmploye_Click;
             // 
             // btnEmployesParProjet
             // 
@@ -124,6 +128,7 @@
             btnEmployesParProjet.TabIndex = 5;
             btnEmployesParProjet.Text = "Employes par projets";
             btnEmployesParProjet.UseVisualStyleBackColor = true;
+            btnEmployesParProjet.Click += btnEmployesParProjet_Click;
             // 
             // btnEmployesParDepartement
             // 
@@ -135,6 +140,7 @@
             btnEmployesParDepartement.TabIndex = 3;
             btnEmployesParDepartement.Text = "Employés par Départements";
             btnEmployesParDepartement.UseVisualStyleBackColor = true;
+            btnEmployesParDepartement.Click += btnEmployesParDepartement_Click;
             // 
             // btnProjets
             // 
@@ -146,6 +152,7 @@
             btnProjets.TabIndex = 2;
             btnProjets.Text = "Projets";
             btnProjets.UseVisualStyleBackColor = true;
+            btnProjets.Click += btnProjets_Click;
             // 
             // btnDepartements
             // 
@@ -157,11 +164,13 @@
             btnDepartements.TabIndex = 1;
             btnDepartements.Text = "Départements";
             btnDepartements.UseVisualStyleBackColor = true;
+            btnDepartements.Click += btnDepartements_Click;
             // 
             // panelContenu
             // 
             panelContenu.BackColor = SystemColors.ControlLightLight;
             panelContenu.BorderStyle = BorderStyle.Fixed3D;
+            panelContenu.Controls.Add(label1);
             panelContenu.Controls.Add(panelProjetsUnEmploye);
             panelContenu.Controls.Add(panelDepartements);
             panelContenu.Controls.Add(panelProjets);
@@ -185,6 +194,17 @@
             panelProjetsUnEmploye.Size = new Size(1042, 865);
             panelProjetsUnEmploye.TabIndex = 1;
             panelProjetsUnEmploye.Visible = false;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.ForeColor = SystemColors.ControlDarkDark;
+            label1.Location = new Point(367, 312);
+            label1.Name = "label1";
+            label1.Size = new Size(78, 32);
+            label1.TabIndex = 0;
+            label1.Text = "label1";
             // 
             // panelDepartements
             // 
@@ -232,7 +252,7 @@
             panelEmployesParProjets.ForeColor = SystemColors.ControlText;
             panelEmployesParProjets.Location = new Point(0, 0);
             panelEmployesParProjets.Name = "panelEmployesParProjets";
-            panelEmployesParProjets.Size = new Size(1022, 711);
+            panelEmployesParProjets.Size = new Size(1046, 869);
             panelEmployesParProjets.TabIndex = 1;
             panelEmployesParProjets.Visible = false;
             // 
@@ -283,6 +303,7 @@
             panelMenu.ResumeLayout(false);
             panelMenu.PerformLayout();
             panelContenu.ResumeLayout(false);
+            panelContenu.PerformLayout();
             panelEnTete.ResumeLayout(false);
             panelEnTete.PerformLayout();
             ResumeLayout(false);
@@ -309,5 +330,6 @@
         private Panel panelProjets;
         private Panel panelDepartements;
         private Panel panelProjetsUnEmploye;
+        private Label label1;
     }
 }
