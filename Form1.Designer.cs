@@ -37,6 +37,7 @@
             btnDepartements = new Button();
             btnEmployes = new Button();
             panel2 = new Panel();
+            btnProjetEmploye = new Button();
             panel1.SuspendLayout();
             panel3.SuspendLayout();
             SuspendLayout();
@@ -45,6 +46,7 @@
             // 
             panel1.BackColor = SystemColors.ControlDarkDark;
             panel1.BorderStyle = BorderStyle.Fixed3D;
+            panel1.Controls.Add(btnProjetEmploye);
             panel1.Controls.Add(panel3);
             panel1.Controls.Add(btnEmployesProjets);
             panel1.Controls.Add(btnEmployesDepartements);
@@ -53,7 +55,7 @@
             panel1.Controls.Add(btnEmployes);
             panel1.Location = new Point(12, 12);
             panel1.Name = "panel1";
-            panel1.Size = new Size(304, 570);
+            panel1.Size = new Size(304, 629);
             panel1.TabIndex = 0;
             // 
             // panel3
@@ -138,14 +140,25 @@
             panel2.BorderStyle = BorderStyle.Fixed3D;
             panel2.Location = new Point(325, 12);
             panel2.Name = "panel2";
-            panel2.Size = new Size(812, 570);
+            panel2.Size = new Size(812, 629);
             panel2.TabIndex = 1;
+            // 
+            // btnProjetEmploye
+            // 
+            btnProjetEmploye.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnProjetEmploye.ForeColor = SystemColors.ControlDarkDark;
+            btnProjetEmploye.Location = new Point(29, 536);
+            btnProjetEmploye.Name = "btnProjetEmploye";
+            btnProjetEmploye.Size = new Size(239, 48);
+            btnProjetEmploye.TabIndex = 7;
+            btnProjetEmploye.Text = "Projet d'un employé";
+            btnProjetEmploye.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1146, 594);
+            ClientSize = new Size(1146, 651);
             Controls.Add(panel2);
             Controls.Add(panel1);
             Name = "Form1";
@@ -167,5 +180,6 @@
         private Button btnEmployesDepartements;
         private Button btnEmployesProjets;
         private Panel panel3;
+        private Button btnProjetEmploye;
     }
 }
