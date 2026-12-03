@@ -1,64 +1,265 @@
 namespace SGBDJOSEPH
 {
-    public partial class Form1 : Form
-    {
-        public Form1()
-        {
-            InitializeComponent();
-            panelControlesCommuns.Visible = false;
+	public partial class Form1 : Form
+	{
+		// Page actuellement affichée (null = accueil)
+		private Panel? pageActive = null;
+
+		public Form1()
+		{
+			InitializeComponent();
 		}
 
-        public void AfficherPanel(Panel panel)
-        {
-			panelControlesCommuns.Visible = true;
+		// Navigation
 
+		public void AfficherPanel(Panel panel)
+		{
 			panelDepartements.Visible = false;
-            panelEmployes.Visible = false;
-            panelEmployesParDepartement.Visible = false;
-            panelEmployesParProjets.Visible = false;
-            panelEmployesProjets.Visible = false;
-            panelProjets.Visible = false;
-            panelProjetsUnEmploye.Visible = false;
+			panelEmployes.Visible = false;
+			panelEmployesParDepartement.Visible = false;
+			panelEmployesParProjets.Visible = false;
+			panelEmployesProjets.Visible = false;
+			panelProjets.Visible = false;
+			panelProjetsUnEmploye.Visible = false;
+			panelRoles.Visible = false;
 
-            panel.Visible = true;
-            panel.BringToFront();
-
-            dgvDonneesRecuperees.BringToFront();
+			panel.Visible = true;
+			panel.BringToFront();
+			pageActive = panel;
 		}
 
-        private void btnEmployes_Click(object sender, EventArgs e)
-        {
-            AfficherPanel(panelEmployes);
-        }
-
-        private void btnDepartements_Click(object sender, EventArgs e)
-        {
-            AfficherPanel(panelDepartements);
-        }
-
-        private void btnProjets_Click(object sender, EventArgs e)
-        {
-            AfficherPanel(panelProjets);
-        }
-
-        private void btnEmployesProjets_Click(object sender, EventArgs e)
-        {
-            AfficherPanel(panelEmployesProjets);
-        }
-
-        private void btnEmployesParDepartement_Click(object sender, EventArgs e)
-        {
-            AfficherPanel(panelEmployesParDepartement);
-        }
-
-        private void btnEmployesParProjet_Click(object sender, EventArgs e)
-        {
-            AfficherPanel(panelEmployesParProjets);
-        }
-
-        private void btnProjetsEmploye_Click(object sender, EventArgs e)
-        {
-            AfficherPanel(panelProjetsUnEmploye);
+		private void btnEmployes_Click(object sender, EventArgs e)
+		{
+			AfficherPanel(panelEmployes);
+			// TODO : ChargerEmployes();
 		}
-    }
+
+		private void btnDepartements_Click(object sender, EventArgs e)
+		{
+			AfficherPanel(panelDepartements);
+			// TODO : ChargerDepartements();
+		}
+
+		private void btnProjets_Click(object sender, EventArgs e)
+		{
+			AfficherPanel(panelProjets);
+			// TODO : ChargerProjets();
+		}
+
+		private void btnRoles_Click(object sender, EventArgs e)
+		{
+			AfficherPanel(panelRoles);
+			// TODO : ChargerRoles();
+		}
+
+		private void btnEmployesProjets_Click(object sender, EventArgs e)
+		{
+			AfficherPanel(panelEmployesProjets);
+			// TODO : ChargerEmployesProjets();
+		}
+
+		private void btnEmployesParDepartement_Click(object sender, EventArgs e)
+		{
+			AfficherPanel(panelEmployesParDepartement);
+			// TODO : remplir cboFiltreDepartement et cboDepartementCible
+		}
+
+		private void btnEmployesParProjet_Click(object sender, EventArgs e)
+		{
+			AfficherPanel(panelEmployesParProjets);
+			// TODO : remplir cboFiltreProjet
+		}
+
+		private void btnProjetsEmploye_Click(object sender, EventArgs e)
+		{
+			AfficherPanel(panelProjetsUnEmploye);
+			// TODO : remplir cboFiltreEmploye
+		}
+
+		// Pages de tables (Employés, Départements, Projets, Employés_Projets)
+		// Les boutons des 4 pages partagent ces méthodes : on regarde pageActive.
+
+		private void txtRecherche_TextChanged(object sender, EventArgs e)
+		{
+			string texte = ((RichTextBox)sender).Text;
+			// TODO : filtrer la grille de pageActive avec "texte"
+		}
+
+		private void btnAjouter_Click(object sender, EventArgs e)
+		{
+			if (pageActive == panelRoles)
+			{
+				// TODO : vider gpRole
+			}
+
+			if (pageActive == panelEmployes)
+			{
+				// TODO : vider gpEmploye pour un nouvel employé
+			}
+			else if (pageActive == panelDepartements)
+			{
+				// TODO : vider gpDepartement
+			}
+			else if (pageActive == panelProjets)
+			{
+				// TODO : vider gpProjet
+			}
+			else if (pageActive == panelEmployesProjets)
+			{
+				// Nouvelle affectation : on peut choisir l'employé et le projet
+				cboEmployeAffectation.Enabled = true;
+				cboProjetAffectation.Enabled = true;
+				// TODO : vider gpEmployeProjet
+			}
+		}
+
+		private void btnSupprimer_Click(object sender, EventArgs e)
+		{
+			var reponse = MessageBox.Show("Supprimer l'enregistrement sélectionné ?", "Confirmation",
+										  MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+			if (reponse != DialogResult.Yes)
+				return;
+
+			if (pageActive == panelRoles)
+			{
+				// TODO : supprimer le rôle sélectionné dans dgvRoles
+				// (refusé par la base s'il est encore utilisé dans employes_projets)
+			}
+
+			if (pageActive == panelEmployes)
+			{
+				// TODO : supprimer l'employé sélectionné dans dgvDonneesRecuperees
+			}
+			else if (pageActive == panelDepartements)
+			{
+				// TODO : supprimer le département sélectionné dans dgvDepartements
+			}
+			else if (pageActive == panelProjets)
+			{
+				// TODO : supprimer le projet sélectionné dans dgvProjets
+			}
+			else if (pageActive == panelEmployesProjets)
+			{
+				// TODO : supprimer l'affectation sélectionnée dans dgvEmployesProjets
+			}
+		}
+
+		private void btnRafraichir_Click(object sender, EventArgs e)
+		{
+			// TODO : recharger la table de pageActive
+		}
+
+		private void dgvTable_SelectionChanged(object sender, EventArgs e)
+		{
+			var grille = (DataGridView)sender;
+			if (grille.CurrentRow == null)
+				return;
+
+			// TODO : remplir la fiche de pageActive avec grille.CurrentRow
+
+			if (pageActive == panelEmployesProjets)
+			{
+				// La clé de employes_projets est (id_employe, id_projet) :
+				// pour une affectation existante, seul le rôle peut être modifié.
+				cboEmployeAffectation.Enabled = false;
+				cboProjetAffectation.Enabled = false;
+			}
+		}
+
+		private void btnEnregistrer_Click(object sender, EventArgs e)
+		{
+			if (pageActive == panelRoles)
+			{
+				// TODO : ajouter ou modifier un rôle
+			}
+
+			if (pageActive == panelEmployes)
+			{
+				// TODO : ajouter ou modifier un employé (rtbPrenom, rtbNom, ...)
+			}
+			else if (pageActive == panelDepartements)
+			{
+				// TODO : ajouter ou modifier un département
+			}
+			else if (pageActive == panelProjets)
+			{
+				// TODO : ajouter ou modifier un projet
+			}
+			else if (pageActive == panelEmployesProjets)
+			{
+				if (cboEmployeAffectation.Enabled)
+				{
+					// Ajout : un employé ne peut avoir qu'un seul rôle par projet.
+					// TODO : si le couple (employé, projet) existe déjà dans employes_projets,
+					// afficher un message et ne pas ajouter :
+					// MessageBox.Show("Cet employé est déjà affecté à ce projet. Modifiez son rôle.");
+				}
+				else
+				{
+					// Modification : changer seulement id_role de l'affectation sélectionnée
+				}
+			}
+		}
+
+		private void btnAnnuler_Click(object sender, EventArgs e)
+		{
+			// TODO : recharger la fiche à partir de la ligne sélectionnée
+		}
+
+		// Pagination (partagée par les 4 pages)
+
+		private void btnAllerAuPremierBloc_Click(object sender, EventArgs e) { /* TODO */ }
+		private void btnPrecedentDixMille_Click(object sender, EventArgs e) { /* TODO */ }
+		private void btnPrecedentUn_Click(object sender, EventArgs e) { /* TODO */ }
+		private void btnSuivantUn_Click(object sender, EventArgs e) { /* TODO */ }
+		private void btnSuivantDixMille_Click(object sender, EventArgs e) { /* TODO */ }
+		private void btnAllerAuDernierBloc_Click(object sender, EventArgs e) { /* TODO */ }
+
+		// Pages de relations
+
+		private void cboFiltreDepartement_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			// TODO : charger dgvEmployesDuDepartement
+		}
+
+		private void btnDeplacer_Click(object sender, EventArgs e)
+		{
+			// TODO : changer le département de l'employé sélectionné vers cboDepartementCible
+		}
+
+		private void cboFiltreProjet_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			// TODO : charger dgvEmployesAssignes et dgvEmployesDisponibles
+		}
+
+		private void btnAssignerEmploye_Click(object sender, EventArgs e)
+		{
+			// TODO : assigner l'employé sélectionné au projet (rôle : cboRoleEmployeProjet)
+			// La liste « disponibles » ne contient que les employés pas encore affectés
+			// à ce projet : on respecte ainsi un seul rôle par employé et par projet.
+		}
+
+		private void btnRetirerEmploye_Click(object sender, EventArgs e)
+		{
+			// TODO : retirer l'employé sélectionné du projet
+		}
+
+		private void cboFiltreEmploye_SelectedIndexChanged(object sender, EventArgs e)
+		{
+			// TODO : charger dgvProjetsAssignes et dgvProjetsDisponibles
+		}
+
+		private void btnAssignerProjet_Click(object sender, EventArgs e)
+		{
+			// TODO : assigner le projet sélectionné à l'employé (rôle : cboRoleProjetEmploye)
+			// La liste « disponibles » ne contient que les projets pas encore affectés
+			// à cet employé : un seul rôle par employé et par projet.
+		}
+
+		private void btnRetirerProjet_Click(object sender, EventArgs e)
+		{
+			// TODO : retirer le projet sélectionné de l'employé
+		}
+
+	}
 }
