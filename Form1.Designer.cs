@@ -95,6 +95,12 @@
 			colEmpAssNom = new DataGridViewTextBoxColumn();
 			colEmpAssRole = new DataGridViewTextBoxColumn();
 			lblNbEmployesAssignes = new Label();
+			btnAllerAuPremierBlocEmployesAssignes = new Button();
+			btnPrecedentDixMilleEmployesAssignes = new Button();
+			btnPrecedentUnEmployesAssignes = new Button();
+			btnSuivantUnEmployesAssignes = new Button();
+			btnSuivantDixMilleEmployesAssignes = new Button();
+			btnAllerAuDernierBlocEmployesAssignes = new Button();
 			btnAssignerEmploye = new Button();
 			btnRetirerEmploye = new Button();
 			btnEnregistrerModificationsEmployesParProjets = new Button();
@@ -104,6 +110,12 @@
 			colEmpDispoPrenom = new DataGridViewTextBoxColumn();
 			colEmpDispoNom = new DataGridViewTextBoxColumn();
 			lblNbEmployesDisponibles = new Label();
+			btnAllerAuPremierBlocEmployesDisponibles = new Button();
+			btnPrecedentDixMilleEmployesDisponibles = new Button();
+			btnPrecedentUnEmployesDisponibles = new Button();
+			btnSuivantUnEmployesDisponibles = new Button();
+			btnSuivantDixMilleEmployesDisponibles = new Button();
+			btnAllerAuDernierBlocEmployesDisponibles = new Button();
 			lblRoleEmployeProjet = new Label();
 			cboRoleEmployeProjet = new ComboBox();
 			lblFiltreEmployesDisponibles = new Label();
@@ -123,6 +135,12 @@
 			colEmpDepDateFinEmploi = new DataGridViewTextBoxColumn();
 			colEmpDepSalaire = new DataGridViewTextBoxColumn();
 			lblNbEmployesDuDepartement = new Label();
+			btnAllerAuPremierBlocEmployesDuDepartement = new Button();
+			btnPrecedentDixMilleEmployesDuDepartement = new Button();
+			btnPrecedentUnEmployesDuDepartement = new Button();
+			btnSuivantUnEmployesDuDepartement = new Button();
+			btnSuivantDixMilleEmployesDuDepartement = new Button();
+			btnAllerAuDernierBlocEmployesDuDepartement = new Button();
 			gpDeplacer = new GroupBox();
 			lblDepartementCible = new Label();
 			cboDepartementCible = new ComboBox();
@@ -233,6 +251,12 @@
 			colProjAssDateFin = new DataGridViewTextBoxColumn();
 			colProjAssRole = new DataGridViewTextBoxColumn();
 			lblNbProjetsAssignes = new Label();
+			btnAllerAuPremierBlocProjetsAssignes = new Button();
+			btnPrecedentDixMilleProjetsAssignes = new Button();
+			btnPrecedentUnProjetsAssignes = new Button();
+			btnSuivantUnProjetsAssignes = new Button();
+			btnSuivantDixMilleProjetsAssignes = new Button();
+			btnAllerAuDernierBlocProjetsAssignes = new Button();
 			btnAssignerProjet = new Button();
 			btnRetirerProjet = new Button();
 			btnEnregistrerModificationsProjetsUnEmploye = new Button();
@@ -243,6 +267,12 @@
 			colProjDispoDateDebut = new DataGridViewTextBoxColumn();
 			colProjDispoDateFin = new DataGridViewTextBoxColumn();
 			lblNbProjetsDisponibles = new Label();
+			btnAllerAuPremierBlocProjetsDisponibles = new Button();
+			btnPrecedentDixMilleProjetsDisponibles = new Button();
+			btnPrecedentUnProjetsDisponibles = new Button();
+			btnSuivantUnProjetsDisponibles = new Button();
+			btnSuivantDixMilleProjetsDisponibles = new Button();
+			btnAllerAuDernierBlocProjetsDisponibles = new Button();
 			lblRoleProjetEmploye = new Label();
 			cboRoleProjetEmploye = new ComboBox();
 			lblFiltreProjetsDisponibles = new Label();
@@ -384,10 +414,10 @@
 			// 
 			btnEmployesProjets.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
 			btnEmployesProjets.ForeColor = SystemColors.ControlDarkDark;
-			btnEmployesProjets.Location = new Point(29, 440);
+			btnEmployesProjets.Location = new Point(29, 520);
 			btnEmployesProjets.Name = "btnEmployesProjets";
 			btnEmployesProjets.Size = new Size(239, 48);
-			btnEmployesProjets.TabIndex = 3;
+			btnEmployesProjets.TabIndex = 4;
 			btnEmployesProjets.Text = "Employés_Projets";
 			btnEmployesProjets.UseVisualStyleBackColor = true;
 			btnEmployesProjets.Click += btnEmployesProjets_Click;
@@ -396,10 +426,10 @@
 			// 
 			btnRoles.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
 			btnRoles.ForeColor = SystemColors.ControlDarkDark;
-			btnRoles.Location = new Point(29, 520);
+			btnRoles.Location = new Point(29, 440);
 			btnRoles.Name = "btnRoles";
 			btnRoles.Size = new Size(239, 48);
-			btnRoles.TabIndex = 4;
+			btnRoles.TabIndex = 3;
 			btnRoles.Text = "Rôles";
 			btnRoles.UseVisualStyleBackColor = true;
 			btnRoles.Click += btnRoles_Click;
@@ -932,12 +962,24 @@
 			panelEmployesParProjets.Controls.Add(lblEmployesAssignes);
 			panelEmployesParProjets.Controls.Add(dgvEmployesAssignes);
 			panelEmployesParProjets.Controls.Add(lblNbEmployesAssignes);
+			panelEmployesParProjets.Controls.Add(btnAllerAuPremierBlocEmployesAssignes);
+			panelEmployesParProjets.Controls.Add(btnPrecedentDixMilleEmployesAssignes);
+			panelEmployesParProjets.Controls.Add(btnPrecedentUnEmployesAssignes);
+			panelEmployesParProjets.Controls.Add(btnSuivantUnEmployesAssignes);
+			panelEmployesParProjets.Controls.Add(btnSuivantDixMilleEmployesAssignes);
+			panelEmployesParProjets.Controls.Add(btnAllerAuDernierBlocEmployesAssignes);
 			panelEmployesParProjets.Controls.Add(btnAssignerEmploye);
 			panelEmployesParProjets.Controls.Add(btnRetirerEmploye);
 			panelEmployesParProjets.Controls.Add(btnEnregistrerModificationsEmployesParProjets);
 			panelEmployesParProjets.Controls.Add(lblEmployesDisponibles);
 			panelEmployesParProjets.Controls.Add(dgvEmployesDisponibles);
 			panelEmployesParProjets.Controls.Add(lblNbEmployesDisponibles);
+			panelEmployesParProjets.Controls.Add(btnAllerAuPremierBlocEmployesDisponibles);
+			panelEmployesParProjets.Controls.Add(btnPrecedentDixMilleEmployesDisponibles);
+			panelEmployesParProjets.Controls.Add(btnPrecedentUnEmployesDisponibles);
+			panelEmployesParProjets.Controls.Add(btnSuivantUnEmployesDisponibles);
+			panelEmployesParProjets.Controls.Add(btnSuivantDixMilleEmployesDisponibles);
+			panelEmployesParProjets.Controls.Add(btnAllerAuDernierBlocEmployesDisponibles);
 			panelEmployesParProjets.Controls.Add(lblRoleEmployeProjet);
 			panelEmployesParProjets.Controls.Add(cboRoleEmployeProjet);
 			panelEmployesParProjets.Controls.Add(lblFiltreEmployesDisponibles);
@@ -1032,7 +1074,7 @@
 			dgvEmployesAssignes.Columns.AddRange(new DataGridViewColumn[] { colEmpAssId, colEmpAssPrenom, colEmpAssNom, colEmpAssRole });
 			dgvEmployesAssignes.Location = new Point(14, 322);
 			dgvEmployesAssignes.Name = "dgvEmployesAssignes";
-			dgvEmployesAssignes.Size = new Size(440, 430);
+			dgvEmployesAssignes.Size = new Size(440, 400);
 			dgvEmployesAssignes.TabIndex = 3;
 			// 
 			// colEmpAssId
@@ -1069,6 +1111,78 @@
 			lblNbEmployesAssignes.TabIndex = 4;
 			lblNbEmployesAssignes.Text = "0 résultat";
 			lblNbEmployesAssignes.TextAlign = ContentAlignment.MiddleLeft;
+			// 
+			// btnAllerAuPremierBlocEmployesAssignes
+			// 
+			btnAllerAuPremierBlocEmployesAssignes.Cursor = Cursors.Hand;
+			btnAllerAuPremierBlocEmployesAssignes.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnAllerAuPremierBlocEmployesAssignes.Location = new Point(14, 726);
+			btnAllerAuPremierBlocEmployesAssignes.Name = "btnAllerAuPremierBlocEmployesAssignes";
+			btnAllerAuPremierBlocEmployesAssignes.Size = new Size(65, 23);
+			btnAllerAuPremierBlocEmployesAssignes.TabIndex = 15;
+			btnAllerAuPremierBlocEmployesAssignes.Text = "|<";
+			btnAllerAuPremierBlocEmployesAssignes.UseVisualStyleBackColor = true;
+			btnAllerAuPremierBlocEmployesAssignes.Click += btnAllerAuPremierBloc_Click;
+			// 
+			// btnPrecedentDixMilleEmployesAssignes
+			// 
+			btnPrecedentDixMilleEmployesAssignes.Cursor = Cursors.Hand;
+			btnPrecedentDixMilleEmployesAssignes.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnPrecedentDixMilleEmployesAssignes.Location = new Point(87, 726);
+			btnPrecedentDixMilleEmployesAssignes.Name = "btnPrecedentDixMilleEmployesAssignes";
+			btnPrecedentDixMilleEmployesAssignes.Size = new Size(65, 23);
+			btnPrecedentDixMilleEmployesAssignes.TabIndex = 16;
+			btnPrecedentDixMilleEmployesAssignes.Text = "❮❮";
+			btnPrecedentDixMilleEmployesAssignes.UseVisualStyleBackColor = true;
+			btnPrecedentDixMilleEmployesAssignes.Click += btnPrecedentDixMille_Click;
+			// 
+			// btnPrecedentUnEmployesAssignes
+			// 
+			btnPrecedentUnEmployesAssignes.Cursor = Cursors.Hand;
+			btnPrecedentUnEmployesAssignes.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnPrecedentUnEmployesAssignes.Location = new Point(160, 726);
+			btnPrecedentUnEmployesAssignes.Name = "btnPrecedentUnEmployesAssignes";
+			btnPrecedentUnEmployesAssignes.Size = new Size(65, 23);
+			btnPrecedentUnEmployesAssignes.TabIndex = 17;
+			btnPrecedentUnEmployesAssignes.Text = "❮";
+			btnPrecedentUnEmployesAssignes.UseVisualStyleBackColor = true;
+			btnPrecedentUnEmployesAssignes.Click += btnPrecedentUn_Click;
+			// 
+			// btnSuivantUnEmployesAssignes
+			// 
+			btnSuivantUnEmployesAssignes.Cursor = Cursors.Hand;
+			btnSuivantUnEmployesAssignes.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnSuivantUnEmployesAssignes.Location = new Point(233, 726);
+			btnSuivantUnEmployesAssignes.Name = "btnSuivantUnEmployesAssignes";
+			btnSuivantUnEmployesAssignes.Size = new Size(65, 23);
+			btnSuivantUnEmployesAssignes.TabIndex = 18;
+			btnSuivantUnEmployesAssignes.Text = "❯";
+			btnSuivantUnEmployesAssignes.UseVisualStyleBackColor = true;
+			btnSuivantUnEmployesAssignes.Click += btnSuivantUn_Click;
+			// 
+			// btnSuivantDixMilleEmployesAssignes
+			// 
+			btnSuivantDixMilleEmployesAssignes.Cursor = Cursors.Hand;
+			btnSuivantDixMilleEmployesAssignes.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnSuivantDixMilleEmployesAssignes.Location = new Point(306, 726);
+			btnSuivantDixMilleEmployesAssignes.Name = "btnSuivantDixMilleEmployesAssignes";
+			btnSuivantDixMilleEmployesAssignes.Size = new Size(65, 23);
+			btnSuivantDixMilleEmployesAssignes.TabIndex = 19;
+			btnSuivantDixMilleEmployesAssignes.Text = "❯❯";
+			btnSuivantDixMilleEmployesAssignes.UseVisualStyleBackColor = true;
+			btnSuivantDixMilleEmployesAssignes.Click += btnSuivantDixMille_Click;
+			// 
+			// btnAllerAuDernierBlocEmployesAssignes
+			// 
+			btnAllerAuDernierBlocEmployesAssignes.Cursor = Cursors.Hand;
+			btnAllerAuDernierBlocEmployesAssignes.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnAllerAuDernierBlocEmployesAssignes.Location = new Point(379, 726);
+			btnAllerAuDernierBlocEmployesAssignes.Name = "btnAllerAuDernierBlocEmployesAssignes";
+			btnAllerAuDernierBlocEmployesAssignes.Size = new Size(65, 23);
+			btnAllerAuDernierBlocEmployesAssignes.TabIndex = 20;
+			btnAllerAuDernierBlocEmployesAssignes.Text = ">|";
+			btnAllerAuDernierBlocEmployesAssignes.UseVisualStyleBackColor = true;
+			btnAllerAuDernierBlocEmployesAssignes.Click += btnAllerAuDernierBloc_Click;
 			// 
 			// btnAssignerEmploye
 			// 
@@ -1123,7 +1237,7 @@
 			dgvEmployesDisponibles.Columns.AddRange(new DataGridViewColumn[] { colEmpDispoId, colEmpDispoPrenom, colEmpDispoNom });
 			dgvEmployesDisponibles.Location = new Point(588, 322);
 			dgvEmployesDisponibles.Name = "dgvEmployesDisponibles";
-			dgvEmployesDisponibles.Size = new Size(444, 430);
+			dgvEmployesDisponibles.Size = new Size(444, 400);
 			dgvEmployesDisponibles.TabIndex = 8;
 			// 
 			// colEmpDispoId
@@ -1154,6 +1268,78 @@
 			lblNbEmployesDisponibles.TabIndex = 9;
 			lblNbEmployesDisponibles.Text = "0 résultat";
 			lblNbEmployesDisponibles.TextAlign = ContentAlignment.MiddleLeft;
+			// 
+			// btnAllerAuPremierBlocEmployesDisponibles
+			// 
+			btnAllerAuPremierBlocEmployesDisponibles.Cursor = Cursors.Hand;
+			btnAllerAuPremierBlocEmployesDisponibles.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnAllerAuPremierBlocEmployesDisponibles.Location = new Point(588, 726);
+			btnAllerAuPremierBlocEmployesDisponibles.Name = "btnAllerAuPremierBlocEmployesDisponibles";
+			btnAllerAuPremierBlocEmployesDisponibles.Size = new Size(65, 23);
+			btnAllerAuPremierBlocEmployesDisponibles.TabIndex = 21;
+			btnAllerAuPremierBlocEmployesDisponibles.Text = "|<";
+			btnAllerAuPremierBlocEmployesDisponibles.UseVisualStyleBackColor = true;
+			btnAllerAuPremierBlocEmployesDisponibles.Click += btnAllerAuPremierBloc_Click;
+			// 
+			// btnPrecedentDixMilleEmployesDisponibles
+			// 
+			btnPrecedentDixMilleEmployesDisponibles.Cursor = Cursors.Hand;
+			btnPrecedentDixMilleEmployesDisponibles.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnPrecedentDixMilleEmployesDisponibles.Location = new Point(661, 726);
+			btnPrecedentDixMilleEmployesDisponibles.Name = "btnPrecedentDixMilleEmployesDisponibles";
+			btnPrecedentDixMilleEmployesDisponibles.Size = new Size(65, 23);
+			btnPrecedentDixMilleEmployesDisponibles.TabIndex = 22;
+			btnPrecedentDixMilleEmployesDisponibles.Text = "❮❮";
+			btnPrecedentDixMilleEmployesDisponibles.UseVisualStyleBackColor = true;
+			btnPrecedentDixMilleEmployesDisponibles.Click += btnPrecedentDixMille_Click;
+			// 
+			// btnPrecedentUnEmployesDisponibles
+			// 
+			btnPrecedentUnEmployesDisponibles.Cursor = Cursors.Hand;
+			btnPrecedentUnEmployesDisponibles.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnPrecedentUnEmployesDisponibles.Location = new Point(734, 726);
+			btnPrecedentUnEmployesDisponibles.Name = "btnPrecedentUnEmployesDisponibles";
+			btnPrecedentUnEmployesDisponibles.Size = new Size(65, 23);
+			btnPrecedentUnEmployesDisponibles.TabIndex = 23;
+			btnPrecedentUnEmployesDisponibles.Text = "❮";
+			btnPrecedentUnEmployesDisponibles.UseVisualStyleBackColor = true;
+			btnPrecedentUnEmployesDisponibles.Click += btnPrecedentUn_Click;
+			// 
+			// btnSuivantUnEmployesDisponibles
+			// 
+			btnSuivantUnEmployesDisponibles.Cursor = Cursors.Hand;
+			btnSuivantUnEmployesDisponibles.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnSuivantUnEmployesDisponibles.Location = new Point(807, 726);
+			btnSuivantUnEmployesDisponibles.Name = "btnSuivantUnEmployesDisponibles";
+			btnSuivantUnEmployesDisponibles.Size = new Size(65, 23);
+			btnSuivantUnEmployesDisponibles.TabIndex = 24;
+			btnSuivantUnEmployesDisponibles.Text = "❯";
+			btnSuivantUnEmployesDisponibles.UseVisualStyleBackColor = true;
+			btnSuivantUnEmployesDisponibles.Click += btnSuivantUn_Click;
+			// 
+			// btnSuivantDixMilleEmployesDisponibles
+			// 
+			btnSuivantDixMilleEmployesDisponibles.Cursor = Cursors.Hand;
+			btnSuivantDixMilleEmployesDisponibles.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnSuivantDixMilleEmployesDisponibles.Location = new Point(880, 726);
+			btnSuivantDixMilleEmployesDisponibles.Name = "btnSuivantDixMilleEmployesDisponibles";
+			btnSuivantDixMilleEmployesDisponibles.Size = new Size(65, 23);
+			btnSuivantDixMilleEmployesDisponibles.TabIndex = 25;
+			btnSuivantDixMilleEmployesDisponibles.Text = "❯❯";
+			btnSuivantDixMilleEmployesDisponibles.UseVisualStyleBackColor = true;
+			btnSuivantDixMilleEmployesDisponibles.Click += btnSuivantDixMille_Click;
+			// 
+			// btnAllerAuDernierBlocEmployesDisponibles
+			// 
+			btnAllerAuDernierBlocEmployesDisponibles.Cursor = Cursors.Hand;
+			btnAllerAuDernierBlocEmployesDisponibles.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnAllerAuDernierBlocEmployesDisponibles.Location = new Point(953, 726);
+			btnAllerAuDernierBlocEmployesDisponibles.Name = "btnAllerAuDernierBlocEmployesDisponibles";
+			btnAllerAuDernierBlocEmployesDisponibles.Size = new Size(65, 23);
+			btnAllerAuDernierBlocEmployesDisponibles.TabIndex = 26;
+			btnAllerAuDernierBlocEmployesDisponibles.Text = ">|";
+			btnAllerAuDernierBlocEmployesDisponibles.UseVisualStyleBackColor = true;
+			btnAllerAuDernierBlocEmployesDisponibles.Click += btnAllerAuDernierBloc_Click;
 			// 
 			// lblRoleEmployeProjet
 			// 
@@ -1203,6 +1389,12 @@
 			panelEmployesParDepartement.Controls.Add(gpSelectionDepartement);
 			panelEmployesParDepartement.Controls.Add(dgvEmployesDuDepartement);
 			panelEmployesParDepartement.Controls.Add(lblNbEmployesDuDepartement);
+			panelEmployesParDepartement.Controls.Add(btnAllerAuPremierBlocEmployesDuDepartement);
+			panelEmployesParDepartement.Controls.Add(btnPrecedentDixMilleEmployesDuDepartement);
+			panelEmployesParDepartement.Controls.Add(btnPrecedentUnEmployesDuDepartement);
+			panelEmployesParDepartement.Controls.Add(btnSuivantUnEmployesDuDepartement);
+			panelEmployesParDepartement.Controls.Add(btnSuivantDixMilleEmployesDuDepartement);
+			panelEmployesParDepartement.Controls.Add(btnAllerAuDernierBlocEmployesDuDepartement);
 			panelEmployesParDepartement.Controls.Add(gpDeplacer);
 			panelEmployesParDepartement.Dock = DockStyle.Fill;
 			panelEmployesParDepartement.Location = new Point(0, 0);
@@ -1284,7 +1476,7 @@
 			dgvEmployesDuDepartement.Columns.AddRange(new DataGridViewColumn[] { colEmpDepId, colEmpDepPrenom, colEmpDepNom, colEmpDepDateEmbauche, colEmpDepDateFinEmploi, colEmpDepSalaire });
 			dgvEmployesDuDepartement.Location = new Point(14, 296);
 			dgvEmployesDuDepartement.Name = "dgvEmployesDuDepartement";
-			dgvEmployesDuDepartement.Size = new Size(1018, 440);
+			dgvEmployesDuDepartement.Size = new Size(1018, 380);
 			dgvEmployesDuDepartement.TabIndex = 2;
 			// 
 			// colEmpDepId
@@ -1327,12 +1519,84 @@
 			// 
 			lblNbEmployesDuDepartement.Font = new Font("Segoe UI", 9F, FontStyle.Italic, GraphicsUnit.Point, 0);
 			lblNbEmployesDuDepartement.ForeColor = SystemColors.GrayText;
-			lblNbEmployesDuDepartement.Location = new Point(14, 738);
+			lblNbEmployesDuDepartement.Location = new Point(14, 678);
 			lblNbEmployesDuDepartement.Name = "lblNbEmployesDuDepartement";
 			lblNbEmployesDuDepartement.Size = new Size(200, 18);
 			lblNbEmployesDuDepartement.TabIndex = 3;
 			lblNbEmployesDuDepartement.Text = "0 résultat";
 			lblNbEmployesDuDepartement.TextAlign = ContentAlignment.MiddleLeft;
+			// 
+			// btnAllerAuPremierBlocEmployesDuDepartement
+			// 
+			btnAllerAuPremierBlocEmployesDuDepartement.Cursor = Cursors.Hand;
+			btnAllerAuPremierBlocEmployesDuDepartement.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnAllerAuPremierBlocEmployesDuDepartement.Location = new Point(231, 713);
+			btnAllerAuPremierBlocEmployesDuDepartement.Name = "btnAllerAuPremierBlocEmployesDuDepartement";
+			btnAllerAuPremierBlocEmployesDuDepartement.Size = new Size(75, 23);
+			btnAllerAuPremierBlocEmployesDuDepartement.TabIndex = 5;
+			btnAllerAuPremierBlocEmployesDuDepartement.Text = "|<";
+			btnAllerAuPremierBlocEmployesDuDepartement.UseVisualStyleBackColor = true;
+			btnAllerAuPremierBlocEmployesDuDepartement.Click += btnAllerAuPremierBloc_Click;
+			// 
+			// btnPrecedentDixMilleEmployesDuDepartement
+			// 
+			btnPrecedentDixMilleEmployesDuDepartement.Cursor = Cursors.Hand;
+			btnPrecedentDixMilleEmployesDuDepartement.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnPrecedentDixMilleEmployesDuDepartement.Location = new Point(334, 713);
+			btnPrecedentDixMilleEmployesDuDepartement.Name = "btnPrecedentDixMilleEmployesDuDepartement";
+			btnPrecedentDixMilleEmployesDuDepartement.Size = new Size(75, 23);
+			btnPrecedentDixMilleEmployesDuDepartement.TabIndex = 6;
+			btnPrecedentDixMilleEmployesDuDepartement.Text = "❮❮";
+			btnPrecedentDixMilleEmployesDuDepartement.UseVisualStyleBackColor = true;
+			btnPrecedentDixMilleEmployesDuDepartement.Click += btnPrecedentDixMille_Click;
+			// 
+			// btnPrecedentUnEmployesDuDepartement
+			// 
+			btnPrecedentUnEmployesDuDepartement.Cursor = Cursors.Hand;
+			btnPrecedentUnEmployesDuDepartement.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnPrecedentUnEmployesDuDepartement.Location = new Point(432, 713);
+			btnPrecedentUnEmployesDuDepartement.Name = "btnPrecedentUnEmployesDuDepartement";
+			btnPrecedentUnEmployesDuDepartement.Size = new Size(75, 23);
+			btnPrecedentUnEmployesDuDepartement.TabIndex = 7;
+			btnPrecedentUnEmployesDuDepartement.Text = "❮";
+			btnPrecedentUnEmployesDuDepartement.UseVisualStyleBackColor = true;
+			btnPrecedentUnEmployesDuDepartement.Click += btnPrecedentUn_Click;
+			// 
+			// btnSuivantUnEmployesDuDepartement
+			// 
+			btnSuivantUnEmployesDuDepartement.Cursor = Cursors.Hand;
+			btnSuivantUnEmployesDuDepartement.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnSuivantUnEmployesDuDepartement.Location = new Point(532, 713);
+			btnSuivantUnEmployesDuDepartement.Name = "btnSuivantUnEmployesDuDepartement";
+			btnSuivantUnEmployesDuDepartement.Size = new Size(75, 23);
+			btnSuivantUnEmployesDuDepartement.TabIndex = 8;
+			btnSuivantUnEmployesDuDepartement.Text = "❯";
+			btnSuivantUnEmployesDuDepartement.UseVisualStyleBackColor = true;
+			btnSuivantUnEmployesDuDepartement.Click += btnSuivantUn_Click;
+			// 
+			// btnSuivantDixMilleEmployesDuDepartement
+			// 
+			btnSuivantDixMilleEmployesDuDepartement.Cursor = Cursors.Hand;
+			btnSuivantDixMilleEmployesDuDepartement.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnSuivantDixMilleEmployesDuDepartement.Location = new Point(636, 713);
+			btnSuivantDixMilleEmployesDuDepartement.Name = "btnSuivantDixMilleEmployesDuDepartement";
+			btnSuivantDixMilleEmployesDuDepartement.Size = new Size(75, 23);
+			btnSuivantDixMilleEmployesDuDepartement.TabIndex = 9;
+			btnSuivantDixMilleEmployesDuDepartement.Text = "❯❯";
+			btnSuivantDixMilleEmployesDuDepartement.UseVisualStyleBackColor = true;
+			btnSuivantDixMilleEmployesDuDepartement.Click += btnSuivantDixMille_Click;
+			// 
+			// btnAllerAuDernierBlocEmployesDuDepartement
+			// 
+			btnAllerAuDernierBlocEmployesDuDepartement.Cursor = Cursors.Hand;
+			btnAllerAuDernierBlocEmployesDuDepartement.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnAllerAuDernierBlocEmployesDuDepartement.Location = new Point(740, 713);
+			btnAllerAuDernierBlocEmployesDuDepartement.Name = "btnAllerAuDernierBlocEmployesDuDepartement";
+			btnAllerAuDernierBlocEmployesDuDepartement.Size = new Size(75, 23);
+			btnAllerAuDernierBlocEmployesDuDepartement.TabIndex = 10;
+			btnAllerAuDernierBlocEmployesDuDepartement.Text = ">|";
+			btnAllerAuDernierBlocEmployesDuDepartement.UseVisualStyleBackColor = true;
+			btnAllerAuDernierBlocEmployesDuDepartement.Click += btnAllerAuDernierBloc_Click;
 			// 
 			// gpDeplacer
 			// 
@@ -2433,12 +2697,24 @@
 			panelProjetsUnEmploye.Controls.Add(lblProjetsAssignes);
 			panelProjetsUnEmploye.Controls.Add(dgvProjetsAssignes);
 			panelProjetsUnEmploye.Controls.Add(lblNbProjetsAssignes);
+			panelProjetsUnEmploye.Controls.Add(btnAllerAuPremierBlocProjetsAssignes);
+			panelProjetsUnEmploye.Controls.Add(btnPrecedentDixMilleProjetsAssignes);
+			panelProjetsUnEmploye.Controls.Add(btnPrecedentUnProjetsAssignes);
+			panelProjetsUnEmploye.Controls.Add(btnSuivantUnProjetsAssignes);
+			panelProjetsUnEmploye.Controls.Add(btnSuivantDixMilleProjetsAssignes);
+			panelProjetsUnEmploye.Controls.Add(btnAllerAuDernierBlocProjetsAssignes);
 			panelProjetsUnEmploye.Controls.Add(btnAssignerProjet);
 			panelProjetsUnEmploye.Controls.Add(btnRetirerProjet);
 			panelProjetsUnEmploye.Controls.Add(btnEnregistrerModificationsProjetsUnEmploye);
 			panelProjetsUnEmploye.Controls.Add(lblProjetsDisponibles);
 			panelProjetsUnEmploye.Controls.Add(dgvProjetsDisponibles);
 			panelProjetsUnEmploye.Controls.Add(lblNbProjetsDisponibles);
+			panelProjetsUnEmploye.Controls.Add(btnAllerAuPremierBlocProjetsDisponibles);
+			panelProjetsUnEmploye.Controls.Add(btnPrecedentDixMilleProjetsDisponibles);
+			panelProjetsUnEmploye.Controls.Add(btnPrecedentUnProjetsDisponibles);
+			panelProjetsUnEmploye.Controls.Add(btnSuivantUnProjetsDisponibles);
+			panelProjetsUnEmploye.Controls.Add(btnSuivantDixMilleProjetsDisponibles);
+			panelProjetsUnEmploye.Controls.Add(btnAllerAuDernierBlocProjetsDisponibles);
 			panelProjetsUnEmploye.Controls.Add(lblRoleProjetEmploye);
 			panelProjetsUnEmploye.Controls.Add(cboRoleProjetEmploye);
 			panelProjetsUnEmploye.Controls.Add(lblFiltreProjetsDisponibles);
@@ -2533,7 +2809,7 @@
 			dgvProjetsAssignes.Columns.AddRange(new DataGridViewColumn[] { colProjAssId, colProjAssNom, colProjAssDateDebut, colProjAssDateFin, colProjAssRole });
 			dgvProjetsAssignes.Location = new Point(14, 322);
 			dgvProjetsAssignes.Name = "dgvProjetsAssignes";
-			dgvProjetsAssignes.Size = new Size(440, 430);
+			dgvProjetsAssignes.Size = new Size(440, 400);
 			dgvProjetsAssignes.TabIndex = 3;
 			// 
 			// colProjAssId
@@ -2576,6 +2852,78 @@
 			lblNbProjetsAssignes.TabIndex = 4;
 			lblNbProjetsAssignes.Text = "0 résultat";
 			lblNbProjetsAssignes.TextAlign = ContentAlignment.MiddleLeft;
+			// 
+			// btnAllerAuPremierBlocProjetsAssignes
+			// 
+			btnAllerAuPremierBlocProjetsAssignes.Cursor = Cursors.Hand;
+			btnAllerAuPremierBlocProjetsAssignes.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnAllerAuPremierBlocProjetsAssignes.Location = new Point(14, 726);
+			btnAllerAuPremierBlocProjetsAssignes.Name = "btnAllerAuPremierBlocProjetsAssignes";
+			btnAllerAuPremierBlocProjetsAssignes.Size = new Size(65, 23);
+			btnAllerAuPremierBlocProjetsAssignes.TabIndex = 15;
+			btnAllerAuPremierBlocProjetsAssignes.Text = "|<";
+			btnAllerAuPremierBlocProjetsAssignes.UseVisualStyleBackColor = true;
+			btnAllerAuPremierBlocProjetsAssignes.Click += btnAllerAuPremierBloc_Click;
+			// 
+			// btnPrecedentDixMilleProjetsAssignes
+			// 
+			btnPrecedentDixMilleProjetsAssignes.Cursor = Cursors.Hand;
+			btnPrecedentDixMilleProjetsAssignes.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnPrecedentDixMilleProjetsAssignes.Location = new Point(87, 726);
+			btnPrecedentDixMilleProjetsAssignes.Name = "btnPrecedentDixMilleProjetsAssignes";
+			btnPrecedentDixMilleProjetsAssignes.Size = new Size(65, 23);
+			btnPrecedentDixMilleProjetsAssignes.TabIndex = 16;
+			btnPrecedentDixMilleProjetsAssignes.Text = "❮❮";
+			btnPrecedentDixMilleProjetsAssignes.UseVisualStyleBackColor = true;
+			btnPrecedentDixMilleProjetsAssignes.Click += btnPrecedentDixMille_Click;
+			// 
+			// btnPrecedentUnProjetsAssignes
+			// 
+			btnPrecedentUnProjetsAssignes.Cursor = Cursors.Hand;
+			btnPrecedentUnProjetsAssignes.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnPrecedentUnProjetsAssignes.Location = new Point(160, 726);
+			btnPrecedentUnProjetsAssignes.Name = "btnPrecedentUnProjetsAssignes";
+			btnPrecedentUnProjetsAssignes.Size = new Size(65, 23);
+			btnPrecedentUnProjetsAssignes.TabIndex = 17;
+			btnPrecedentUnProjetsAssignes.Text = "❮";
+			btnPrecedentUnProjetsAssignes.UseVisualStyleBackColor = true;
+			btnPrecedentUnProjetsAssignes.Click += btnPrecedentUn_Click;
+			// 
+			// btnSuivantUnProjetsAssignes
+			// 
+			btnSuivantUnProjetsAssignes.Cursor = Cursors.Hand;
+			btnSuivantUnProjetsAssignes.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnSuivantUnProjetsAssignes.Location = new Point(233, 726);
+			btnSuivantUnProjetsAssignes.Name = "btnSuivantUnProjetsAssignes";
+			btnSuivantUnProjetsAssignes.Size = new Size(65, 23);
+			btnSuivantUnProjetsAssignes.TabIndex = 18;
+			btnSuivantUnProjetsAssignes.Text = "❯";
+			btnSuivantUnProjetsAssignes.UseVisualStyleBackColor = true;
+			btnSuivantUnProjetsAssignes.Click += btnSuivantUn_Click;
+			// 
+			// btnSuivantDixMilleProjetsAssignes
+			// 
+			btnSuivantDixMilleProjetsAssignes.Cursor = Cursors.Hand;
+			btnSuivantDixMilleProjetsAssignes.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnSuivantDixMilleProjetsAssignes.Location = new Point(306, 726);
+			btnSuivantDixMilleProjetsAssignes.Name = "btnSuivantDixMilleProjetsAssignes";
+			btnSuivantDixMilleProjetsAssignes.Size = new Size(65, 23);
+			btnSuivantDixMilleProjetsAssignes.TabIndex = 19;
+			btnSuivantDixMilleProjetsAssignes.Text = "❯❯";
+			btnSuivantDixMilleProjetsAssignes.UseVisualStyleBackColor = true;
+			btnSuivantDixMilleProjetsAssignes.Click += btnSuivantDixMille_Click;
+			// 
+			// btnAllerAuDernierBlocProjetsAssignes
+			// 
+			btnAllerAuDernierBlocProjetsAssignes.Cursor = Cursors.Hand;
+			btnAllerAuDernierBlocProjetsAssignes.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnAllerAuDernierBlocProjetsAssignes.Location = new Point(379, 726);
+			btnAllerAuDernierBlocProjetsAssignes.Name = "btnAllerAuDernierBlocProjetsAssignes";
+			btnAllerAuDernierBlocProjetsAssignes.Size = new Size(65, 23);
+			btnAllerAuDernierBlocProjetsAssignes.TabIndex = 20;
+			btnAllerAuDernierBlocProjetsAssignes.Text = ">|";
+			btnAllerAuDernierBlocProjetsAssignes.UseVisualStyleBackColor = true;
+			btnAllerAuDernierBlocProjetsAssignes.Click += btnAllerAuDernierBloc_Click;
 			// 
 			// btnAssignerProjet
 			// 
@@ -2630,7 +2978,7 @@
 			dgvProjetsDisponibles.Columns.AddRange(new DataGridViewColumn[] { colProjDispoId, colProjDispoNom, colProjDispoDateDebut, colProjDispoDateFin });
 			dgvProjetsDisponibles.Location = new Point(588, 322);
 			dgvProjetsDisponibles.Name = "dgvProjetsDisponibles";
-			dgvProjetsDisponibles.Size = new Size(444, 430);
+			dgvProjetsDisponibles.Size = new Size(444, 400);
 			dgvProjetsDisponibles.TabIndex = 8;
 			// 
 			// colProjDispoId
@@ -2667,6 +3015,78 @@
 			lblNbProjetsDisponibles.TabIndex = 9;
 			lblNbProjetsDisponibles.Text = "0 résultat";
 			lblNbProjetsDisponibles.TextAlign = ContentAlignment.MiddleLeft;
+			// 
+			// btnAllerAuPremierBlocProjetsDisponibles
+			// 
+			btnAllerAuPremierBlocProjetsDisponibles.Cursor = Cursors.Hand;
+			btnAllerAuPremierBlocProjetsDisponibles.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnAllerAuPremierBlocProjetsDisponibles.Location = new Point(588, 726);
+			btnAllerAuPremierBlocProjetsDisponibles.Name = "btnAllerAuPremierBlocProjetsDisponibles";
+			btnAllerAuPremierBlocProjetsDisponibles.Size = new Size(65, 23);
+			btnAllerAuPremierBlocProjetsDisponibles.TabIndex = 21;
+			btnAllerAuPremierBlocProjetsDisponibles.Text = "|<";
+			btnAllerAuPremierBlocProjetsDisponibles.UseVisualStyleBackColor = true;
+			btnAllerAuPremierBlocProjetsDisponibles.Click += btnAllerAuPremierBloc_Click;
+			// 
+			// btnPrecedentDixMilleProjetsDisponibles
+			// 
+			btnPrecedentDixMilleProjetsDisponibles.Cursor = Cursors.Hand;
+			btnPrecedentDixMilleProjetsDisponibles.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnPrecedentDixMilleProjetsDisponibles.Location = new Point(661, 726);
+			btnPrecedentDixMilleProjetsDisponibles.Name = "btnPrecedentDixMilleProjetsDisponibles";
+			btnPrecedentDixMilleProjetsDisponibles.Size = new Size(65, 23);
+			btnPrecedentDixMilleProjetsDisponibles.TabIndex = 22;
+			btnPrecedentDixMilleProjetsDisponibles.Text = "❮❮";
+			btnPrecedentDixMilleProjetsDisponibles.UseVisualStyleBackColor = true;
+			btnPrecedentDixMilleProjetsDisponibles.Click += btnPrecedentDixMille_Click;
+			// 
+			// btnPrecedentUnProjetsDisponibles
+			// 
+			btnPrecedentUnProjetsDisponibles.Cursor = Cursors.Hand;
+			btnPrecedentUnProjetsDisponibles.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnPrecedentUnProjetsDisponibles.Location = new Point(734, 726);
+			btnPrecedentUnProjetsDisponibles.Name = "btnPrecedentUnProjetsDisponibles";
+			btnPrecedentUnProjetsDisponibles.Size = new Size(65, 23);
+			btnPrecedentUnProjetsDisponibles.TabIndex = 23;
+			btnPrecedentUnProjetsDisponibles.Text = "❮";
+			btnPrecedentUnProjetsDisponibles.UseVisualStyleBackColor = true;
+			btnPrecedentUnProjetsDisponibles.Click += btnPrecedentUn_Click;
+			// 
+			// btnSuivantUnProjetsDisponibles
+			// 
+			btnSuivantUnProjetsDisponibles.Cursor = Cursors.Hand;
+			btnSuivantUnProjetsDisponibles.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnSuivantUnProjetsDisponibles.Location = new Point(807, 726);
+			btnSuivantUnProjetsDisponibles.Name = "btnSuivantUnProjetsDisponibles";
+			btnSuivantUnProjetsDisponibles.Size = new Size(65, 23);
+			btnSuivantUnProjetsDisponibles.TabIndex = 24;
+			btnSuivantUnProjetsDisponibles.Text = "❯";
+			btnSuivantUnProjetsDisponibles.UseVisualStyleBackColor = true;
+			btnSuivantUnProjetsDisponibles.Click += btnSuivantUn_Click;
+			// 
+			// btnSuivantDixMilleProjetsDisponibles
+			// 
+			btnSuivantDixMilleProjetsDisponibles.Cursor = Cursors.Hand;
+			btnSuivantDixMilleProjetsDisponibles.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnSuivantDixMilleProjetsDisponibles.Location = new Point(880, 726);
+			btnSuivantDixMilleProjetsDisponibles.Name = "btnSuivantDixMilleProjetsDisponibles";
+			btnSuivantDixMilleProjetsDisponibles.Size = new Size(65, 23);
+			btnSuivantDixMilleProjetsDisponibles.TabIndex = 25;
+			btnSuivantDixMilleProjetsDisponibles.Text = "❯❯";
+			btnSuivantDixMilleProjetsDisponibles.UseVisualStyleBackColor = true;
+			btnSuivantDixMilleProjetsDisponibles.Click += btnSuivantDixMille_Click;
+			// 
+			// btnAllerAuDernierBlocProjetsDisponibles
+			// 
+			btnAllerAuDernierBlocProjetsDisponibles.Cursor = Cursors.Hand;
+			btnAllerAuDernierBlocProjetsDisponibles.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnAllerAuDernierBlocProjetsDisponibles.Location = new Point(953, 726);
+			btnAllerAuDernierBlocProjetsDisponibles.Name = "btnAllerAuDernierBlocProjetsDisponibles";
+			btnAllerAuDernierBlocProjetsDisponibles.Size = new Size(65, 23);
+			btnAllerAuDernierBlocProjetsDisponibles.TabIndex = 26;
+			btnAllerAuDernierBlocProjetsDisponibles.Text = ">|";
+			btnAllerAuDernierBlocProjetsDisponibles.UseVisualStyleBackColor = true;
+			btnAllerAuDernierBlocProjetsDisponibles.Click += btnAllerAuDernierBloc_Click;
 			// 
 			// lblRoleProjetEmploye
 			// 
@@ -3174,12 +3594,24 @@
 		private Label lblEmployesAssignes;
 		private DataGridView dgvEmployesAssignes;
 		private Label lblNbEmployesAssignes;
+		private Button btnAllerAuPremierBlocEmployesAssignes;
+		private Button btnPrecedentDixMilleEmployesAssignes;
+		private Button btnPrecedentUnEmployesAssignes;
+		private Button btnSuivantUnEmployesAssignes;
+		private Button btnSuivantDixMilleEmployesAssignes;
+		private Button btnAllerAuDernierBlocEmployesAssignes;
 		private Button btnAssignerEmploye;
 		private Button btnRetirerEmploye;
 		private Button btnEnregistrerModificationsEmployesParProjets;
 		private Label lblEmployesDisponibles;
 		private DataGridView dgvEmployesDisponibles;
 		private Label lblNbEmployesDisponibles;
+		private Button btnAllerAuPremierBlocEmployesDisponibles;
+		private Button btnPrecedentDixMilleEmployesDisponibles;
+		private Button btnPrecedentUnEmployesDisponibles;
+		private Button btnSuivantUnEmployesDisponibles;
+		private Button btnSuivantDixMilleEmployesDisponibles;
+		private Button btnAllerAuDernierBlocEmployesDisponibles;
 		private Label lblRoleEmployeProjet;
 		private ComboBox cboRoleEmployeProjet;
 		private Label lblFiltreEmployesDisponibles;
@@ -3193,6 +3625,12 @@
 		private ProgressBar progressBarEmployesParDepartement;
 		private DataGridView dgvEmployesDuDepartement;
 		private Label lblNbEmployesDuDepartement;
+		private Button btnAllerAuPremierBlocEmployesDuDepartement;
+		private Button btnPrecedentDixMilleEmployesDuDepartement;
+		private Button btnPrecedentUnEmployesDuDepartement;
+		private Button btnSuivantUnEmployesDuDepartement;
+		private Button btnSuivantDixMilleEmployesDuDepartement;
+		private Button btnAllerAuDernierBlocEmployesDuDepartement;
 		private GroupBox gpDeplacer;
 		private Label lblDepartementCible;
 		private ComboBox cboDepartementCible;
@@ -3289,12 +3727,24 @@
 		private Label lblProjetsAssignes;
 		private DataGridView dgvProjetsAssignes;
 		private Label lblNbProjetsAssignes;
+		private Button btnAllerAuPremierBlocProjetsAssignes;
+		private Button btnPrecedentDixMilleProjetsAssignes;
+		private Button btnPrecedentUnProjetsAssignes;
+		private Button btnSuivantUnProjetsAssignes;
+		private Button btnSuivantDixMilleProjetsAssignes;
+		private Button btnAllerAuDernierBlocProjetsAssignes;
 		private Button btnAssignerProjet;
 		private Button btnRetirerProjet;
 		private Button btnEnregistrerModificationsProjetsUnEmploye;
 		private Label lblProjetsDisponibles;
 		private DataGridView dgvProjetsDisponibles;
 		private Label lblNbProjetsDisponibles;
+		private Button btnAllerAuPremierBlocProjetsDisponibles;
+		private Button btnPrecedentDixMilleProjetsDisponibles;
+		private Button btnPrecedentUnProjetsDisponibles;
+		private Button btnSuivantUnProjetsDisponibles;
+		private Button btnSuivantDixMilleProjetsDisponibles;
+		private Button btnAllerAuDernierBlocProjetsDisponibles;
 		private Label lblRoleProjetEmploye;
 		private ComboBox cboRoleProjetEmploye;
 		private Label lblFiltreProjetsDisponibles;

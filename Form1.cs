@@ -97,16 +97,44 @@ namespace SGBDJOSEPH
 			}
 		}
 
-		private void btnEmployesProjets_Click(object sender, EventArgs e)
+		private async void btnEmployesProjets_Click(object sender, EventArgs e)
 		{
 			AfficherPanel(panelEmployesProjets);
-			// TODO : ChargerEmployesProjets();
+
+			using (var context = new PostgreSQLDbContext())
+			{
+				var affectations = await context.EmployesProjets
+					.OrderBy(ep => ep.idEmploye)
+					.ThenBy(ep => ep.idProjet)
+					.ToListAsync();
+
+				dgvEmployesProjets.AutoGenerateColumns = false;
+				dgvEmployesProjets.DataSource = affectations;
+
+				lblNbEmployesProjets.Text = "Nombre d'affectations : " + affectations.Count;
+			}
 		}
 
-		private void btnEmployesParDepartement_Click(object sender, EventArgs e)
+		private async void btnEmployesParDepartement_Click(object sender, EventArgs e)
 		{
 			AfficherPanel(panelEmployesParDepartement);
-			// TODO : remplir cboFiltreDepartement et cboDepartementCible
+
+			using (var context = new PostgreSQLDbContext())
+			{
+				var departements = await context.Departements
+					.OrderBy(d => d.nomDepartement)
+					.ToListAsync();
+
+				// Deux listes séparées : sinon les deux ComboBox changent de sélection ensemble
+				cboDepartementCible.DisplayMember = "nomDepartement";
+				cboDepartementCible.ValueMember = "idDepartement";
+				cboDepartementCible.DataSource = departements.ToList();
+
+				// Le choix dans cette liste déclenche l'affichage des employés
+				cboFiltreDepartement.DisplayMember = "nomDepartement";
+				cboFiltreDepartement.ValueMember = "idDepartement";
+				cboFiltreDepartement.DataSource = departements.ToList();
+			}
 		}
 
 		private void btnEmployesParProjet_Click(object sender, EventArgs e)
@@ -267,9 +295,24 @@ namespace SGBDJOSEPH
 
 		// Pages de relations
 
-		private void cboFiltreDepartement_SelectedIndexChanged(object sender, EventArgs e)
+		private async void cboFiltreDepartement_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			// TODO : charger dgvEmployesDuDepartement
+			if (cboFiltreDepartement.SelectedValue is not int idDepartement)
+				return;
+
+			using (var context = new PostgreSQLDbContext())
+			{
+				var employes = await context.Employes
+					.Where(emp => emp.idDepartement == idDepartement)
+					.OrderBy(emp => emp.nom)
+					.ThenBy(emp => emp.prenom)
+					.ToListAsync();
+
+				dgvEmployesDuDepartement.AutoGenerateColumns = false;
+				dgvEmployesDuDepartement.DataSource = employes;
+
+				lblNbEmployesDuDepartement.Text = "Nombre d'employés : " + employes.Count;
+			}
 		}
 
 		private void btnDeplacer_Click(object sender, EventArgs e)

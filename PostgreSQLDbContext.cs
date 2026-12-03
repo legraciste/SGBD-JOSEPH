@@ -9,7 +9,9 @@ public class PostgreSQLDbContext : DbContext
     public DbSet<Role> Roles { get; set; }
     public DbSet<EmployeProjet> EmployesProjets { get; set; }
 
-    public static string? MotDePassePostgres =>
+    public DbSet<Departement> Departements { get; set; }
+
+	public static string? MotDePassePostgres =>
         Environment.GetEnvironmentVariable("BdPostgresSQLPostgres");
 
     public PostgreSQLDbContext() : base(UsePostgreSqlServerOptions()) { }
