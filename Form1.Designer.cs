@@ -72,7 +72,7 @@
 			btnSuivantUn = new Button();
 			btnSuivantDixMille = new Button();
 			btnAllerAuDernierBloc = new Button();
-			dgvDonneesRecuperees = new DataGridView();
+			dgvEmployes = new DataGridView();
 			idEmploye = new DataGridViewTextBoxColumn();
 			prenomEmploye = new DataGridViewTextBoxColumn();
 			nomEmploye = new DataGridViewTextBoxColumn();
@@ -97,6 +97,7 @@
 			lblNbEmployesAssignes = new Label();
 			btnAssignerEmploye = new Button();
 			btnRetirerEmploye = new Button();
+			btnEnregistrerModificationsEmployesParProjets = new Button();
 			lblEmployesDisponibles = new Label();
 			dgvEmployesDisponibles = new DataGridView();
 			colEmpDispoId = new DataGridViewTextBoxColumn();
@@ -126,6 +127,7 @@
 			lblDepartementCible = new Label();
 			cboDepartementCible = new ComboBox();
 			btnDeplacer = new Button();
+			btnEnregistrerModificationsEmployesParDepartement = new Button();
 			panelEmployesProjets = new Panel();
 			progressBarEmployesProjets = new ProgressBar();
 			lblChargementEmployesProjets = new Label();
@@ -233,6 +235,7 @@
 			lblNbProjetsAssignes = new Label();
 			btnAssignerProjet = new Button();
 			btnRetirerProjet = new Button();
+			btnEnregistrerModificationsProjetsUnEmploye = new Button();
 			lblProjetsDisponibles = new Label();
 			dgvProjetsDisponibles = new DataGridView();
 			colProjDispoId = new DataGridViewTextBoxColumn();
@@ -279,7 +282,7 @@
 			gpActions.SuspendLayout();
 			gpEmploye.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)nudSalaire).BeginInit();
-			((System.ComponentModel.ISupportInitialize)dgvDonneesRecuperees).BeginInit();
+			((System.ComponentModel.ISupportInitialize)dgvEmployes).BeginInit();
 			panelEmployesParProjets.SuspendLayout();
 			gpSelectionProjet.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)dgvEmployesAssignes).BeginInit();
@@ -469,7 +472,7 @@
 			panelEmployes.Controls.Add(btnSuivantUn);
 			panelEmployes.Controls.Add(btnSuivantDixMille);
 			panelEmployes.Controls.Add(btnAllerAuDernierBloc);
-			panelEmployes.Controls.Add(dgvDonneesRecuperees);
+			panelEmployes.Controls.Add(dgvEmployes);
 			panelEmployes.Controls.Add(lblNbEmployes);
 			panelEmployes.Dock = DockStyle.Fill;
 			panelEmployes.Location = new Point(0, 0);
@@ -519,6 +522,7 @@
 			lblRechercheEmployes.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblRechercheEmployes.Location = new Point(20, 48);
 			lblRechercheEmployes.Name = "lblRechercheEmployes";
+			lblRechercheEmployes.Size = new Size(83, 19);
 			lblRechercheEmployes.TabIndex = 0;
 			lblRechercheEmployes.Text = "Rechercher :";
 			// 
@@ -603,6 +607,7 @@
 			lblIdEmploye.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblIdEmploye.Location = new Point(15, 56);
 			lblIdEmploye.Name = "lblIdEmploye";
+			lblIdEmploye.Size = new Size(23, 19);
 			lblIdEmploye.TabIndex = 0;
 			lblIdEmploye.Text = "ID";
 			// 
@@ -624,6 +629,7 @@
 			lblPrenom.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblPrenom.Location = new Point(15, 106);
 			lblPrenom.Name = "lblPrenom";
+			lblPrenom.Size = new Size(57, 19);
 			lblPrenom.TabIndex = 2;
 			lblPrenom.Text = "Prénom";
 			// 
@@ -644,6 +650,7 @@
 			lblNom.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblNom.Location = new Point(15, 156);
 			lblNom.Name = "lblNom";
+			lblNom.Size = new Size(39, 19);
 			lblNom.TabIndex = 4;
 			lblNom.Text = "Nom";
 			// 
@@ -664,6 +671,7 @@
 			lblDateEmbauche.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblDateEmbauche.Location = new Point(15, 206);
 			lblDateEmbauche.Name = "lblDateEmbauche";
+			lblDateEmbauche.Size = new Size(72, 19);
 			lblDateEmbauche.TabIndex = 6;
 			lblDateEmbauche.Text = "Embauche";
 			// 
@@ -682,17 +690,18 @@
 			lblDateFinEmploi.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblDateFinEmploi.Location = new Point(15, 256);
 			lblDateFinEmploi.Name = "lblDateFinEmploi";
+			lblDateFinEmploi.Size = new Size(83, 19);
 			lblDateFinEmploi.TabIndex = 8;
 			lblDateFinEmploi.Text = "Fin d'emploi";
 			// 
 			// dtpDateFinEmploi
 			// 
+			dtpDateFinEmploi.Checked = false;
 			dtpDateFinEmploi.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			dtpDateFinEmploi.Format = DateTimePickerFormat.Short;
 			dtpDateFinEmploi.Location = new Point(140, 250);
 			dtpDateFinEmploi.Name = "dtpDateFinEmploi";
 			dtpDateFinEmploi.ShowCheckBox = true;
-			dtpDateFinEmploi.Checked = false;
 			dtpDateFinEmploi.Size = new Size(205, 25);
 			dtpDateFinEmploi.TabIndex = 9;
 			// 
@@ -702,6 +711,7 @@
 			lblDepartementEmploye.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblDepartementEmploye.Location = new Point(15, 306);
 			lblDepartementEmploye.Name = "lblDepartementEmploye";
+			lblDepartementEmploye.Size = new Size(90, 19);
 			lblDepartementEmploye.TabIndex = 10;
 			lblDepartementEmploye.Text = "Département";
 			// 
@@ -721,6 +731,7 @@
 			lblSalaire.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblSalaire.Location = new Point(15, 356);
 			lblSalaire.Name = "lblSalaire";
+			lblSalaire.Size = new Size(48, 19);
 			lblSalaire.TabIndex = 12;
 			lblSalaire.Text = "Salaire";
 			// 
@@ -842,65 +853,65 @@
 			btnAllerAuDernierBloc.UseVisualStyleBackColor = true;
 			btnAllerAuDernierBloc.Click += btnAllerAuDernierBloc_Click;
 			// 
-			// dgvDonneesRecuperees
+			// dgvEmployes
 			// 
-			dgvDonneesRecuperees.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-			dgvDonneesRecuperees.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			dgvDonneesRecuperees.Columns.AddRange(new DataGridViewColumn[] { idEmploye, prenomEmploye, nomEmploye, dateEmbauche, dateFinEmploi, idDepartement, salaire });
-			dgvDonneesRecuperees.Location = new Point(14, 296);
-			dgvDonneesRecuperees.Name = "dgvDonneesRecuperees";
-			dgvDonneesRecuperees.Size = new Size(641, 486);
-			dgvDonneesRecuperees.TabIndex = 11;
-			dgvDonneesRecuperees.SelectionChanged += dgvTable_SelectionChanged;
+			dgvEmployes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+			dgvEmployes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+			dgvEmployes.Columns.AddRange(new DataGridViewColumn[] { idEmploye, prenomEmploye, nomEmploye, dateEmbauche, dateFinEmploi, idDepartement, salaire });
+			dgvEmployes.Location = new Point(14, 296);
+			dgvEmployes.Name = "dgvEmployes";
+			dgvEmployes.Size = new Size(641, 486);
+			dgvEmployes.TabIndex = 11;
+			dgvEmployes.SelectionChanged += dgvTable_SelectionChanged;
 			// 
 			// idEmploye
 			// 
 			idEmploye.FillWeight = 90F;
+			idEmploye.DataPropertyName = "idEmploye";
 			idEmploye.HeaderText = "ID_Employé";
 			idEmploye.Name = "idEmploye";
-			idEmploye.Width = 89;
 			// 
 			// prenomEmploye
 			// 
 			prenomEmploye.FillWeight = 85F;
+			prenomEmploye.DataPropertyName = "prenom";
 			prenomEmploye.HeaderText = "Prénom";
 			prenomEmploye.Name = "prenomEmploye";
-			prenomEmploye.Width = 84;
 			// 
 			// nomEmploye
 			// 
 			nomEmploye.FillWeight = 85F;
+			nomEmploye.DataPropertyName = "nom";
 			nomEmploye.HeaderText = "Nom";
 			nomEmploye.Name = "nomEmploye";
-			nomEmploye.Width = 84;
 			// 
 			// dateEmbauche
 			// 
 			dateEmbauche.FillWeight = 90F;
+			dateEmbauche.DataPropertyName = "dateEmbauche";
 			dateEmbauche.HeaderText = "Date d'embauche";
 			dateEmbauche.Name = "dateEmbauche";
-			dateEmbauche.Width = 89;
 			// 
 			// dateFinEmploi
 			// 
 			dateFinEmploi.FillWeight = 90F;
+			dateFinEmploi.DataPropertyName = "dateFinEmploi";
 			dateFinEmploi.HeaderText = "Date fin d'emploi";
 			dateFinEmploi.Name = "dateFinEmploi";
-			dateFinEmploi.Width = 89;
 			// 
 			// idDepartement
 			// 
 			idDepartement.FillWeight = 105F;
+			idDepartement.DataPropertyName = "idDepartement";
 			idDepartement.HeaderText = "ID_Département";
 			idDepartement.Name = "idDepartement";
-			idDepartement.Width = 104;
 			// 
 			// salaire
 			// 
 			salaire.FillWeight = 75F;
+			salaire.DataPropertyName = "salaire";
 			salaire.HeaderText = "Salaire";
 			salaire.Name = "salaire";
-			salaire.Width = 74;
 			// 
 			// lblNbEmployes
 			// 
@@ -923,6 +934,7 @@
 			panelEmployesParProjets.Controls.Add(lblNbEmployesAssignes);
 			panelEmployesParProjets.Controls.Add(btnAssignerEmploye);
 			panelEmployesParProjets.Controls.Add(btnRetirerEmploye);
+			panelEmployesParProjets.Controls.Add(btnEnregistrerModificationsEmployesParProjets);
 			panelEmployesParProjets.Controls.Add(lblEmployesDisponibles);
 			panelEmployesParProjets.Controls.Add(dgvEmployesDisponibles);
 			panelEmployesParProjets.Controls.Add(lblNbEmployesDisponibles);
@@ -969,6 +981,7 @@
 			lblChoixProjet.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblChoixProjet.Location = new Point(20, 48);
 			lblChoixProjet.Name = "lblChoixProjet";
+			lblChoixProjet.Size = new Size(52, 19);
 			lblChoixProjet.TabIndex = 0;
 			lblChoixProjet.Text = "Projet :";
 			// 
@@ -1008,6 +1021,7 @@
 			lblEmployesAssignes.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
 			lblEmployesAssignes.Location = new Point(14, 296);
 			lblEmployesAssignes.Name = "lblEmployesAssignes";
+			lblEmployesAssignes.Size = new Size(132, 19);
 			lblEmployesAssignes.TabIndex = 2;
 			lblEmployesAssignes.Text = "Employés assignés";
 			// 
@@ -1023,21 +1037,25 @@
 			// 
 			// colEmpAssId
 			// 
+			colEmpAssId.DataPropertyName = "idEmploye";
 			colEmpAssId.HeaderText = "ID_Employé";
 			colEmpAssId.Name = "colEmpAssId";
 			// 
 			// colEmpAssPrenom
 			// 
+			colEmpAssPrenom.DataPropertyName = "prenom";
 			colEmpAssPrenom.HeaderText = "Prénom";
 			colEmpAssPrenom.Name = "colEmpAssPrenom";
 			// 
 			// colEmpAssNom
 			// 
+			colEmpAssNom.DataPropertyName = "nom";
 			colEmpAssNom.HeaderText = "Nom";
 			colEmpAssNom.Name = "colEmpAssNom";
 			// 
 			// colEmpAssRole
 			// 
+			colEmpAssRole.DataPropertyName = "role";
 			colEmpAssRole.HeaderText = "Rôle";
 			colEmpAssRole.Name = "colEmpAssRole";
 			// 
@@ -1076,12 +1094,25 @@
 			btnRetirerEmploye.UseVisualStyleBackColor = true;
 			btnRetirerEmploye.Click += btnRetirerEmploye_Click;
 			// 
+			// btnEnregistrerModificationsEmployesParProjets
+			// 
+			btnEnregistrerModificationsEmployesParProjets.Cursor = Cursors.Hand;
+			btnEnregistrerModificationsEmployesParProjets.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnEnregistrerModificationsEmployesParProjets.Location = new Point(471, 600);
+			btnEnregistrerModificationsEmployesParProjets.Name = "btnEnregistrerModificationsEmployesParProjets";
+			btnEnregistrerModificationsEmployesParProjets.Size = new Size(100, 40);
+			btnEnregistrerModificationsEmployesParProjets.TabIndex = 14;
+			btnEnregistrerModificationsEmployesParProjets.Text = "Enregistrer";
+			btnEnregistrerModificationsEmployesParProjets.UseVisualStyleBackColor = true;
+			btnEnregistrerModificationsEmployesParProjets.Click += btnEnregistrerModifications_Click;
+			// 
 			// lblEmployesDisponibles
 			// 
 			lblEmployesDisponibles.AutoSize = true;
 			lblEmployesDisponibles.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
 			lblEmployesDisponibles.Location = new Point(588, 296);
 			lblEmployesDisponibles.Name = "lblEmployesDisponibles";
+			lblEmployesDisponibles.Size = new Size(153, 19);
 			lblEmployesDisponibles.TabIndex = 7;
 			lblEmployesDisponibles.Text = "Employés disponibles";
 			// 
@@ -1097,16 +1128,19 @@
 			// 
 			// colEmpDispoId
 			// 
+			colEmpDispoId.DataPropertyName = "idEmploye";
 			colEmpDispoId.HeaderText = "ID_Employé";
 			colEmpDispoId.Name = "colEmpDispoId";
 			// 
 			// colEmpDispoPrenom
 			// 
+			colEmpDispoPrenom.DataPropertyName = "prenom";
 			colEmpDispoPrenom.HeaderText = "Prénom";
 			colEmpDispoPrenom.Name = "colEmpDispoPrenom";
 			// 
 			// colEmpDispoNom
 			// 
+			colEmpDispoNom.DataPropertyName = "nom";
 			colEmpDispoNom.HeaderText = "Nom";
 			colEmpDispoNom.Name = "colEmpDispoNom";
 			// 
@@ -1127,6 +1161,7 @@
 			lblRoleEmployeProjet.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblRoleEmployeProjet.Location = new Point(14, 786);
 			lblRoleEmployeProjet.Name = "lblRoleEmployeProjet";
+			lblRoleEmployeProjet.Size = new Size(42, 19);
 			lblRoleEmployeProjet.TabIndex = 10;
 			lblRoleEmployeProjet.Text = "Rôle :";
 			// 
@@ -1146,6 +1181,7 @@
 			lblFiltreEmployesDisponibles.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblFiltreEmployesDisponibles.Location = new Point(588, 786);
 			lblFiltreEmployesDisponibles.Name = "lblFiltreEmployesDisponibles";
+			lblFiltreEmployesDisponibles.Size = new Size(51, 19);
 			lblFiltreEmployesDisponibles.TabIndex = 12;
 			lblFiltreEmployesDisponibles.Text = "Filtrer :";
 			// 
@@ -1207,6 +1243,7 @@
 			lblChoixDepartement.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblChoixDepartement.Location = new Point(20, 48);
 			lblChoixDepartement.Name = "lblChoixDepartement";
+			lblChoixDepartement.Size = new Size(97, 19);
 			lblChoixDepartement.TabIndex = 0;
 			lblChoixDepartement.Text = "Département :";
 			// 
@@ -1252,31 +1289,37 @@
 			// 
 			// colEmpDepId
 			// 
+			colEmpDepId.DataPropertyName = "idEmploye";
 			colEmpDepId.HeaderText = "ID_Employé";
 			colEmpDepId.Name = "colEmpDepId";
 			// 
 			// colEmpDepPrenom
 			// 
+			colEmpDepPrenom.DataPropertyName = "prenom";
 			colEmpDepPrenom.HeaderText = "Prénom";
 			colEmpDepPrenom.Name = "colEmpDepPrenom";
 			// 
 			// colEmpDepNom
 			// 
+			colEmpDepNom.DataPropertyName = "nom";
 			colEmpDepNom.HeaderText = "Nom";
 			colEmpDepNom.Name = "colEmpDepNom";
 			// 
 			// colEmpDepDateEmbauche
 			// 
+			colEmpDepDateEmbauche.DataPropertyName = "dateEmbauche";
 			colEmpDepDateEmbauche.HeaderText = "Date d'embauche";
 			colEmpDepDateEmbauche.Name = "colEmpDepDateEmbauche";
 			// 
 			// colEmpDepDateFinEmploi
 			// 
+			colEmpDepDateFinEmploi.DataPropertyName = "dateFinEmploi";
 			colEmpDepDateFinEmploi.HeaderText = "Date fin d'emploi";
 			colEmpDepDateFinEmploi.Name = "colEmpDepDateFinEmploi";
 			// 
 			// colEmpDepSalaire
 			// 
+			colEmpDepSalaire.DataPropertyName = "salaire";
 			colEmpDepSalaire.HeaderText = "Salaire";
 			colEmpDepSalaire.Name = "colEmpDepSalaire";
 			// 
@@ -1296,6 +1339,7 @@
 			gpDeplacer.Controls.Add(lblDepartementCible);
 			gpDeplacer.Controls.Add(cboDepartementCible);
 			gpDeplacer.Controls.Add(btnDeplacer);
+			gpDeplacer.Controls.Add(btnEnregistrerModificationsEmployesParDepartement);
 			gpDeplacer.Font = new Font("Segoe UI Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
 			gpDeplacer.ForeColor = SystemColors.ControlText;
 			gpDeplacer.Location = new Point(14, 760);
@@ -1311,6 +1355,7 @@
 			lblDepartementCible.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblDepartementCible.Location = new Point(20, 41);
 			lblDepartementCible.Name = "lblDepartementCible";
+			lblDepartementCible.Size = new Size(42, 19);
 			lblDepartementCible.TabIndex = 0;
 			lblDepartementCible.Text = "Vers :";
 			// 
@@ -1335,6 +1380,18 @@
 			btnDeplacer.Text = "Déplacer";
 			btnDeplacer.UseVisualStyleBackColor = true;
 			btnDeplacer.Click += btnDeplacer_Click;
+			// 
+			// btnEnregistrerModificationsEmployesParDepartement
+			// 
+			btnEnregistrerModificationsEmployesParDepartement.Cursor = Cursors.Hand;
+			btnEnregistrerModificationsEmployesParDepartement.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnEnregistrerModificationsEmployesParDepartement.Location = new Point(555, 33);
+			btnEnregistrerModificationsEmployesParDepartement.Name = "btnEnregistrerModificationsEmployesParDepartement";
+			btnEnregistrerModificationsEmployesParDepartement.Size = new Size(140, 36);
+			btnEnregistrerModificationsEmployesParDepartement.TabIndex = 3;
+			btnEnregistrerModificationsEmployesParDepartement.Text = "Enregistrer";
+			btnEnregistrerModificationsEmployesParDepartement.UseVisualStyleBackColor = true;
+			btnEnregistrerModificationsEmployesParDepartement.Click += btnEnregistrerModifications_Click;
 			// 
 			// panelEmployesProjets
 			// 
@@ -1400,6 +1457,7 @@
 			lblRechercheEmployesProjets.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblRechercheEmployesProjets.Location = new Point(20, 48);
 			lblRechercheEmployesProjets.Name = "lblRechercheEmployesProjets";
+			lblRechercheEmployesProjets.Size = new Size(83, 19);
 			lblRechercheEmployesProjets.TabIndex = 0;
 			lblRechercheEmployesProjets.Text = "Rechercher :";
 			// 
@@ -1476,6 +1534,7 @@
 			lblEmployeAffectation.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblEmployeAffectation.Location = new Point(15, 56);
 			lblEmployeAffectation.Name = "lblEmployeAffectation";
+			lblEmployeAffectation.Size = new Size(61, 19);
 			lblEmployeAffectation.TabIndex = 0;
 			lblEmployeAffectation.Text = "Employé";
 			// 
@@ -1495,6 +1554,7 @@
 			lblProjetAffectation.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblProjetAffectation.Location = new Point(15, 106);
 			lblProjetAffectation.Name = "lblProjetAffectation";
+			lblProjetAffectation.Size = new Size(45, 19);
 			lblProjetAffectation.TabIndex = 2;
 			lblProjetAffectation.Text = "Projet";
 			// 
@@ -1514,6 +1574,7 @@
 			lblRoleAffectation.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblRoleAffectation.Location = new Point(15, 156);
 			lblRoleAffectation.Name = "lblRoleAffectation";
+			lblRoleAffectation.Size = new Size(35, 19);
 			lblRoleAffectation.TabIndex = 4;
 			lblRoleAffectation.Text = "Rôle";
 			// 
@@ -1647,16 +1708,19 @@
 			// 
 			// colEmployesProjetsIdEmploye
 			// 
+			colEmployesProjetsIdEmploye.DataPropertyName = "idEmploye";
 			colEmployesProjetsIdEmploye.HeaderText = "ID_Employé";
 			colEmployesProjetsIdEmploye.Name = "colEmployesProjetsIdEmploye";
 			// 
 			// colEmployesProjetsIdProjet
 			// 
+			colEmployesProjetsIdProjet.DataPropertyName = "idProjet";
 			colEmployesProjetsIdProjet.HeaderText = "ID_Projet";
 			colEmployesProjetsIdProjet.Name = "colEmployesProjetsIdProjet";
 			// 
 			// colEmployesProjetsIdRole
 			// 
+			colEmployesProjetsIdRole.DataPropertyName = "idRole";
 			colEmployesProjetsIdRole.HeaderText = "ID_Rôle";
 			colEmployesProjetsIdRole.Name = "colEmployesProjetsIdRole";
 			// 
@@ -1735,6 +1799,7 @@
 			lblRechercheProjets.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblRechercheProjets.Location = new Point(20, 48);
 			lblRechercheProjets.Name = "lblRechercheProjets";
+			lblRechercheProjets.Size = new Size(83, 19);
 			lblRechercheProjets.TabIndex = 0;
 			lblRechercheProjets.Text = "Rechercher :";
 			// 
@@ -1813,6 +1878,7 @@
 			lblIdProjet.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblIdProjet.Location = new Point(15, 56);
 			lblIdProjet.Name = "lblIdProjet";
+			lblIdProjet.Size = new Size(23, 19);
 			lblIdProjet.TabIndex = 0;
 			lblIdProjet.Text = "ID";
 			// 
@@ -1834,6 +1900,7 @@
 			lblNomProjet.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblNomProjet.Location = new Point(15, 106);
 			lblNomProjet.Name = "lblNomProjet";
+			lblNomProjet.Size = new Size(39, 19);
 			lblNomProjet.TabIndex = 2;
 			lblNomProjet.Text = "Nom";
 			// 
@@ -1854,6 +1921,7 @@
 			lblDateDebutProjet.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblDateDebutProjet.Location = new Point(15, 156);
 			lblDateDebutProjet.Name = "lblDateDebutProjet";
+			lblDateDebutProjet.Size = new Size(47, 19);
 			lblDateDebutProjet.TabIndex = 4;
 			lblDateDebutProjet.Text = "Début";
 			// 
@@ -1872,17 +1940,18 @@
 			lblDateFinProjet.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblDateFinProjet.Location = new Point(15, 206);
 			lblDateFinProjet.Name = "lblDateFinProjet";
+			lblDateFinProjet.Size = new Size(27, 19);
 			lblDateFinProjet.TabIndex = 6;
 			lblDateFinProjet.Text = "Fin";
 			// 
 			// dtpDateFinProjet
 			// 
+			dtpDateFinProjet.Checked = false;
 			dtpDateFinProjet.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			dtpDateFinProjet.Format = DateTimePickerFormat.Short;
 			dtpDateFinProjet.Location = new Point(140, 200);
 			dtpDateFinProjet.Name = "dtpDateFinProjet";
 			dtpDateFinProjet.ShowCheckBox = true;
-			dtpDateFinProjet.Checked = false;
 			dtpDateFinProjet.Size = new Size(205, 25);
 			dtpDateFinProjet.TabIndex = 7;
 			// 
@@ -2006,21 +2075,25 @@
 			// 
 			// colProjetsId
 			// 
+			colProjetsId.DataPropertyName = "idProjet";
 			colProjetsId.HeaderText = "ID_Projet";
 			colProjetsId.Name = "colProjetsId";
 			// 
 			// colProjetsNom
 			// 
+			colProjetsNom.DataPropertyName = "nomProjet";
 			colProjetsNom.HeaderText = "Nom du projet";
 			colProjetsNom.Name = "colProjetsNom";
 			// 
 			// colProjetsDateDebut
 			// 
+			colProjetsDateDebut.DataPropertyName = "dateDebut";
 			colProjetsDateDebut.HeaderText = "Date de début";
 			colProjetsDateDebut.Name = "colProjetsDateDebut";
 			// 
 			// colProjetsDateFin
 			// 
+			colProjetsDateFin.DataPropertyName = "dateFin";
 			colProjetsDateFin.HeaderText = "Date de fin";
 			colProjetsDateFin.Name = "colProjetsDateFin";
 			// 
@@ -2099,6 +2172,7 @@
 			lblRechercheDepartements.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblRechercheDepartements.Location = new Point(20, 48);
 			lblRechercheDepartements.Name = "lblRechercheDepartements";
+			lblRechercheDepartements.Size = new Size(83, 19);
 			lblRechercheDepartements.TabIndex = 0;
 			lblRechercheDepartements.Text = "Rechercher :";
 			// 
@@ -2173,6 +2247,7 @@
 			lblIdDepartement.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblIdDepartement.Location = new Point(15, 56);
 			lblIdDepartement.Name = "lblIdDepartement";
+			lblIdDepartement.Size = new Size(23, 19);
 			lblIdDepartement.TabIndex = 0;
 			lblIdDepartement.Text = "ID";
 			// 
@@ -2194,6 +2269,7 @@
 			lblNomDepartement.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblNomDepartement.Location = new Point(15, 106);
 			lblNomDepartement.Name = "lblNomDepartement";
+			lblNomDepartement.Size = new Size(39, 19);
 			lblNomDepartement.TabIndex = 2;
 			lblNomDepartement.Text = "Nom";
 			// 
@@ -2328,11 +2404,13 @@
 			// 
 			// colDepartementsId
 			// 
+			colDepartementsId.DataPropertyName = "idDepartement";
 			colDepartementsId.HeaderText = "ID_Département";
 			colDepartementsId.Name = "colDepartementsId";
 			// 
 			// colDepartementsNom
 			// 
+			colDepartementsNom.DataPropertyName = "nomDepartement";
 			colDepartementsNom.HeaderText = "Nom du département";
 			colDepartementsNom.Name = "colDepartementsNom";
 			// 
@@ -2357,6 +2435,7 @@
 			panelProjetsUnEmploye.Controls.Add(lblNbProjetsAssignes);
 			panelProjetsUnEmploye.Controls.Add(btnAssignerProjet);
 			panelProjetsUnEmploye.Controls.Add(btnRetirerProjet);
+			panelProjetsUnEmploye.Controls.Add(btnEnregistrerModificationsProjetsUnEmploye);
 			panelProjetsUnEmploye.Controls.Add(lblProjetsDisponibles);
 			panelProjetsUnEmploye.Controls.Add(dgvProjetsDisponibles);
 			panelProjetsUnEmploye.Controls.Add(lblNbProjetsDisponibles);
@@ -2403,6 +2482,7 @@
 			lblChoixEmploye.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblChoixEmploye.Location = new Point(20, 48);
 			lblChoixEmploye.Name = "lblChoixEmploye";
+			lblChoixEmploye.Size = new Size(68, 19);
 			lblChoixEmploye.TabIndex = 0;
 			lblChoixEmploye.Text = "Employé :";
 			// 
@@ -2442,6 +2522,7 @@
 			lblProjetsAssignes.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
 			lblProjetsAssignes.Location = new Point(14, 296);
 			lblProjetsAssignes.Name = "lblProjetsAssignes";
+			lblProjetsAssignes.Size = new Size(115, 19);
 			lblProjetsAssignes.TabIndex = 2;
 			lblProjetsAssignes.Text = "Projets assignés";
 			// 
@@ -2457,26 +2538,31 @@
 			// 
 			// colProjAssId
 			// 
+			colProjAssId.DataPropertyName = "idProjet";
 			colProjAssId.HeaderText = "ID_Projet";
 			colProjAssId.Name = "colProjAssId";
 			// 
 			// colProjAssNom
 			// 
+			colProjAssNom.DataPropertyName = "nomProjet";
 			colProjAssNom.HeaderText = "Nom du projet";
 			colProjAssNom.Name = "colProjAssNom";
 			// 
 			// colProjAssDateDebut
 			// 
+			colProjAssDateDebut.DataPropertyName = "dateDebut";
 			colProjAssDateDebut.HeaderText = "Date de début";
 			colProjAssDateDebut.Name = "colProjAssDateDebut";
 			// 
 			// colProjAssDateFin
 			// 
+			colProjAssDateFin.DataPropertyName = "dateFin";
 			colProjAssDateFin.HeaderText = "Date de fin";
 			colProjAssDateFin.Name = "colProjAssDateFin";
 			// 
 			// colProjAssRole
 			// 
+			colProjAssRole.DataPropertyName = "role";
 			colProjAssRole.HeaderText = "Rôle";
 			colProjAssRole.Name = "colProjAssRole";
 			// 
@@ -2515,12 +2601,25 @@
 			btnRetirerProjet.UseVisualStyleBackColor = true;
 			btnRetirerProjet.Click += btnRetirerProjet_Click;
 			// 
+			// btnEnregistrerModificationsProjetsUnEmploye
+			// 
+			btnEnregistrerModificationsProjetsUnEmploye.Cursor = Cursors.Hand;
+			btnEnregistrerModificationsProjetsUnEmploye.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			btnEnregistrerModificationsProjetsUnEmploye.Location = new Point(471, 600);
+			btnEnregistrerModificationsProjetsUnEmploye.Name = "btnEnregistrerModificationsProjetsUnEmploye";
+			btnEnregistrerModificationsProjetsUnEmploye.Size = new Size(100, 40);
+			btnEnregistrerModificationsProjetsUnEmploye.TabIndex = 14;
+			btnEnregistrerModificationsProjetsUnEmploye.Text = "Enregistrer";
+			btnEnregistrerModificationsProjetsUnEmploye.UseVisualStyleBackColor = true;
+			btnEnregistrerModificationsProjetsUnEmploye.Click += btnEnregistrerModifications_Click;
+			// 
 			// lblProjetsDisponibles
 			// 
 			lblProjetsDisponibles.AutoSize = true;
 			lblProjetsDisponibles.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
 			lblProjetsDisponibles.Location = new Point(588, 296);
 			lblProjetsDisponibles.Name = "lblProjetsDisponibles";
+			lblProjetsDisponibles.Size = new Size(136, 19);
 			lblProjetsDisponibles.TabIndex = 7;
 			lblProjetsDisponibles.Text = "Projets disponibles";
 			// 
@@ -2536,21 +2635,25 @@
 			// 
 			// colProjDispoId
 			// 
+			colProjDispoId.DataPropertyName = "idProjet";
 			colProjDispoId.HeaderText = "ID_Projet";
 			colProjDispoId.Name = "colProjDispoId";
 			// 
 			// colProjDispoNom
 			// 
+			colProjDispoNom.DataPropertyName = "nomProjet";
 			colProjDispoNom.HeaderText = "Nom du projet";
 			colProjDispoNom.Name = "colProjDispoNom";
 			// 
 			// colProjDispoDateDebut
 			// 
+			colProjDispoDateDebut.DataPropertyName = "dateDebut";
 			colProjDispoDateDebut.HeaderText = "Date de début";
 			colProjDispoDateDebut.Name = "colProjDispoDateDebut";
 			// 
 			// colProjDispoDateFin
 			// 
+			colProjDispoDateFin.DataPropertyName = "dateFin";
 			colProjDispoDateFin.HeaderText = "Date de fin";
 			colProjDispoDateFin.Name = "colProjDispoDateFin";
 			// 
@@ -2571,6 +2674,7 @@
 			lblRoleProjetEmploye.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblRoleProjetEmploye.Location = new Point(14, 786);
 			lblRoleProjetEmploye.Name = "lblRoleProjetEmploye";
+			lblRoleProjetEmploye.Size = new Size(42, 19);
 			lblRoleProjetEmploye.TabIndex = 10;
 			lblRoleProjetEmploye.Text = "Rôle :";
 			// 
@@ -2590,6 +2694,7 @@
 			lblFiltreProjetsDisponibles.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblFiltreProjetsDisponibles.Location = new Point(588, 786);
 			lblFiltreProjetsDisponibles.Name = "lblFiltreProjetsDisponibles";
+			lblFiltreProjetsDisponibles.Size = new Size(51, 19);
 			lblFiltreProjetsDisponibles.TabIndex = 12;
 			lblFiltreProjetsDisponibles.Text = "Filtrer :";
 			// 
@@ -2668,6 +2773,7 @@
 			lblRechercheRoles.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblRechercheRoles.Location = new Point(20, 48);
 			lblRechercheRoles.Name = "lblRechercheRoles";
+			lblRechercheRoles.Size = new Size(83, 19);
 			lblRechercheRoles.TabIndex = 0;
 			lblRechercheRoles.Text = "Rechercher :";
 			// 
@@ -2742,6 +2848,7 @@
 			lblIdRole.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblIdRole.Location = new Point(15, 56);
 			lblIdRole.Name = "lblIdRole";
+			lblIdRole.Size = new Size(23, 19);
 			lblIdRole.TabIndex = 0;
 			lblIdRole.Text = "ID";
 			// 
@@ -2763,6 +2870,7 @@
 			lblNomRole.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			lblNomRole.Location = new Point(15, 106);
 			lblNomRole.Name = "lblNomRole";
+			lblNomRole.Size = new Size(39, 19);
 			lblNomRole.TabIndex = 2;
 			lblNomRole.Text = "Nom";
 			// 
@@ -2897,11 +3005,13 @@
 			// 
 			// colRolesId
 			// 
+			colRolesId.DataPropertyName = "idRole";
 			colRolesId.HeaderText = "ID_Rôle";
 			colRolesId.Name = "colRolesId";
 			// 
 			// colRolesNom
 			// 
+			colRolesNom.DataPropertyName = "nomRole";
 			colRolesNom.HeaderText = "Nom du rôle";
 			colRolesNom.Name = "colRolesNom";
 			// 
@@ -2954,13 +3064,12 @@
 			panelMenu.PerformLayout();
 			panelContenu.ResumeLayout(false);
 			panelEmployes.ResumeLayout(false);
-			panelEmployes.PerformLayout();
 			gpActions.ResumeLayout(false);
 			gpActions.PerformLayout();
 			gpEmploye.ResumeLayout(false);
 			gpEmploye.PerformLayout();
 			((System.ComponentModel.ISupportInitialize)nudSalaire).EndInit();
-			((System.ComponentModel.ISupportInitialize)dgvDonneesRecuperees).EndInit();
+			((System.ComponentModel.ISupportInitialize)dgvEmployes).EndInit();
 			panelEmployesParProjets.ResumeLayout(false);
 			panelEmployesParProjets.PerformLayout();
 			gpSelectionProjet.ResumeLayout(false);
@@ -2968,28 +3077,24 @@
 			((System.ComponentModel.ISupportInitialize)dgvEmployesAssignes).EndInit();
 			((System.ComponentModel.ISupportInitialize)dgvEmployesDisponibles).EndInit();
 			panelEmployesParDepartement.ResumeLayout(false);
-			panelEmployesParDepartement.PerformLayout();
 			gpSelectionDepartement.ResumeLayout(false);
 			gpSelectionDepartement.PerformLayout();
 			((System.ComponentModel.ISupportInitialize)dgvEmployesDuDepartement).EndInit();
 			gpDeplacer.ResumeLayout(false);
 			gpDeplacer.PerformLayout();
 			panelEmployesProjets.ResumeLayout(false);
-			panelEmployesProjets.PerformLayout();
 			gpActionsEmployesProjets.ResumeLayout(false);
 			gpActionsEmployesProjets.PerformLayout();
 			gpEmployeProjet.ResumeLayout(false);
 			gpEmployeProjet.PerformLayout();
 			((System.ComponentModel.ISupportInitialize)dgvEmployesProjets).EndInit();
 			panelProjets.ResumeLayout(false);
-			panelProjets.PerformLayout();
 			gpActionsProjets.ResumeLayout(false);
 			gpActionsProjets.PerformLayout();
 			gpProjet.ResumeLayout(false);
 			gpProjet.PerformLayout();
 			((System.ComponentModel.ISupportInitialize)dgvProjets).EndInit();
 			panelDepartements.ResumeLayout(false);
-			panelDepartements.PerformLayout();
 			gpActionsDepartements.ResumeLayout(false);
 			gpActionsDepartements.PerformLayout();
 			gpDepartement.ResumeLayout(false);
@@ -3002,14 +3107,12 @@
 			((System.ComponentModel.ISupportInitialize)dgvProjetsAssignes).EndInit();
 			((System.ComponentModel.ISupportInitialize)dgvProjetsDisponibles).EndInit();
 			panelRoles.ResumeLayout(false);
-			panelRoles.PerformLayout();
 			gpActionsRoles.ResumeLayout(false);
 			gpActionsRoles.PerformLayout();
 			gpRole.ResumeLayout(false);
 			gpRole.PerformLayout();
 			((System.ComponentModel.ISupportInitialize)dgvRoles).EndInit();
 			panelEnTete.ResumeLayout(false);
-			panelEnTete.PerformLayout();
 			ResumeLayout(false);
 		}
 
@@ -3059,7 +3162,7 @@
 		private Button btnSuivantUn;
 		private Button btnSuivantDixMille;
 		private Button btnAllerAuDernierBloc;
-		private DataGridView dgvDonneesRecuperees;
+		private DataGridView dgvEmployes;
 		private Label lblNbEmployes;
 		private Panel panelEmployesParProjets;
 		private Label lblTitreEmployesParProjets;
@@ -3073,6 +3176,7 @@
 		private Label lblNbEmployesAssignes;
 		private Button btnAssignerEmploye;
 		private Button btnRetirerEmploye;
+		private Button btnEnregistrerModificationsEmployesParProjets;
 		private Label lblEmployesDisponibles;
 		private DataGridView dgvEmployesDisponibles;
 		private Label lblNbEmployesDisponibles;
@@ -3093,6 +3197,7 @@
 		private Label lblDepartementCible;
 		private ComboBox cboDepartementCible;
 		private Button btnDeplacer;
+		private Button btnEnregistrerModificationsEmployesParDepartement;
 		private Panel panelEmployesProjets;
 		private ProgressBar progressBarEmployesProjets;
 		private Label lblChargementEmployesProjets;
@@ -3186,6 +3291,7 @@
 		private Label lblNbProjetsAssignes;
 		private Button btnAssignerProjet;
 		private Button btnRetirerProjet;
+		private Button btnEnregistrerModificationsProjetsUnEmploye;
 		private Label lblProjetsDisponibles;
 		private DataGridView dgvProjetsDisponibles;
 		private Label lblNbProjetsDisponibles;

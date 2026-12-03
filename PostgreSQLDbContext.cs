@@ -16,7 +16,7 @@ public class PostgreSQLDbContext : DbContext
 
     protected static DbContextOptions UsePostgreSqlServerOptions()
     {
-        string chaineConnexion = "Host=localhost; Database=postgres; Username=postgres; Password=" + MotDePassePostgres;
+        string chaineConnexion = "Host=localhost; Database=postgres; Username=postgres; Password=" + "admin";
         return new DbContextOptionsBuilder().UseNpgsql(chaineConnexion).Options;
 
     }
