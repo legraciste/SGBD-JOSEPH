@@ -38,6 +38,15 @@
             btnProjets = new Button();
             btnDepartements = new Button();
             panelContenu = new Panel();
+            panelControlesCommuns = new Panel();
+            dataGridView1 = new DataGridView();
+            idEmploye = new DataGridViewTextBoxColumn();
+            prenomEmploye = new DataGridViewTextBoxColumn();
+            nomEmploye = new DataGridViewTextBoxColumn();
+            dateEmbauche = new DataGridViewTextBoxColumn();
+            dateFinEmploi = new DataGridViewTextBoxColumn();
+            idDepartement = new DataGridViewTextBoxColumn();
+            salaire = new DataGridViewTextBoxColumn();
             panelProjetsUnEmploye = new Panel();
             panelDepartements = new Panel();
             panelProjets = new Panel();
@@ -47,19 +56,11 @@
             panelEmployes = new Panel();
             panelEnTete = new Panel();
             lblTitreApplication = new Label();
-            dataGridView1 = new DataGridView();
-            idEmploye = new DataGridViewTextBoxColumn();
-            prenomEmploye = new DataGridViewTextBoxColumn();
-            nomEmploye = new DataGridViewTextBoxColumn();
-            dateEmbauche = new DataGridViewTextBoxColumn();
-            dateFinEmploi = new DataGridViewTextBoxColumn();
-            idDepartement = new DataGridViewTextBoxColumn();
-            salaire = new DataGridViewTextBoxColumn();
             panelMenu.SuspendLayout();
             panelContenu.SuspendLayout();
-            panelProjetsUnEmploye.SuspendLayout();
-            panelEnTete.SuspendLayout();
+            panelControlesCommuns.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            panelEnTete.SuspendLayout();
             SuspendLayout();
             // 
             // panelMenu
@@ -172,6 +173,7 @@
             // 
             panelContenu.BackColor = SystemColors.ControlLightLight;
             panelContenu.BorderStyle = BorderStyle.Fixed3D;
+            panelContenu.Controls.Add(panelControlesCommuns);
             panelContenu.Controls.Add(panelProjetsUnEmploye);
             panelContenu.Controls.Add(panelDepartements);
             panelContenu.Controls.Add(panelProjets);
@@ -185,10 +187,72 @@
             panelContenu.Size = new Size(1046, 869);
             panelContenu.TabIndex = 1;
             // 
+            // panelControlesCommuns
+            // 
+            panelControlesCommuns.BackColor = SystemColors.ActiveCaptionText;
+            panelControlesCommuns.Controls.Add(dataGridView1);
+            panelControlesCommuns.Dock = DockStyle.Fill;
+            panelControlesCommuns.Location = new Point(0, 0);
+            panelControlesCommuns.Name = "panelControlesCommuns";
+            panelControlesCommuns.Size = new Size(1042, 865);
+            panelControlesCommuns.TabIndex = 2;
+            panelControlesCommuns.Visible = false;
+            // 
+            // dataGridView1
+            // 
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { idEmploye, prenomEmploye, nomEmploye, dateEmbauche, dateFinEmploi, idDepartement, salaire });
+            dataGridView1.Location = new Point(20, 126);
+            dataGridView1.Name = "dataGridView1";
+            dataGridView1.Size = new Size(1002, 506);
+            dataGridView1.TabIndex = 0;
+            // 
+            // idEmploye
+            // 
+            idEmploye.HeaderText = "ID_Employé";
+            idEmploye.Name = "idEmploye";
+            idEmploye.Width = 150;
+            // 
+            // prenomEmploye
+            // 
+            prenomEmploye.HeaderText = "Prenom";
+            prenomEmploye.Name = "prenomEmploye";
+            prenomEmploye.Width = 120;
+            // 
+            // nomEmploye
+            // 
+            nomEmploye.HeaderText = "Nom";
+            nomEmploye.Name = "nomEmploye";
+            nomEmploye.Width = 120;
+            // 
+            // dateEmbauche
+            // 
+            dateEmbauche.FillWeight = 120F;
+            dateEmbauche.HeaderText = "Date d'embauche";
+            dateEmbauche.Name = "dateEmbauche";
+            dateEmbauche.Width = 150;
+            // 
+            // dateFinEmploi
+            // 
+            dateFinEmploi.HeaderText = "Date fin d'emploi";
+            dateFinEmploi.Name = "dateFinEmploi";
+            dateFinEmploi.Width = 150;
+            // 
+            // idDepartement
+            // 
+            idDepartement.HeaderText = "ID_Département";
+            idDepartement.Name = "idDepartement";
+            idDepartement.Width = 150;
+            // 
+            // salaire
+            // 
+            salaire.HeaderText = "Salaire";
+            salaire.Name = "salaire";
+            salaire.Width = 150;
+            // 
             // panelProjetsUnEmploye
             // 
             panelProjetsUnEmploye.BackColor = SystemColors.InactiveCaption;
-            panelProjetsUnEmploye.Controls.Add(dataGridView1);
             panelProjetsUnEmploye.Dock = DockStyle.Fill;
             panelProjetsUnEmploye.ForeColor = SystemColors.ControlLightLight;
             panelProjetsUnEmploye.Location = new Point(0, 0);
@@ -281,58 +345,6 @@
             lblTitreApplication.Text = "SGBD - Joseph";
             lblTitreApplication.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // dataGridView1
-            // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { idEmploye, prenomEmploye, nomEmploye, dateEmbauche, dateFinEmploi, idDepartement, salaire });
-            dataGridView1.Location = new Point(20, 126);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(1002, 506);
-            dataGridView1.TabIndex = 0;
-            // 
-            // idEmploye
-            // 
-            idEmploye.HeaderText = "ID_Employé";
-            idEmploye.Name = "idEmploye";
-            idEmploye.Width = 150;
-            // 
-            // prenomEmploye
-            // 
-            prenomEmploye.HeaderText = "Prenom";
-            prenomEmploye.Name = "prenomEmploye";
-            prenomEmploye.Width = 120;
-            // 
-            // nomEmploye
-            // 
-            nomEmploye.HeaderText = "Nom";
-            nomEmploye.Name = "nomEmploye";
-            nomEmploye.Width = 120;
-            // 
-            // dateEmbauche
-            // 
-            dateEmbauche.FillWeight = 120F;
-            dateEmbauche.HeaderText = "Date d'embauche";
-            dateEmbauche.Name = "dateEmbauche";
-            dateEmbauche.Width = 150;
-            // 
-            // dateFinEmploi
-            // 
-            dateFinEmploi.HeaderText = "Date fin d'emploi";
-            dateFinEmploi.Name = "dateFinEmploi";
-            dateFinEmploi.Width = 150;
-            // 
-            // idDepartement
-            // 
-            idDepartement.HeaderText = "ID_Département";
-            idDepartement.Name = "idDepartement";
-            idDepartement.Width = 150;
-            // 
-            // salaire
-            // 
-            salaire.HeaderText = "Salaire";
-            salaire.Name = "salaire";
-            salaire.Width = 150;
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -346,9 +358,9 @@
             panelMenu.ResumeLayout(false);
             panelMenu.PerformLayout();
             panelContenu.ResumeLayout(false);
-            panelProjetsUnEmploye.ResumeLayout(false);
-            panelEnTete.ResumeLayout(false);
+            panelControlesCommuns.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            panelEnTete.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -381,5 +393,6 @@
         private DataGridViewTextBoxColumn dateFinEmploi;
         private DataGridViewTextBoxColumn idDepartement;
         private DataGridViewTextBoxColumn salaire;
+        private Panel panelControlesCommuns;
     }
 }
