@@ -39,7 +39,14 @@
             btnDepartements = new Button();
             panelContenu = new Panel();
             panelControlesCommuns = new Panel();
-            dataGridView1 = new DataGridView();
+            panelEmployes = new Panel();
+            panelEmployesParProjets = new Panel();
+            panelEmployesParDepartement = new Panel();
+            panelEmployesProjets = new Panel();
+            panelProjets = new Panel();
+            panelDepartements = new Panel();
+            panelProjetsUnEmploye = new Panel();
+            dgvDonneesRecuperees = new DataGridView();
             idEmploye = new DataGridViewTextBoxColumn();
             prenomEmploye = new DataGridViewTextBoxColumn();
             nomEmploye = new DataGridViewTextBoxColumn();
@@ -47,19 +54,12 @@
             dateFinEmploi = new DataGridViewTextBoxColumn();
             idDepartement = new DataGridViewTextBoxColumn();
             salaire = new DataGridViewTextBoxColumn();
-            panelProjetsUnEmploye = new Panel();
-            panelDepartements = new Panel();
-            panelProjets = new Panel();
-            panelEmployesProjets = new Panel();
-            panelEmployesParDepartement = new Panel();
-            panelEmployesParProjets = new Panel();
-            panelEmployes = new Panel();
             panelEnTete = new Panel();
             lblTitreApplication = new Label();
             panelMenu.SuspendLayout();
             panelContenu.SuspendLayout();
             panelControlesCommuns.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvDonneesRecuperees).BeginInit();
             panelEnTete.SuspendLayout();
             SuspendLayout();
             // 
@@ -90,6 +90,7 @@
             btnEmployes.TabIndex = 0;
             btnEmployes.Text = "Employés";
             btnEmployes.UseVisualStyleBackColor = true;
+            btnEmployes.Click += btnEmployes_Click;
             // 
             // lblMenu
             // 
@@ -113,6 +114,7 @@
             btnEmployesProjets.TabIndex = 8;
             btnEmployesProjets.Text = "Employés_Projets";
             btnEmployesProjets.UseVisualStyleBackColor = true;
+            btnEmployesProjets.Click += btnEmployesProjets_Click;
             // 
             // btnProjetsEmploye
             // 
@@ -124,6 +126,7 @@
             btnProjetsEmploye.TabIndex = 7;
             btnProjetsEmploye.Text = "Projets d'un employé";
             btnProjetsEmploye.UseVisualStyleBackColor = true;
+            btnProjetsEmploye.Click += btnProjetsEmploye_Click;
             // 
             // btnEmployesParProjet
             // 
@@ -135,6 +138,7 @@
             btnEmployesParProjet.TabIndex = 5;
             btnEmployesParProjet.Text = "Employes par projets";
             btnEmployesParProjet.UseVisualStyleBackColor = true;
+            btnEmployesParProjet.Click += btnEmployesParProjet_Click;
             // 
             // btnEmployesParDepartement
             // 
@@ -146,6 +150,7 @@
             btnEmployesParDepartement.TabIndex = 3;
             btnEmployesParDepartement.Text = "Employés par Départements";
             btnEmployesParDepartement.UseVisualStyleBackColor = true;
+            btnEmployesParDepartement.Click += btnEmployesParDepartement_Click;
             // 
             // btnProjets
             // 
@@ -157,6 +162,7 @@
             btnProjets.TabIndex = 2;
             btnProjets.Text = "Projets";
             btnProjets.UseVisualStyleBackColor = true;
+            btnProjets.Click += btnProjets_Click;
             // 
             // btnDepartements
             // 
@@ -168,19 +174,13 @@
             btnDepartements.TabIndex = 1;
             btnDepartements.Text = "Départements";
             btnDepartements.UseVisualStyleBackColor = true;
+            btnDepartements.Click += btnDepartements_Click;
             // 
             // panelContenu
             // 
             panelContenu.BackColor = SystemColors.ControlLightLight;
             panelContenu.BorderStyle = BorderStyle.Fixed3D;
             panelContenu.Controls.Add(panelControlesCommuns);
-            panelContenu.Controls.Add(panelProjetsUnEmploye);
-            panelContenu.Controls.Add(panelDepartements);
-            panelContenu.Controls.Add(panelProjets);
-            panelContenu.Controls.Add(panelEmployesProjets);
-            panelContenu.Controls.Add(panelEmployesParDepartement);
-            panelContenu.Controls.Add(panelEmployesParProjets);
-            panelContenu.Controls.Add(panelEmployes);
             panelContenu.Dock = DockStyle.Fill;
             panelContenu.Location = new Point(300, 0);
             panelContenu.Name = "panelContenu";
@@ -190,22 +190,99 @@
             // panelControlesCommuns
             // 
             panelControlesCommuns.BackColor = SystemColors.ActiveCaptionText;
-            panelControlesCommuns.Controls.Add(dataGridView1);
+            panelControlesCommuns.Controls.Add(panelEmployes);
+            panelControlesCommuns.Controls.Add(panelEmployesParProjets);
+            panelControlesCommuns.Controls.Add(panelEmployesParDepartement);
+            panelControlesCommuns.Controls.Add(panelEmployesProjets);
+            panelControlesCommuns.Controls.Add(panelProjets);
+            panelControlesCommuns.Controls.Add(panelDepartements);
+            panelControlesCommuns.Controls.Add(panelProjetsUnEmploye);
+            panelControlesCommuns.Controls.Add(dgvDonneesRecuperees);
             panelControlesCommuns.Dock = DockStyle.Fill;
             panelControlesCommuns.Location = new Point(0, 0);
             panelControlesCommuns.Name = "panelControlesCommuns";
             panelControlesCommuns.Size = new Size(1042, 865);
             panelControlesCommuns.TabIndex = 2;
-            panelControlesCommuns.Visible = false;
             // 
-            // dataGridView1
+            // panelEmployes
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { idEmploye, prenomEmploye, nomEmploye, dateEmbauche, dateFinEmploi, idDepartement, salaire });
-            dataGridView1.Location = new Point(20, 126);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(1002, 506);
-            dataGridView1.TabIndex = 0;
+            panelEmployes.BackColor = SystemColors.ActiveCaption;
+            panelEmployes.Dock = DockStyle.Fill;
+            panelEmployes.Location = new Point(0, 0);
+            panelEmployes.Name = "panelEmployes";
+            panelEmployes.Size = new Size(1042, 865);
+            panelEmployes.TabIndex = 0;
+            panelEmployes.Visible = false;
+            // 
+            // panelEmployesParProjets
+            // 
+            panelEmployesParProjets.BackColor = SystemColors.GradientInactiveCaption;
+            panelEmployesParProjets.ForeColor = SystemColors.ControlText;
+            panelEmployesParProjets.Location = new Point(0, 0);
+            panelEmployesParProjets.Name = "panelEmployesParProjets";
+            panelEmployesParProjets.Size = new Size(1042, 865);
+            panelEmployesParProjets.TabIndex = 1;
+            panelEmployesParProjets.Visible = false;
+            // 
+            // panelEmployesParDepartement
+            // 
+            panelEmployesParDepartement.BackColor = SystemColors.AppWorkspace;
+            panelEmployesParDepartement.Dock = DockStyle.Fill;
+            panelEmployesParDepartement.Location = new Point(0, 0);
+            panelEmployesParDepartement.Name = "panelEmployesParDepartement";
+            panelEmployesParDepartement.Size = new Size(1042, 865);
+            panelEmployesParDepartement.TabIndex = 1;
+            panelEmployesParDepartement.Visible = false;
+            // 
+            // panelEmployesProjets
+            // 
+            panelEmployesProjets.BackColor = SystemColors.Info;
+            panelEmployesProjets.Dock = DockStyle.Fill;
+            panelEmployesProjets.Location = new Point(0, 0);
+            panelEmployesProjets.Name = "panelEmployesProjets";
+            panelEmployesProjets.Size = new Size(1042, 865);
+            panelEmployesProjets.TabIndex = 1;
+            panelEmployesProjets.Visible = false;
+            // 
+            // panelProjets
+            // 
+            panelProjets.BackColor = SystemColors.Highlight;
+            panelProjets.Dock = DockStyle.Fill;
+            panelProjets.Location = new Point(0, 0);
+            panelProjets.Name = "panelProjets";
+            panelProjets.Size = new Size(1042, 865);
+            panelProjets.TabIndex = 1;
+            panelProjets.Visible = false;
+            // 
+            // panelDepartements
+            // 
+            panelDepartements.BackColor = SystemColors.ActiveCaptionText;
+            panelDepartements.Dock = DockStyle.Fill;
+            panelDepartements.Location = new Point(0, 0);
+            panelDepartements.Name = "panelDepartements";
+            panelDepartements.Size = new Size(1042, 865);
+            panelDepartements.TabIndex = 1;
+            panelDepartements.Visible = false;
+            // 
+            // panelProjetsUnEmploye
+            // 
+            panelProjetsUnEmploye.BackColor = SystemColors.InactiveCaption;
+            panelProjetsUnEmploye.Dock = DockStyle.Fill;
+            panelProjetsUnEmploye.ForeColor = SystemColors.ControlLightLight;
+            panelProjetsUnEmploye.Location = new Point(0, 0);
+            panelProjetsUnEmploye.Name = "panelProjetsUnEmploye";
+            panelProjetsUnEmploye.Size = new Size(1042, 865);
+            panelProjetsUnEmploye.TabIndex = 1;
+            panelProjetsUnEmploye.Visible = false;
+            // 
+            // dgvDonneesRecuperees
+            // 
+            dgvDonneesRecuperees.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvDonneesRecuperees.Columns.AddRange(new DataGridViewColumn[] { idEmploye, prenomEmploye, nomEmploye, dateEmbauche, dateFinEmploi, idDepartement, salaire });
+            dgvDonneesRecuperees.Location = new Point(20, 126);
+            dgvDonneesRecuperees.Name = "dgvDonneesRecuperees";
+            dgvDonneesRecuperees.Size = new Size(1002, 506);
+            dgvDonneesRecuperees.TabIndex = 0;
             // 
             // idEmploye
             // 
@@ -250,77 +327,6 @@
             salaire.Name = "salaire";
             salaire.Width = 150;
             // 
-            // panelProjetsUnEmploye
-            // 
-            panelProjetsUnEmploye.BackColor = SystemColors.InactiveCaption;
-            panelProjetsUnEmploye.Dock = DockStyle.Fill;
-            panelProjetsUnEmploye.ForeColor = SystemColors.ControlLightLight;
-            panelProjetsUnEmploye.Location = new Point(0, 0);
-            panelProjetsUnEmploye.Name = "panelProjetsUnEmploye";
-            panelProjetsUnEmploye.Size = new Size(1042, 865);
-            panelProjetsUnEmploye.TabIndex = 1;
-            panelProjetsUnEmploye.Visible = false;
-            // 
-            // panelDepartements
-            // 
-            panelDepartements.BackColor = SystemColors.ActiveCaptionText;
-            panelDepartements.Dock = DockStyle.Fill;
-            panelDepartements.Location = new Point(0, 0);
-            panelDepartements.Name = "panelDepartements";
-            panelDepartements.Size = new Size(1042, 865);
-            panelDepartements.TabIndex = 1;
-            panelDepartements.Visible = false;
-            // 
-            // panelProjets
-            // 
-            panelProjets.BackColor = SystemColors.Highlight;
-            panelProjets.Dock = DockStyle.Fill;
-            panelProjets.Location = new Point(0, 0);
-            panelProjets.Name = "panelProjets";
-            panelProjets.Size = new Size(1042, 865);
-            panelProjets.TabIndex = 1;
-            panelProjets.Visible = false;
-            // 
-            // panelEmployesProjets
-            // 
-            panelEmployesProjets.BackColor = SystemColors.Info;
-            panelEmployesProjets.Dock = DockStyle.Fill;
-            panelEmployesProjets.Location = new Point(0, 0);
-            panelEmployesProjets.Name = "panelEmployesProjets";
-            panelEmployesProjets.Size = new Size(1042, 865);
-            panelEmployesProjets.TabIndex = 1;
-            panelEmployesProjets.Visible = false;
-            // 
-            // panelEmployesParDepartement
-            // 
-            panelEmployesParDepartement.BackColor = SystemColors.AppWorkspace;
-            panelEmployesParDepartement.Dock = DockStyle.Fill;
-            panelEmployesParDepartement.Location = new Point(0, 0);
-            panelEmployesParDepartement.Name = "panelEmployesParDepartement";
-            panelEmployesParDepartement.Size = new Size(1042, 865);
-            panelEmployesParDepartement.TabIndex = 1;
-            panelEmployesParDepartement.Visible = false;
-            // 
-            // panelEmployesParProjets
-            // 
-            panelEmployesParProjets.BackColor = SystemColors.GradientInactiveCaption;
-            panelEmployesParProjets.ForeColor = SystemColors.ControlText;
-            panelEmployesParProjets.Location = new Point(0, 0);
-            panelEmployesParProjets.Name = "panelEmployesParProjets";
-            panelEmployesParProjets.Size = new Size(1022, 711);
-            panelEmployesParProjets.TabIndex = 1;
-            panelEmployesParProjets.Visible = false;
-            // 
-            // panelEmployes
-            // 
-            panelEmployes.BackColor = SystemColors.ActiveCaption;
-            panelEmployes.Dock = DockStyle.Fill;
-            panelEmployes.Location = new Point(0, 0);
-            panelEmployes.Name = "panelEmployes";
-            panelEmployes.Size = new Size(1042, 865);
-            panelEmployes.TabIndex = 0;
-            panelEmployes.Visible = false;
-            // 
             // panelEnTete
             // 
             panelEnTete.BackColor = SystemColors.ControlDarkDark;
@@ -359,7 +365,7 @@
             panelMenu.PerformLayout();
             panelContenu.ResumeLayout(false);
             panelControlesCommuns.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvDonneesRecuperees).EndInit();
             panelEnTete.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -385,7 +391,7 @@
         private Panel panelProjets;
         private Panel panelDepartements;
         private Panel panelProjetsUnEmploye;
-        private DataGridView dataGridView1;
+        private DataGridView dgvDonneesRecuperees;
         private DataGridViewTextBoxColumn idEmploye;
         private DataGridViewTextBoxColumn prenomEmploye;
         private DataGridViewTextBoxColumn nomEmploye;

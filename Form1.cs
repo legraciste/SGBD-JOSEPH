@@ -5,19 +5,25 @@ namespace SGBDJOSEPH
         public Form1()
         {
             InitializeComponent();
-        }
+            panelControlesCommuns.Visible = false;
+		}
 
         public void AfficherPanel(Panel panel)
         {
-            panelDepartements.Visible = false;
+			panelControlesCommuns.Visible = true;
+
+			panelDepartements.Visible = false;
             panelEmployes.Visible = false;
             panelEmployesParDepartement.Visible = false;
             panelEmployesParProjets.Visible = false;
             panelEmployesProjets.Visible = false;
             panelProjets.Visible = false;
             panelProjetsUnEmploye.Visible = false;
+
             panel.Visible = true;
             panel.BringToFront();
+
+            dgvDonneesRecuperees.BringToFront();
 		}
 
         private void btnEmployes_Click(object sender, EventArgs e)
