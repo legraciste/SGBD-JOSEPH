@@ -137,16 +137,46 @@ namespace SGBDJOSEPH
 			}
 		}
 
-		private void btnEmployesParProjet_Click(object sender, EventArgs e)
+		private async void btnEmployesParProjet_Click(object sender, EventArgs e)
 		{
 			AfficherPanel(panelEmployesParProjets);
-			// TODO : remplir cboFiltreProjet
+
+			using (var context = new PostgreSQLDbContext())
+			{
+				cboRoleEmployeProjet.DisplayMember = "nomRole";
+				cboRoleEmployeProjet.ValueMember = "idRole";
+				cboRoleEmployeProjet.DataSource = await context.Roles
+					.OrderBy(r => r.nomRole)
+					.ToListAsync();
+
+				cboFiltreProjet.DisplayMember = "nomProjet";
+				cboFiltreProjet.ValueMember = "idProjet";
+				cboFiltreProjet.DataSource = await context.Projets
+					.OrderBy(p => p.nomProjet)
+					.ToListAsync();
+			}
 		}
 
-		private void btnProjetsEmploye_Click(object sender, EventArgs e)
+		private async void btnProjetsEmploye_Click(object sender, EventArgs e)
 		{
 			AfficherPanel(panelProjetsUnEmploye);
-			// TODO : remplir cboFiltreEmploye
+
+			using (var context = new PostgreSQLDbContext())
+			{
+				cboRoleProjetEmploye.DisplayMember = "nomRole";
+				cboRoleProjetEmploye.ValueMember = "idRole";
+				cboRoleProjetEmploye.DataSource = await context.Roles
+					.OrderBy(r => r.nomRole)
+					.ToListAsync();
+
+				cboFiltreEmploye.DisplayMember = "nomComplet";
+				cboFiltreEmploye.ValueMember = "idEmploye";
+				cboFiltreEmploye.DataSource = await context.Employes
+					.OrderBy(emp => emp.nom)
+					.ThenBy(emp => emp.prenom)
+					.Select(emp => new { emp.idEmploye, nomComplet = emp.prenom + " " + emp.nom })
+					.ToListAsync();
+			}
 		}
 
 		// Pages de tables (Employés, Départements, Projets, Employés_Projets)
@@ -320,9 +350,40 @@ namespace SGBDJOSEPH
 			// TODO : changer le département de l'employé sélectionné vers cboDepartementCible
 		}
 
-		private void cboFiltreProjet_SelectedIndexChanged(object sender, EventArgs e)
+		private async void cboFiltreProjet_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			// TODO : charger dgvEmployesAssignes et dgvEmployesDisponibles
+			if (cboFiltreProjet.SelectedValue is not int idProjet)
+				return;
+
+			using (var context = new PostgreSQLDbContext())
+			{
+				var assignes = await context.EmployesProjets
+					.Where(ep => ep.idProjet == idProjet)
+					.OrderBy(ep => ep.employe.nom)
+					.ThenBy(ep => ep.employe.prenom)
+					.Select(ep => new
+					{
+						ep.employe.idEmploye,
+						ep.employe.prenom,
+						ep.employe.nom,
+						role = ep.role.nomRole
+					})
+					.ToListAsync();
+
+				var disponibles = await context.Employes
+					.Where(emp => !emp.employesProjets.Any(ep => ep.idProjet == idProjet))
+					.OrderBy(emp => emp.nom)
+					.ThenBy(emp => emp.prenom)
+					.ToListAsync();
+
+				dgvEmployesAssignes.AutoGenerateColumns = false;
+				dgvEmployesAssignes.DataSource = assignes;
+				lblNbEmployesAssignes.Text = "Assignés : " + assignes.Count;
+
+				dgvEmployesDisponibles.AutoGenerateColumns = false;
+				dgvEmployesDisponibles.DataSource = disponibles;
+				lblNbEmployesDisponibles.Text = "Disponibles : " + disponibles.Count;
+			}
 		}
 
 		private void btnAssignerEmploye_Click(object sender, EventArgs e)
@@ -337,9 +398,39 @@ namespace SGBDJOSEPH
 			// TODO : retirer l'employé sélectionné du projet
 		}
 
-		private void cboFiltreEmploye_SelectedIndexChanged(object sender, EventArgs e)
+		private async void cboFiltreEmploye_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			// TODO : charger dgvProjetsAssignes et dgvProjetsDisponibles
+			if (cboFiltreEmploye.SelectedValue is not int idEmploye)
+				return;
+
+			using (var context = new PostgreSQLDbContext())
+			{
+				var assignes = await context.EmployesProjets
+					.Where(ep => ep.idEmploye == idEmploye)
+					.OrderBy(ep => ep.projet.nomProjet)
+					.Select(ep => new
+					{
+						ep.projet.idProjet,
+						ep.projet.nomProjet,
+						ep.projet.dateDebut,
+						ep.projet.dateFin,
+						role = ep.role.nomRole
+					})
+					.ToListAsync();
+
+				var disponibles = await context.Projets
+					.Where(p => !p.employesProjets.Any(ep => ep.idEmploye == idEmploye))
+					.OrderBy(p => p.nomProjet)
+					.ToListAsync();
+
+				dgvProjetsAssignes.AutoGenerateColumns = false;
+				dgvProjetsAssignes.DataSource = assignes;
+				lblNbProjetsAssignes.Text = "Assignés : " + assignes.Count;
+
+				dgvProjetsDisponibles.AutoGenerateColumns = false;
+				dgvProjetsDisponibles.DataSource = disponibles;
+				lblNbProjetsDisponibles.Text = "Disponibles : " + disponibles.Count;
+			}
 		}
 
 		private void btnAssignerProjet_Click(object sender, EventArgs e)
