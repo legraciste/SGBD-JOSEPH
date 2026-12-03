@@ -37,9 +37,7 @@ namespace SGBDJOSEPH
 
 			using (var context = new PostgreSQLDbContext())
 			{
-				var employes = await context.Employes
-					.OrderBy(emp => emp.idEmploye)
-					.ToListAsync();
+				var employes = await context.Employes.ToListAsync();
 
 				dgvEmployes.AutoGenerateColumns = false;
 				dgvEmployes.DataSource = employes;
@@ -99,90 +97,28 @@ namespace SGBDJOSEPH
 			}
 		}
 
-		private async void btnEmployesProjets_Click(object sender, EventArgs e)
+		private void btnEmployesProjets_Click(object sender, EventArgs e)
 		{
 			AfficherPanel(panelEmployesProjets);
-
-			using (var context = new PostgreSQLDbContext())
-			{
-				var affectations = await context.EmployesProjets
-					.OrderBy(ep => ep.idEmploye)
-					.ThenBy(ep => ep.idProjet)
-					.ToListAsync();
-
-				dgvEmployesProjets.AutoGenerateColumns = false;
-				dgvEmployesProjets.DataSource = affectations;
-
-				lblNbEmployesProjets.Text = "Nombre d'affectations : " + affectations.Count;
-			}
+			// TODO : ChargerEmployesProjets();
 		}
 
-		private async void btnEmployesParDepartement_Click(object sender, EventArgs e)
+		private void btnEmployesParDepartement_Click(object sender, EventArgs e)
 		{
 			AfficherPanel(panelEmployesParDepartement);
-
-			using (var context = new PostgreSQLDbContext())
-			{
-				var departements = await context.Set<Departement>()
-					.OrderBy(d => d.nomDepartement)
-					.ToListAsync();
-
-				// Deux listes séparées : sinon les deux ComboBox changent de sélection ensemble
-				cboDepartementCible.DisplayMember = "nomDepartement";
-				cboDepartementCible.ValueMember = "idDepartement";
-				cboDepartementCible.DataSource = departements.ToList();
-
-				// Le choix dans cette liste déclenche l'affichage des employés
-				cboFiltreDepartement.DisplayMember = "nomDepartement";
-				cboFiltreDepartement.ValueMember = "idDepartement";
-				cboFiltreDepartement.DataSource = departements.ToList();
-			}
+			// TODO : remplir cboFiltreDepartement et cboDepartementCible
 		}
 
-		private async void btnEmployesParProjet_Click(object sender, EventArgs e)
+		private void btnEmployesParProjet_Click(object sender, EventArgs e)
 		{
 			AfficherPanel(panelEmployesParProjets);
-
-			using (var context = new PostgreSQLDbContext())
-			{
-				cboRoleEmployeProjet.DisplayMember = "nomRole";
-				cboRoleEmployeProjet.ValueMember = "idRole";
-				cboRoleEmployeProjet.DataSource = await context.Roles
-					.OrderBy(r => r.nomRole)
-					.ToListAsync();
-
-				// Le choix dans cette liste déclenche l'affichage des employés
-				cboFiltreProjet.DisplayMember = "nomProjet";
-				cboFiltreProjet.ValueMember = "idProjet";
-				cboFiltreProjet.DataSource = await context.Projets
-					.OrderBy(p => p.nomProjet)
-					.ToListAsync();
-			}
+			// TODO : remplir cboFiltreProjet
 		}
 
-		private async void btnProjetsEmploye_Click(object sender, EventArgs e)
+		private void btnProjetsEmploye_Click(object sender, EventArgs e)
 		{
 			AfficherPanel(panelProjetsUnEmploye);
-
-			using (var context = new PostgreSQLDbContext())
-			{
-				cboRoleProjetEmploye.DisplayMember = "nomRole";
-				cboRoleProjetEmploye.ValueMember = "idRole";
-				cboRoleProjetEmploye.DataSource = await context.Roles
-					.OrderBy(r => r.nomRole)
-					.ToListAsync();
-
-				var employes = await context.Employes
-					.OrderBy(emp => emp.nom)
-					.ThenBy(emp => emp.prenom)
-					.Select(emp => new { emp.idEmploye, nomComplet = emp.prenom + " " + emp.nom })
-					.ToListAsync();
-
-				// Le choix dans cette liste déclenche l'affichage des projets
-				cboFiltreEmploye.DisplayMember = "nomComplet";
-				cboFiltreEmploye.ValueMember = "idEmploye";
-				cboFiltreEmploye.DataSource = employes;
-			}
+			// TODO : remplir cboFiltreEmploye
 		}
 
 		// Pages de tables (Employés, Départements, Projets, Employés_Projets)
@@ -237,7 +173,7 @@ namespace SGBDJOSEPH
 
 			if (pageActive == panelEmployes)
 			{
-				// TODO : supprimer l'employé sélectionné dans dgvEmployes
+				// TODO : supprimer l'employé sélectionné dans dgvDonneesRecuperees
 			}
 			else if (pageActive == panelDepartements)
 			{
@@ -331,24 +267,9 @@ namespace SGBDJOSEPH
 
 		// Pages de relations
 
-		private async void cboFiltreDepartement_SelectedIndexChanged(object sender, EventArgs e)
+		private void cboFiltreDepartement_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			if (cboFiltreDepartement.SelectedValue is not int idDepartement)
-				return;
-
-			using (var context = new PostgreSQLDbContext())
-			{
-				var employes = await context.Employes
-					.Where(emp => emp.idDepartement == idDepartement)
-					.OrderBy(emp => emp.nom)
-					.ThenBy(emp => emp.prenom)
-					.ToListAsync();
-
-				dgvEmployesDuDepartement.AutoGenerateColumns = false;
-				dgvEmployesDuDepartement.DataSource = employes;
-
-				lblNbEmployesDuDepartement.Text = "Nombre d'employés : " + employes.Count;
-			}
+			// TODO : charger dgvEmployesDuDepartement
 		}
 
 		private void btnDeplacer_Click(object sender, EventArgs e)
@@ -356,42 +277,9 @@ namespace SGBDJOSEPH
 			// TODO : changer le département de l'employé sélectionné vers cboDepartementCible
 		}
 
-		private async void cboFiltreProjet_SelectedIndexChanged(object sender, EventArgs e)
+		private void cboFiltreProjet_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			if (cboFiltreProjet.SelectedValue is not int idProjet)
-				return;
-
-			using (var context = new PostgreSQLDbContext())
-			{
-				// Employés affectés au projet, avec le nom de leur rôle
-				var assignes = await context.EmployesProjets
-					.Where(ep => ep.idProjet == idProjet)
-					.OrderBy(ep => ep.employe.nom)
-					.ThenBy(ep => ep.employe.prenom)
-					.Select(ep => new
-					{
-						ep.employe.idEmploye,
-						ep.employe.prenom,
-						ep.employe.nom,
-						role = ep.role.nomRole
-					})
-					.ToListAsync();
-
-				// Employés pas encore affectés à ce projet
-				var disponibles = await context.Employes
-					.Where(emp => !emp.employesProjets.Any(ep => ep.idProjet == idProjet))
-					.OrderBy(emp => emp.nom)
-					.ThenBy(emp => emp.prenom)
-					.ToListAsync();
-
-				dgvEmployesAssignes.AutoGenerateColumns = false;
-				dgvEmployesAssignes.DataSource = assignes;
-				lblNbEmployesAssignes.Text = "Assignés : " + assignes.Count;
-
-				dgvEmployesDisponibles.AutoGenerateColumns = false;
-				dgvEmployesDisponibles.DataSource = disponibles;
-				lblNbEmployesDisponibles.Text = "Disponibles : " + disponibles.Count;
-			}
+			// TODO : charger dgvEmployesAssignes et dgvEmployesDisponibles
 		}
 
 		private void btnAssignerEmploye_Click(object sender, EventArgs e)
@@ -406,41 +294,9 @@ namespace SGBDJOSEPH
 			// TODO : retirer l'employé sélectionné du projet
 		}
 
-		private async void cboFiltreEmploye_SelectedIndexChanged(object sender, EventArgs e)
+		private void cboFiltreEmploye_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			if (cboFiltreEmploye.SelectedValue is not int idEmploye)
-				return;
-
-			using (var context = new PostgreSQLDbContext())
-			{
-				// Projets de l'employé, avec le nom de son rôle dans chacun
-				var assignes = await context.EmployesProjets
-					.Where(ep => ep.idEmploye == idEmploye)
-					.OrderBy(ep => ep.projet.nomProjet)
-					.Select(ep => new
-					{
-						ep.projet.idProjet,
-						ep.projet.nomProjet,
-						ep.projet.dateDebut,
-						ep.projet.dateFin,
-						role = ep.role.nomRole
-					})
-					.ToListAsync();
-
-				// Projets auxquels l'employé n'est pas encore affecté
-				var disponibles = await context.Projets
-					.Where(p => !p.employesProjets.Any(ep => ep.idEmploye == idEmploye))
-					.OrderBy(p => p.nomProjet)
-					.ToListAsync();
-
-				dgvProjetsAssignes.AutoGenerateColumns = false;
-				dgvProjetsAssignes.DataSource = assignes;
-				lblNbProjetsAssignes.Text = "Assignés : " + assignes.Count;
-
-				dgvProjetsDisponibles.AutoGenerateColumns = false;
-				dgvProjetsDisponibles.DataSource = disponibles;
-				lblNbProjetsDisponibles.Text = "Disponibles : " + disponibles.Count;
-			}
+			// TODO : charger dgvProjetsAssignes et dgvProjetsDisponibles
 		}
 
 		private void btnAssignerProjet_Click(object sender, EventArgs e)
