@@ -19,6 +19,7 @@ namespace SGBDJOSEPH
             barre.Style = ProgressBarStyle.Marquee;
             barre.MarqueeAnimationSpeed = 30;
             lblChargement.Text = "Chargement...";
+            lblChargement.Visible = true;
         }
 
         // Arrête l'animation et remplit la barre
@@ -56,7 +57,6 @@ namespace SGBDJOSEPH
             {
                 using (var context = new PostgreSQLDbContext())
                 {
-                    lblChargementEmployes.Visible = true;
                     var employes = await context.Employes.ToListAsync();
 
                     dgvEmployes.AutoGenerateColumns = false;
@@ -75,16 +75,25 @@ namespace SGBDJOSEPH
         {
             AfficherPanel(panelDepartements);
 
-            using (var context = new PostgreSQLDbContext())
+            DebutChargement(progressBarDepartements, lblChargementDepartements);
+
+            try
             {
-                var departements = await context.Set<Departement>()
-                    .OrderBy(d => d.idDepartement)
-                    .ToListAsync();
+                using (var context = new PostgreSQLDbContext())
+                {
+                    var departements = await context.Set<Departement>()
+                        .OrderBy(d => d.idDepartement)
+                        .ToListAsync();
 
-                dgvDepartements.AutoGenerateColumns = false;
-                dgvDepartements.DataSource = departements;
+                    dgvDepartements.AutoGenerateColumns = false;
+                    dgvDepartements.DataSource = departements;
 
-                lblNbDepartements.Text = "Nombre de départements : " + departements.Count;
+                    lblNbDepartements.Text = "Nombre de départements : " + departements.Count;
+                }
+            }
+            finally
+            {
+                FinChargement(progressBarDepartements, lblChargementDepartements);
             }
         }
 
@@ -92,16 +101,25 @@ namespace SGBDJOSEPH
         {
             AfficherPanel(panelProjets);
 
-            using (var context = new PostgreSQLDbContext())
+            DebutChargement(progressBarProjets, lblChargementProjets);
+
+            try
             {
-                var projets = await context.Projets
-                    .OrderBy(p => p.idProjet)
-                    .ToListAsync();
+                using (var context = new PostgreSQLDbContext())
+                {
+                    var projets = await context.Projets
+                        .OrderBy(p => p.idProjet)
+                        .ToListAsync();
 
-                dgvProjets.AutoGenerateColumns = false;
-                dgvProjets.DataSource = projets;
+                    dgvProjets.AutoGenerateColumns = false;
+                    dgvProjets.DataSource = projets;
 
-                lblNbProjets.Text = "Nombre de projets : " + projets.Count;
+                    lblNbProjets.Text = "Nombre de projets : " + projets.Count;
+                }
+            }
+            finally
+            {
+                FinChargement(progressBarProjets, lblChargementProjets);
             }
         }
 
@@ -109,16 +127,25 @@ namespace SGBDJOSEPH
         {
             AfficherPanel(panelRoles);
 
-            using (var context = new PostgreSQLDbContext())
+            DebutChargement(progressBarRoles, lblChargementRoles);
+
+            try
             {
-                var roles = await context.Roles
-                    .OrderBy(r => r.idRole)
-                    .ToListAsync();
+                using (var context = new PostgreSQLDbContext())
+                {
+                    var roles = await context.Roles
+                        .OrderBy(r => r.idRole)
+                        .ToListAsync();
 
-                dgvRoles.AutoGenerateColumns = false;
-                dgvRoles.DataSource = roles;
+                    dgvRoles.AutoGenerateColumns = false;
+                    dgvRoles.DataSource = roles;
 
-                lblNbRoles.Text = "Nombre de rôles : " + roles.Count;
+                    lblNbRoles.Text = "Nombre de rôles : " + roles.Count;
+                }
+            }
+            finally
+            {
+                FinChargement(progressBarRoles, lblChargementRoles);
             }
         }
 
@@ -126,17 +153,26 @@ namespace SGBDJOSEPH
         {
             AfficherPanel(panelEmployesProjets);
 
-            using (var context = new PostgreSQLDbContext())
+            DebutChargement(progressBarEmployesProjets, lblChargementEmployesProjets);
+
+            try
             {
-                var affectations = await context.EmployesProjets
-                    .OrderBy(ep => ep.idEmploye)
-                    .ThenBy(ep => ep.idProjet)
-                    .ToListAsync();
+                using (var context = new PostgreSQLDbContext())
+                {
+                    var affectations = await context.EmployesProjets
+                        .OrderBy(ep => ep.idEmploye)
+                        .ThenBy(ep => ep.idProjet)
+                        .ToListAsync();
 
-                dgvEmployesProjets.AutoGenerateColumns = false;
-                dgvEmployesProjets.DataSource = affectations;
+                    dgvEmployesProjets.AutoGenerateColumns = false;
+                    dgvEmployesProjets.DataSource = affectations;
 
-                lblNbEmployesProjets.Text = "Nombre d'affectations : " + affectations.Count;
+                    lblNbEmployesProjets.Text = "Nombre d'affectations : " + affectations.Count;
+                }
+            }
+            finally
+            {
+                FinChargement(progressBarEmployesProjets, lblChargementEmployesProjets);
             }
         }
 
@@ -144,21 +180,30 @@ namespace SGBDJOSEPH
         {
             AfficherPanel(panelEmployesParDepartement);
 
-            using (var context = new PostgreSQLDbContext())
+            DebutChargement(progressBarEmployesParDepartement, lblChargementEmployesParDepartement);
+
+            try
             {
-                var departements = await context.Departements
-                    .OrderBy(d => d.nomDepartement)
-                    .ToListAsync();
+                using (var context = new PostgreSQLDbContext())
+                {
+                    var departements = await context.Departements
+                        .OrderBy(d => d.nomDepartement)
+                        .ToListAsync();
 
-                // Deux listes séparées : sinon les deux ComboBox changent de sélection ensemble
-                cboDepartementCible.DisplayMember = "nomDepartement";
-                cboDepartementCible.ValueMember = "idDepartement";
-                cboDepartementCible.DataSource = departements.ToList();
+                    // Deux listes séparées : sinon les deux ComboBox changent de sélection ensemble
+                    cboDepartementCible.DisplayMember = "nomDepartement";
+                    cboDepartementCible.ValueMember = "idDepartement";
+                    cboDepartementCible.DataSource = departements.ToList();
 
-                // Le choix dans cette liste déclenche l'affichage des employés
-                cboFiltreDepartement.DisplayMember = "nomDepartement";
-                cboFiltreDepartement.ValueMember = "idDepartement";
-                cboFiltreDepartement.DataSource = departements.ToList();
+                    // Le choix dans cette liste déclenche l'affichage des employés
+                    cboFiltreDepartement.DisplayMember = "nomDepartement";
+                    cboFiltreDepartement.ValueMember = "idDepartement";
+                    cboFiltreDepartement.DataSource = departements.ToList();
+                }
+            }
+            finally
+            {
+                FinChargement(progressBarEmployesParDepartement, lblChargementEmployesParDepartement);
             }
         }
 
@@ -166,19 +211,28 @@ namespace SGBDJOSEPH
         {
             AfficherPanel(panelEmployesParProjets);
 
-            using (var context = new PostgreSQLDbContext())
-            {
-                cboRoleEmployeProjet.DisplayMember = "nomRole";
-                cboRoleEmployeProjet.ValueMember = "idRole";
-                cboRoleEmployeProjet.DataSource = await context.Roles
-                    .OrderBy(r => r.nomRole)
-                    .ToListAsync();
+            DebutChargement(progressBarEmployesParProjets, lblChargementEmployesParProjets);
 
-                cboFiltreProjet.DisplayMember = "nomProjet";
-                cboFiltreProjet.ValueMember = "idProjet";
-                cboFiltreProjet.DataSource = await context.Projets
-                    .OrderBy(p => p.nomProjet)
-                    .ToListAsync();
+            try
+            {
+                using (var context = new PostgreSQLDbContext())
+                {
+                    cboRoleEmployeProjet.DisplayMember = "nomRole";
+                    cboRoleEmployeProjet.ValueMember = "idRole";
+                    cboRoleEmployeProjet.DataSource = await context.Roles
+                        .OrderBy(r => r.nomRole)
+                        .ToListAsync();
+
+                    cboFiltreProjet.DisplayMember = "nomProjet";
+                    cboFiltreProjet.ValueMember = "idProjet";
+                    cboFiltreProjet.DataSource = await context.Projets
+                        .OrderBy(p => p.nomProjet)
+                        .ToListAsync();
+                }
+            }
+            finally
+            {
+                FinChargement(progressBarEmployesParProjets, lblChargementEmployesParProjets);
             }
         }
 
@@ -186,21 +240,30 @@ namespace SGBDJOSEPH
         {
             AfficherPanel(panelProjetsUnEmploye);
 
-            using (var context = new PostgreSQLDbContext())
-            {
-                cboRoleProjetEmploye.DisplayMember = "nomRole";
-                cboRoleProjetEmploye.ValueMember = "idRole";
-                cboRoleProjetEmploye.DataSource = await context.Roles
-                    .OrderBy(r => r.nomRole)
-                    .ToListAsync();
+            DebutChargement(progressBarProjetsUnEmploye, lblChargementProjetsUnEmploye);
 
-                cboFiltreEmploye.DisplayMember = "nomComplet";
-                cboFiltreEmploye.ValueMember = "idEmploye";
-                cboFiltreEmploye.DataSource = await context.Employes
-                    .OrderBy(emp => emp.nom)
-                    .ThenBy(emp => emp.prenom)
-                    .Select(emp => new { emp.idEmploye, nomComplet = emp.prenom + " " + emp.nom })
-                    .ToListAsync();
+            try
+            {
+                using (var context = new PostgreSQLDbContext())
+                {
+                    cboRoleProjetEmploye.DisplayMember = "nomRole";
+                    cboRoleProjetEmploye.ValueMember = "idRole";
+                    cboRoleProjetEmploye.DataSource = await context.Roles
+                        .OrderBy(r => r.nomRole)
+                        .ToListAsync();
+
+                    cboFiltreEmploye.DisplayMember = "nomComplet";
+                    cboFiltreEmploye.ValueMember = "idEmploye";
+                    cboFiltreEmploye.DataSource = await context.Employes
+                        .OrderBy(emp => emp.nom)
+                        .ThenBy(emp => emp.prenom)
+                        .Select(emp => new { emp.idEmploye, nomComplet = emp.prenom + " " + emp.nom })
+                        .ToListAsync();
+                }
+            }
+            finally
+            {
+                FinChargement(progressBarProjetsUnEmploye, lblChargementProjetsUnEmploye);
             }
         }
 
@@ -355,18 +418,27 @@ namespace SGBDJOSEPH
             if (cboFiltreDepartement.SelectedValue is not int idDepartement)
                 return;
 
-            using (var context = new PostgreSQLDbContext())
+            DebutChargement(progressBarEmployesParDepartement, lblChargementEmployesParDepartement);
+
+            try
             {
-                var employes = await context.Employes
-                    .Where(emp => emp.idDepartement == idDepartement)
-                    .OrderBy(emp => emp.nom)
-                    .ThenBy(emp => emp.prenom)
-                    .ToListAsync();
+                using (var context = new PostgreSQLDbContext())
+                {
+                    var employes = await context.Employes
+                        .Where(emp => emp.idDepartement == idDepartement)
+                        .OrderBy(emp => emp.nom)
+                        .ThenBy(emp => emp.prenom)
+                        .ToListAsync();
 
-                dgvEmployesDuDepartement.AutoGenerateColumns = false;
-                dgvEmployesDuDepartement.DataSource = employes;
+                    dgvEmployesDuDepartement.AutoGenerateColumns = false;
+                    dgvEmployesDuDepartement.DataSource = employes;
 
-                lblNbEmployesDuDepartement.Text = "Nombre d'employés : " + employes.Count;
+                    lblNbEmployesDuDepartement.Text = "Nombre d'employés : " + employes.Count;
+                }
+            }
+            finally
+            {
+                FinChargement(progressBarEmployesParDepartement, lblChargementEmployesParDepartement);
             }
         }
 
@@ -380,30 +452,39 @@ namespace SGBDJOSEPH
             if (cboFiltreProjet.SelectedValue is not int idProjet)
                 return;
 
-            using (var context = new PostgreSQLDbContext())
+            DebutChargement(progressBarEmployesParProjets, lblChargementEmployesParProjets);
+
+            try
             {
-                var assignes = await context.EmployesProjets
-                    .Where(ep => ep.idProjet == idProjet)
-                    .OrderBy(ep => ep.employe.nom)
-                    .ThenBy(ep => ep.employe.prenom)
-                    .Select(ep => new
-                    {
-                        ep.employe.idEmploye,
-                        ep.employe.prenom,
-                        ep.employe.nom,
-                        role = ep.role.nomRole
-                    })
-                    .ToListAsync();
+                using (var context = new PostgreSQLDbContext())
+                {
+                    var assignes = await context.EmployesProjets
+                        .Where(ep => ep.idProjet == idProjet)
+                        .OrderBy(ep => ep.employe.nom)
+                        .ThenBy(ep => ep.employe.prenom)
+                        .Select(ep => new
+                        {
+                            ep.employe.idEmploye,
+                            ep.employe.prenom,
+                            ep.employe.nom,
+                            role = ep.role.nomRole
+                        })
+                        .ToListAsync();
 
-                var disponibles = await context.Employes
-                    .Where(emp => !emp.employesProjets.Any(ep => ep.idProjet == idProjet))
-                    .OrderBy(emp => emp.nom)
-                    .ThenBy(emp => emp.prenom)
-                    .ToListAsync();
+                    var disponibles = await context.Employes
+                        .Where(emp => !emp.employesProjets.Any(ep => ep.idProjet == idProjet))
+                        .OrderBy(emp => emp.nom)
+                        .ThenBy(emp => emp.prenom)
+                        .ToListAsync();
 
-                dgvEmployesAssignes.AutoGenerateColumns = false;
-                dgvEmployesAssignes.DataSource = assignes;
-                lblNbEmployesAssignes.Text = "Assignés : " + assignes.Count;
+                    dgvEmployesAssignes.AutoGenerateColumns = false;
+                    dgvEmployesAssignes.DataSource = assignes;
+                    lblNbEmployesAssignes.Text = "Assignés : " + assignes.Count;
+                }
+            }
+            finally
+            {
+                FinChargement(progressBarEmployesParProjets, lblChargementEmployesParProjets);
             }
         }
 
@@ -424,29 +505,38 @@ namespace SGBDJOSEPH
             if (cboFiltreEmploye.SelectedValue is not int idEmploye)
                 return;
 
-            using (var context = new PostgreSQLDbContext())
+            DebutChargement(progressBarProjetsUnEmploye, lblChargementProjetsUnEmploye);
+
+            try
             {
-                var assignes = await context.EmployesProjets
-                    .Where(ep => ep.idEmploye == idEmploye)
-                    .OrderBy(ep => ep.projet.nomProjet)
-                    .Select(ep => new
-                    {
-                        ep.projet.idProjet,
-                        ep.projet.nomProjet,
-                        ep.projet.dateDebut,
-                        ep.projet.dateFin,
-                        role = ep.role.nomRole
-                    })
-                    .ToListAsync();
+                using (var context = new PostgreSQLDbContext())
+                {
+                    var assignes = await context.EmployesProjets
+                        .Where(ep => ep.idEmploye == idEmploye)
+                        .OrderBy(ep => ep.projet.nomProjet)
+                        .Select(ep => new
+                        {
+                            ep.projet.idProjet,
+                            ep.projet.nomProjet,
+                            ep.projet.dateDebut,
+                            ep.projet.dateFin,
+                            role = ep.role.nomRole
+                        })
+                        .ToListAsync();
 
-                var disponibles = await context.Projets
-                    .Where(p => !p.employesProjets.Any(ep => ep.idEmploye == idEmploye))
-                    .OrderBy(p => p.nomProjet)
-                    .ToListAsync();
+                    var disponibles = await context.Projets
+                        .Where(p => !p.employesProjets.Any(ep => ep.idEmploye == idEmploye))
+                        .OrderBy(p => p.nomProjet)
+                        .ToListAsync();
 
-                dgvProjetsAssignes.AutoGenerateColumns = false;
-                dgvProjetsAssignes.DataSource = assignes;
-                lblNbProjetsAssignes.Text = "Assignés : " + assignes.Count;
+                    dgvProjetsAssignes.AutoGenerateColumns = false;
+                    dgvProjetsAssignes.DataSource = assignes;
+                    lblNbProjetsAssignes.Text = "Assignés : " + assignes.Count;
+                }
+            }
+            finally
+            {
+                FinChargement(progressBarProjetsUnEmploye, lblChargementProjetsUnEmploye);
             }
         }
 
