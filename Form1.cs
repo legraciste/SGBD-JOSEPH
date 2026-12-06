@@ -404,10 +404,6 @@ namespace SGBDJOSEPH
                 dgvEmployesAssignes.AutoGenerateColumns = false;
                 dgvEmployesAssignes.DataSource = assignes;
                 lblNbEmployesAssignes.Text = "Assignés : " + assignes.Count;
-
-                dgvEmployesDisponibles.AutoGenerateColumns = false;
-                dgvEmployesDisponibles.DataSource = disponibles;
-                lblNbEmployesDisponibles.Text = "Disponibles : " + disponibles.Count;
             }
         }
 
@@ -451,10 +447,6 @@ namespace SGBDJOSEPH
                 dgvProjetsAssignes.AutoGenerateColumns = false;
                 dgvProjetsAssignes.DataSource = assignes;
                 lblNbProjetsAssignes.Text = "Assignés : " + assignes.Count;
-
-                dgvProjetsDisponibles.AutoGenerateColumns = false;
-                dgvProjetsDisponibles.DataSource = disponibles;
-                lblNbProjetsDisponibles.Text = "Disponibles : " + disponibles.Count;
             }
         }
 
@@ -470,14 +462,44 @@ namespace SGBDJOSEPH
             // TODO : retirer le projet sélectionné de l'employé
         }
 
-		private async void Form1_Shown(object sender, EventArgs e)
-		{
-			// Première requête faite en arrière-plan dès l'ouverture :
-			// EF Core construit son modèle et ouvre la connexion à l'avance
-			using (var context = new PostgreSQLDbContext())
-			{
-				await context.Employes.AnyAsync();
-			}
-		}
-	}
+        // Nouveaux boutons et sections (interface seulement)
+
+        private void btnModifier_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btnEffacer_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btnRetirerEmployeDepartement_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btnModifierRole_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void dgvEmployesDuDepartement_SelectionChanged(object sender, EventArgs e)
+        {
+        }
+
+        private void dgvEmployesAssignes_SelectionChanged(object sender, EventArgs e)
+        {
+        }
+
+        private void dgvProjetsAssignes_SelectionChanged(object sender, EventArgs e)
+        {
+        }
+
+        private async void Form1_Shown(object sender, EventArgs e)
+        {
+            // Première requête faite en arrière-plan dès l'ouverture :
+            // EF Core construit son modèle et ouvre la connexion à l'avance
+            using (var context = new PostgreSQLDbContext())
+            {
+                await context.Employes.AnyAsync();
+            }
+        }
+    }
 }
