@@ -199,6 +199,12 @@ namespace SGBDJOSEPH
                     cboFiltreDepartement.DisplayMember = "nomDepartement";
                     cboFiltreDepartement.ValueMember = "idDepartement";
                     cboFiltreDepartement.DataSource = departements.ToList();
+
+                    // Aucun choix au départ : les employés se chargent quand l'utilisateur choisit un département
+                    cboDepartementCible.SelectedIndex = -1;
+                    cboFiltreDepartement.SelectedIndex = -1;
+                    dgvEmployesDuDepartement.DataSource = null;
+                    lblNbEmployesDuDepartement.Text = "Choisissez un département";
                 }
             }
             finally
@@ -228,6 +234,12 @@ namespace SGBDJOSEPH
                     cboFiltreProjet.DataSource = await context.Projets
                         .OrderBy(p => p.nomProjet)
                         .ToListAsync();
+
+                    // Aucun choix au départ : les employés se chargent quand l'utilisateur choisit un projet
+                    cboRoleEmployeProjet.SelectedIndex = -1;
+                    cboFiltreProjet.SelectedIndex = -1;
+                    dgvEmployesAssignes.DataSource = null;
+                    lblNbEmployesAssignes.Text = "Choisissez un projet";
                 }
             }
             finally
@@ -257,8 +269,15 @@ namespace SGBDJOSEPH
                     cboFiltreEmploye.DataSource = await context.Employes
                         .OrderBy(emp => emp.nom)
                         .ThenBy(emp => emp.prenom)
+                        .Take(50)
                         .Select(emp => new { emp.idEmploye, nomComplet = emp.prenom + " " + emp.nom })
                         .ToListAsync();
+
+                    // Aucun choix au départ : les projets se chargent quand l'utilisateur choisit un employé
+                    cboRoleProjetEmploye.SelectedIndex = -1;
+                    cboFiltreEmploye.SelectedIndex = -1;
+                    dgvProjetsAssignes.DataSource = null;
+                    lblNbProjetsAssignes.Text = "Choisissez un employé";
                 }
             }
             finally
@@ -537,6 +556,34 @@ namespace SGBDJOSEPH
             finally
             {
                 FinChargement(progressBarProjetsUnEmploye, lblChargementProjetsUnEmploye);
+            }
+        }
+
+        // Recherche pendant la frappe : seulement 50 employés dans la liste à la fois
+        private async void cboFiltreEmploye_TextUpdate(object sender, EventArgs e)
+        {
+            string texte = cboFiltreEmploye.Text;
+
+            using (var context = new PostgreSQLDbContext())
+            {
+                var employes = await context.Employes
+                    .Where(emp => (emp.prenom + " " + emp.nom).ToLower().Contains(texte.ToLower()))
+                    .OrderBy(emp => emp.nom)
+                    .ThenBy(emp => emp.prenom)
+                    .Take(50)
+                    .Select(emp => new { emp.idEmploye, nomComplet = emp.prenom + " " + emp.nom })
+                    .ToListAsync();
+
+                // L'utilisateur a tapé autre chose pendant la requête : on ignore ce résultat
+                if (cboFiltreEmploye.Text != texte)
+                    return;
+
+                cboFiltreEmploye.DataSource = employes;
+                cboFiltreEmploye.SelectedIndex = -1;
+                cboFiltreEmploye.DroppedDown = true;
+                cboFiltreEmploye.Text = texte;
+                cboFiltreEmploye.SelectionStart = texte.Length;
+                Cursor.Current = Cursors.Default;
             }
         }
 

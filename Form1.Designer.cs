@@ -900,11 +900,14 @@
             // 
             // dgvEmployes
             // 
+            dgvEmployes.AllowUserToAddRows = false;
+            dgvEmployes.AllowUserToDeleteRows = false;
             dgvEmployes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEmployes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvEmployes.Columns.AddRange(new DataGridViewColumn[] { idEmploye, prenomEmploye, nomEmploye, dateEmbauche, dateFinEmploi, idDepartement, salaire });
             dgvEmployes.Location = new Point(14, 296);
             dgvEmployes.Name = "dgvEmployes";
+            dgvEmployes.ReadOnly = true;
             dgvEmployes.Size = new Size(641, 486);
             dgvEmployes.TabIndex = 11;
             dgvEmployes.SelectionChanged += dgvTable_SelectionChanged;
@@ -1038,15 +1041,18 @@
             cboFiltreProjet.Name = "cboFiltreProjet";
             cboFiltreProjet.Size = new Size(320, 25);
             cboFiltreProjet.TabIndex = 1;
-            cboFiltreProjet.SelectedIndexChanged += cboFiltreProjet_SelectedIndexChanged;
+            cboFiltreProjet.SelectionChangeCommitted += cboFiltreProjet_SelectedIndexChanged;
             // 
             // dgvEmployesAssignes
             // 
+            dgvEmployesAssignes.AllowUserToAddRows = false;
+            dgvEmployesAssignes.AllowUserToDeleteRows = false;
             dgvEmployesAssignes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEmployesAssignes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvEmployesAssignes.Columns.AddRange(new DataGridViewColumn[] { colEmpAssId, colEmpAssPrenom, colEmpAssNom, colEmpAssRole });
             dgvEmployesAssignes.Location = new Point(14, 296);
             dgvEmployesAssignes.Name = "dgvEmployesAssignes";
+            dgvEmployesAssignes.ReadOnly = true;
             dgvEmployesAssignes.Size = new Size(641, 486);
             dgvEmployesAssignes.TabIndex = 3;
             dgvEmployesAssignes.SelectionChanged += dgvEmployesAssignes_SelectionChanged;
@@ -1226,15 +1232,18 @@
             cboFiltreDepartement.Name = "cboFiltreDepartement";
             cboFiltreDepartement.Size = new Size(300, 25);
             cboFiltreDepartement.TabIndex = 1;
-            cboFiltreDepartement.SelectedIndexChanged += cboFiltreDepartement_SelectedIndexChanged;
+            cboFiltreDepartement.SelectionChangeCommitted += cboFiltreDepartement_SelectedIndexChanged;
             // 
             // dgvEmployesDuDepartement
             // 
+            dgvEmployesDuDepartement.AllowUserToAddRows = false;
+            dgvEmployesDuDepartement.AllowUserToDeleteRows = false;
             dgvEmployesDuDepartement.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEmployesDuDepartement.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvEmployesDuDepartement.Columns.AddRange(new DataGridViewColumn[] { colEmpDepId, colEmpDepPrenom, colEmpDepNom, colEmpDepDateEmbauche, colEmpDepDateFinEmploi, colEmpDepSalaire });
             dgvEmployesDuDepartement.Location = new Point(14, 296);
             dgvEmployesDuDepartement.Name = "dgvEmployesDuDepartement";
+            dgvEmployesDuDepartement.ReadOnly = true;
             dgvEmployesDuDepartement.Size = new Size(641, 486);
             dgvEmployesDuDepartement.TabIndex = 2;
             dgvEmployesDuDepartement.SelectionChanged += dgvEmployesDuDepartement_SelectionChanged;
@@ -1615,11 +1624,14 @@
             // 
             // dgvEmployesProjets
             // 
+            dgvEmployesProjets.AllowUserToAddRows = false;
+            dgvEmployesProjets.AllowUserToDeleteRows = false;
             dgvEmployesProjets.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEmployesProjets.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvEmployesProjets.Columns.AddRange(new DataGridViewColumn[] { colEmployesProjetsIdEmploye, colEmployesProjetsIdProjet, colEmployesProjetsIdRole });
             dgvEmployesProjets.Location = new Point(14, 296);
             dgvEmployesProjets.Name = "dgvEmployesProjets";
+            dgvEmployesProjets.ReadOnly = true;
             dgvEmployesProjets.Size = new Size(641, 486);
             dgvEmployesProjets.TabIndex = 11;
             dgvEmployesProjets.SelectionChanged += dgvTable_SelectionChanged;
@@ -1983,11 +1995,14 @@
             // 
             // dgvProjets
             // 
+            dgvProjets.AllowUserToAddRows = false;
+            dgvProjets.AllowUserToDeleteRows = false;
             dgvProjets.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvProjets.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvProjets.Columns.AddRange(new DataGridViewColumn[] { colProjetsId, colProjetsNom, colProjetsDateDebut, colProjetsDateFin });
             dgvProjets.Location = new Point(14, 296);
             dgvProjets.Name = "dgvProjets";
+            dgvProjets.ReadOnly = true;
             dgvProjets.Size = new Size(641, 486);
             dgvProjets.TabIndex = 11;
             dgvProjets.SelectionChanged += dgvTable_SelectionChanged;
@@ -2313,11 +2328,14 @@
             // 
             // dgvDepartements
             // 
+            dgvDepartements.AllowUserToAddRows = false;
+            dgvDepartements.AllowUserToDeleteRows = false;
             dgvDepartements.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvDepartements.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvDepartements.Columns.AddRange(new DataGridViewColumn[] { colDepartementsId, colDepartementsNom });
             dgvDepartements.Location = new Point(14, 296);
             dgvDepartements.Name = "dgvDepartements";
+            dgvDepartements.ReadOnly = true;
             dgvDepartements.Size = new Size(641, 486);
             dgvDepartements.TabIndex = 11;
             dgvDepartements.SelectionChanged += dgvTable_SelectionChanged;
@@ -2407,22 +2425,26 @@
             // 
             // cboFiltreEmploye
             // 
-            cboFiltreEmploye.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboFiltreEmploye.DropDownStyle = ComboBoxStyle.DropDown;
             cboFiltreEmploye.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cboFiltreEmploye.FormattingEnabled = true;
             cboFiltreEmploye.Location = new Point(110, 45);
             cboFiltreEmploye.Name = "cboFiltreEmploye";
             cboFiltreEmploye.Size = new Size(320, 25);
             cboFiltreEmploye.TabIndex = 1;
-            cboFiltreEmploye.SelectedIndexChanged += cboFiltreEmploye_SelectedIndexChanged;
+            cboFiltreEmploye.SelectionChangeCommitted += cboFiltreEmploye_SelectedIndexChanged;
+            cboFiltreEmploye.TextUpdate += cboFiltreEmploye_TextUpdate;
             // 
             // dgvProjetsAssignes
             // 
+            dgvProjetsAssignes.AllowUserToAddRows = false;
+            dgvProjetsAssignes.AllowUserToDeleteRows = false;
             dgvProjetsAssignes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvProjetsAssignes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvProjetsAssignes.Columns.AddRange(new DataGridViewColumn[] { colProjAssId, colProjAssNom, colProjAssDateDebut, colProjAssDateFin, colProjAssRole });
             dgvProjetsAssignes.Location = new Point(14, 296);
             dgvProjetsAssignes.Name = "dgvProjetsAssignes";
+            dgvProjetsAssignes.ReadOnly = true;
             dgvProjetsAssignes.Size = new Size(641, 486);
             dgvProjetsAssignes.TabIndex = 3;
             dgvProjetsAssignes.SelectionChanged += dgvProjetsAssignes_SelectionChanged;
@@ -2826,11 +2848,14 @@
             // 
             // dgvRoles
             // 
+            dgvRoles.AllowUserToAddRows = false;
+            dgvRoles.AllowUserToDeleteRows = false;
             dgvRoles.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvRoles.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvRoles.Columns.AddRange(new DataGridViewColumn[] { colRolesId, colRolesNom });
             dgvRoles.Location = new Point(14, 296);
             dgvRoles.Name = "dgvRoles";
+            dgvRoles.ReadOnly = true;
             dgvRoles.Size = new Size(641, 486);
             dgvRoles.TabIndex = 11;
             dgvRoles.SelectionChanged += dgvTable_SelectionChanged;
