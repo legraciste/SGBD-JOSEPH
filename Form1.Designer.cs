@@ -967,7 +967,7 @@
             lblNbEmployes.ForeColor = SystemColors.GrayText;
             lblNbEmployes.Location = new Point(14, 784);
             lblNbEmployes.Name = "lblNbEmployes";
-            lblNbEmployes.Size = new Size(200, 18);
+            lblNbEmployes.Size = new Size(641, 18);
             lblNbEmployes.TabIndex = 12;
             lblNbEmployes.Text = "0 résultat";
             lblNbEmployes.TextAlign = ContentAlignment.MiddleLeft;
@@ -1087,7 +1087,7 @@
             lblNbEmployesAssignes.ForeColor = SystemColors.GrayText;
             lblNbEmployesAssignes.Location = new Point(14, 784);
             lblNbEmployesAssignes.Name = "lblNbEmployesAssignes";
-            lblNbEmployesAssignes.Size = new Size(200, 18);
+            lblNbEmployesAssignes.Size = new Size(641, 18);
             lblNbEmployesAssignes.TabIndex = 4;
             lblNbEmployesAssignes.Text = "0 résultat";
             lblNbEmployesAssignes.TextAlign = ContentAlignment.MiddleLeft;
@@ -1290,7 +1290,7 @@
             lblNbEmployesDuDepartement.ForeColor = SystemColors.GrayText;
             lblNbEmployesDuDepartement.Location = new Point(14, 784);
             lblNbEmployesDuDepartement.Name = "lblNbEmployesDuDepartement";
-            lblNbEmployesDuDepartement.Size = new Size(200, 18);
+            lblNbEmployesDuDepartement.Size = new Size(641, 18);
             lblNbEmployesDuDepartement.TabIndex = 3;
             lblNbEmployesDuDepartement.Text = "0 résultat";
             lblNbEmployesDuDepartement.TextAlign = ContentAlignment.MiddleLeft;
@@ -1660,7 +1660,7 @@
             lblNbEmployesProjets.ForeColor = SystemColors.GrayText;
             lblNbEmployesProjets.Location = new Point(14, 784);
             lblNbEmployesProjets.Name = "lblNbEmployesProjets";
-            lblNbEmployesProjets.Size = new Size(200, 18);
+            lblNbEmployesProjets.Size = new Size(641, 18);
             lblNbEmployesProjets.TabIndex = 12;
             lblNbEmployesProjets.Text = "0 résultat";
             lblNbEmployesProjets.TextAlign = ContentAlignment.MiddleLeft;
@@ -2037,7 +2037,7 @@
             lblNbProjets.ForeColor = SystemColors.GrayText;
             lblNbProjets.Location = new Point(14, 784);
             lblNbProjets.Name = "lblNbProjets";
-            lblNbProjets.Size = new Size(200, 18);
+            lblNbProjets.Size = new Size(641, 18);
             lblNbProjets.TabIndex = 12;
             lblNbProjets.Text = "0 résultat";
             lblNbProjets.TextAlign = ContentAlignment.MiddleLeft;
@@ -2358,7 +2358,7 @@
             lblNbDepartements.ForeColor = SystemColors.GrayText;
             lblNbDepartements.Location = new Point(14, 784);
             lblNbDepartements.Name = "lblNbDepartements";
-            lblNbDepartements.Size = new Size(200, 18);
+            lblNbDepartements.Size = new Size(641, 18);
             lblNbDepartements.TabIndex = 12;
             lblNbDepartements.Text = "0 résultat";
             lblNbDepartements.TextAlign = ContentAlignment.MiddleLeft;
@@ -2485,7 +2485,7 @@
             lblNbProjetsAssignes.ForeColor = SystemColors.GrayText;
             lblNbProjetsAssignes.Location = new Point(14, 784);
             lblNbProjetsAssignes.Name = "lblNbProjetsAssignes";
-            lblNbProjetsAssignes.Size = new Size(200, 18);
+            lblNbProjetsAssignes.Size = new Size(641, 18);
             lblNbProjetsAssignes.TabIndex = 4;
             lblNbProjetsAssignes.Text = "0 résultat";
             lblNbProjetsAssignes.TextAlign = ContentAlignment.MiddleLeft;
@@ -2878,7 +2878,7 @@
             lblNbRoles.ForeColor = SystemColors.GrayText;
             lblNbRoles.Location = new Point(14, 784);
             lblNbRoles.Name = "lblNbRoles";
-            lblNbRoles.Size = new Size(200, 18);
+            lblNbRoles.Size = new Size(641, 18);
             lblNbRoles.TabIndex = 12;
             lblNbRoles.Text = "0 résultat";
             lblNbRoles.TextAlign = ContentAlignment.MiddleLeft;
