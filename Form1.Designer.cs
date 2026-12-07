@@ -853,7 +853,7 @@
             btnEffacerEmployes.Name = "btnEffacerEmployes";
             btnEffacerEmployes.Size = new Size(160, 40);
             btnEffacerEmployes.TabIndex = 15;
-            btnEffacerEmployes.Text = "Effacer";
+            btnEffacerEmployes.Text = "Vider";
             btnEffacerEmployes.UseVisualStyleBackColor = true;
             btnEffacerEmployes.Click += btnEffacer_Click;
             // 
@@ -1956,7 +1956,7 @@
             btnEffacerProjets.Name = "btnEffacerProjets";
             btnEffacerProjets.Size = new Size(160, 40);
             btnEffacerProjets.TabIndex = 9;
-            btnEffacerProjets.Text = "Effacer";
+            btnEffacerProjets.Text = "Vider";
             btnEffacerProjets.UseVisualStyleBackColor = true;
             btnEffacerProjets.Click += btnEffacer_Click;
             // 
@@ -2292,7 +2292,7 @@
             btnEffacerDepartements.Name = "btnEffacerDepartements";
             btnEffacerDepartements.Size = new Size(160, 40);
             btnEffacerDepartements.TabIndex = 5;
-            btnEffacerDepartements.Text = "Effacer";
+            btnEffacerDepartements.Text = "Vider";
             btnEffacerDepartements.UseVisualStyleBackColor = true;
             btnEffacerDepartements.Click += btnEffacer_Click;
             // 
@@ -2816,7 +2816,7 @@
             btnEffacerRoles.Name = "btnEffacerRoles";
             btnEffacerRoles.Size = new Size(160, 40);
             btnEffacerRoles.TabIndex = 5;
-            btnEffacerRoles.Text = "Effacer";
+            btnEffacerRoles.Text = "Vider";
             btnEffacerRoles.UseVisualStyleBackColor = true;
             btnEffacerRoles.Click += btnEffacer_Click;
             // 
@@ -3532,7 +3532,7 @@
             btnEffacerEmployeSelDep.Name = "btnEffacerEmployeSelDep";
             btnEffacerEmployeSelDep.Size = new Size(160, 40);
             btnEffacerEmployeSelDep.TabIndex = 11;
-            btnEffacerEmployeSelDep.Text = "Effacer";
+            btnEffacerEmployeSelDep.Text = "Vider";
             btnEffacerEmployeSelDep.UseVisualStyleBackColor = true;
             btnEffacerEmployeSelDep.Click += btnEffacer_Click;
             // 
@@ -3556,7 +3556,7 @@
             btnEffacerAssignationEmploye.Name = "btnEffacerAssignationEmploye";
             btnEffacerAssignationEmploye.Size = new Size(160, 40);
             btnEffacerAssignationEmploye.TabIndex = 5;
-            btnEffacerAssignationEmploye.Text = "Effacer";
+            btnEffacerAssignationEmploye.Text = "Vider";
             btnEffacerAssignationEmploye.UseVisualStyleBackColor = true;
             btnEffacerAssignationEmploye.Click += btnEffacer_Click;
             // 
@@ -3580,7 +3580,7 @@
             btnEffacerAssignationProjet.Name = "btnEffacerAssignationProjet";
             btnEffacerAssignationProjet.Size = new Size(160, 40);
             btnEffacerAssignationProjet.TabIndex = 5;
-            btnEffacerAssignationProjet.Text = "Effacer";
+            btnEffacerAssignationProjet.Text = "Vider";
             btnEffacerAssignationProjet.UseVisualStyleBackColor = true;
             btnEffacerAssignationProjet.Click += btnEffacer_Click;
             // 
@@ -3688,7 +3688,7 @@
             btnEffacerEmployesProjets.Name = "btnEffacerEmployesProjets";
             btnEffacerEmployesProjets.Size = new Size(160, 40);
             btnEffacerEmployesProjets.TabIndex = 7;
-            btnEffacerEmployesProjets.Text = "Effacer";
+            btnEffacerEmployesProjets.Text = "Vider";
             btnEffacerEmployesProjets.UseVisualStyleBackColor = true;
             btnEffacerEmployesProjets.Click += btnEffacer_Click;
             // 
@@ -3700,7 +3700,7 @@
             btnEffacerEmployeSelProjet.Name = "btnEffacerEmployeSelProjet";
             btnEffacerEmployeSelProjet.Size = new Size(160, 40);
             btnEffacerEmployeSelProjet.TabIndex = 9;
-            btnEffacerEmployeSelProjet.Text = "Effacer";
+            btnEffacerEmployeSelProjet.Text = "Vider";
             btnEffacerEmployeSelProjet.UseVisualStyleBackColor = true;
             btnEffacerEmployeSelProjet.Click += btnEffacer_Click;
             // 
@@ -3712,7 +3712,7 @@
             btnEffacerProjetSel.Name = "btnEffacerProjetSel";
             btnEffacerProjetSel.Size = new Size(160, 40);
             btnEffacerProjetSel.TabIndex = 7;
-            btnEffacerProjetSel.Text = "Effacer";
+            btnEffacerProjetSel.Text = "Vider";
             btnEffacerProjetSel.UseVisualStyleBackColor = true;
             btnEffacerProjetSel.Click += btnEffacer_Click;
             // 
