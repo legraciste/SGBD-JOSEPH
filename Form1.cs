@@ -48,6 +48,36 @@ namespace SGBDJOSEPH
             pageActive = panel;
         }
 
+        // Déplace la sélection de la grille affichée d'une ligne vers le haut ou le bas
+        private void SelectionnerLigne(int deplacement)
+        {
+            DataGridView? grille = GrilleActive();
+            if (grille == null || grille.CurrentRow == null)
+                return;
+
+            int ligne = grille.CurrentRow.Index + deplacement;
+
+            // Déjà sur la première ou la dernière ligne : on ne bouge pas
+            if (ligne < 0 || ligne >= grille.Rows.Count)
+                return;
+
+            grille.CurrentCell = grille.Rows[ligne].Cells[0];
+        }
+
+        // Grille de la page affichée
+        private DataGridView? GrilleActive()
+        {
+            if (pageActive == panelEmployes) return dgvEmployes;
+            if (pageActive == panelDepartements) return dgvDepartements;
+            if (pageActive == panelProjets) return dgvProjets;
+            if (pageActive == panelRoles) return dgvRoles;
+            if (pageActive == panelEmployesProjets) return dgvEmployesProjets;
+            if (pageActive == panelEmployesParDepartement) return dgvEmployesDuDepartement;
+            if (pageActive == panelEmployesParProjets) return dgvEmployesAssignes;
+            if (pageActive == panelProjetsUnEmploye) return dgvProjetsAssignes;
+            return null;
+        }
+
         private async void btnEmployes_Click(object sender, EventArgs e)
         {
             AfficherPanel(panelEmployes);
@@ -425,8 +455,19 @@ namespace SGBDJOSEPH
 
         private void btnAllerAuPremierBloc_Click(object sender, EventArgs e) { /* TODO */ }
         private void btnPrecedentDixMille_Click(object sender, EventArgs e) { /* TODO */ }
-        private void btnPrecedentUn_Click(object sender, EventArgs e) { /* TODO */ }
-        private void btnSuivantUn_Click(object sender, EventArgs e) { /* TODO */ }
+
+        // < : sélectionne la ligne précédente
+        private void btnPrecedentUn_Click(object sender, EventArgs e)
+        {
+            SelectionnerLigne(-1);
+        }
+
+        // > : sélectionne la ligne suivante
+        private void btnSuivantUn_Click(object sender, EventArgs e)
+        {
+            SelectionnerLigne(1);
+        }
+
         private void btnSuivantDixMille_Click(object sender, EventArgs e) { /* TODO */ }
         private void btnAllerAuDernierBloc_Click(object sender, EventArgs e) { /* TODO */ }
 
