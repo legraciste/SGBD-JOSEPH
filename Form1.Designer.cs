@@ -48,6 +48,9 @@
             btnAjouterEmployes = new Button();
             btnSupprimerEmployes = new Button();
             btnRafraichirEmployes = new Button();
+            btnRafraichirProjetsUnEmploye = new Button();
+            btnRafraichirEmployesParProjets = new Button();
+            btnRafraichirEmployesParDepartement = new Button();
             gpEmploye = new GroupBox();
             lblIdEmploye = new Label();
             rtbIdEmploye = new RichTextBox();
@@ -548,8 +551,8 @@
             // 
             gpActions.Controls.Add(lblRechercheEmployes);
             gpActions.Controls.Add(rtbRechercheEmployes);
-            gpActions.Controls.Add(btnAjouterEmployes);
-            gpActions.Controls.Add(btnSupprimerEmployes);
+            gpEmploye.Controls.Add(btnAjouterEmployes);
+            gpEmploye.Controls.Add(btnSupprimerEmployes);
             gpActions.Controls.Add(btnRafraichirEmployes);
             gpActions.Controls.Add(btnEnregistrerModificationsEmployes);
             gpActions.Font = new Font("Segoe UI Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -587,9 +590,9 @@
             // 
             btnAjouterEmployes.Cursor = Cursors.Hand;
             btnAjouterEmployes.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAjouterEmployes.Location = new Point(450, 40);
+            btnAjouterEmployes.Location = new Point(15, 396);
             btnAjouterEmployes.Name = "btnAjouterEmployes";
-            btnAjouterEmployes.Size = new Size(130, 36);
+            btnAjouterEmployes.Size = new Size(160, 40);
             btnAjouterEmployes.TabIndex = 2;
             btnAjouterEmployes.Text = "Ajouter";
             btnAjouterEmployes.UseVisualStyleBackColor = true;
@@ -599,9 +602,9 @@
             // 
             btnSupprimerEmployes.Cursor = Cursors.Hand;
             btnSupprimerEmployes.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSupprimerEmployes.Location = new Point(590, 40);
+            btnSupprimerEmployes.Location = new Point(15, 444);
             btnSupprimerEmployes.Name = "btnSupprimerEmployes";
-            btnSupprimerEmployes.Size = new Size(130, 36);
+            btnSupprimerEmployes.Size = new Size(160, 40);
             btnSupprimerEmployes.TabIndex = 3;
             btnSupprimerEmployes.Text = "Supprimer";
             btnSupprimerEmployes.UseVisualStyleBackColor = true;
@@ -611,13 +614,49 @@
             // 
             btnRafraichirEmployes.Cursor = Cursors.Hand;
             btnRafraichirEmployes.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRafraichirEmployes.Location = new Point(870, 40);
+            btnRafraichirEmployes.Location = new Point(730, 40);
             btnRafraichirEmployes.Name = "btnRafraichirEmployes";
             btnRafraichirEmployes.Size = new Size(130, 36);
             btnRafraichirEmployes.TabIndex = 4;
             btnRafraichirEmployes.Text = "Rafraîchir";
             btnRafraichirEmployes.UseVisualStyleBackColor = true;
             btnRafraichirEmployes.Click += btnRafraichir_Click;
+            // 
+            // btnRafraichirEmployesParDepartement
+            // 
+            btnRafraichirEmployesParDepartement.Cursor = Cursors.Hand;
+            btnRafraichirEmployesParDepartement.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRafraichirEmployesParDepartement.Location = new Point(730, 40);
+            btnRafraichirEmployesParDepartement.Name = "btnRafraichirEmployesParDepartement";
+            btnRafraichirEmployesParDepartement.Size = new Size(130, 36);
+            btnRafraichirEmployesParDepartement.TabIndex = 3;
+            btnRafraichirEmployesParDepartement.Text = "Rafraîchir";
+            btnRafraichirEmployesParDepartement.UseVisualStyleBackColor = true;
+            btnRafraichirEmployesParDepartement.Click += btnRafraichir_Click;
+            // 
+            // btnRafraichirEmployesParProjets
+            // 
+            btnRafraichirEmployesParProjets.Cursor = Cursors.Hand;
+            btnRafraichirEmployesParProjets.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRafraichirEmployesParProjets.Location = new Point(730, 40);
+            btnRafraichirEmployesParProjets.Name = "btnRafraichirEmployesParProjets";
+            btnRafraichirEmployesParProjets.Size = new Size(130, 36);
+            btnRafraichirEmployesParProjets.TabIndex = 3;
+            btnRafraichirEmployesParProjets.Text = "Rafraîchir";
+            btnRafraichirEmployesParProjets.UseVisualStyleBackColor = true;
+            btnRafraichirEmployesParProjets.Click += btnRafraichir_Click;
+            // 
+            // btnRafraichirProjetsUnEmploye
+            // 
+            btnRafraichirProjetsUnEmploye.Cursor = Cursors.Hand;
+            btnRafraichirProjetsUnEmploye.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRafraichirProjetsUnEmploye.Location = new Point(730, 40);
+            btnRafraichirProjetsUnEmploye.Name = "btnRafraichirProjetsUnEmploye";
+            btnRafraichirProjetsUnEmploye.Size = new Size(130, 36);
+            btnRafraichirProjetsUnEmploye.TabIndex = 3;
+            btnRafraichirProjetsUnEmploye.Text = "Rafraîchir";
+            btnRafraichirProjetsUnEmploye.UseVisualStyleBackColor = true;
+            btnRafraichirProjetsUnEmploye.Click += btnRafraichir_Click;
             // 
             // gpEmploye
             // 
@@ -641,7 +680,7 @@
             gpEmploye.ForeColor = SystemColors.ControlText;
             gpEmploye.Location = new Point(670, 289);
             gpEmploye.Name = "gpEmploye";
-            gpEmploye.Size = new Size(362, 513);
+            gpEmploye.Size = new Size(362, 500);
             gpEmploye.TabIndex = 3;
             gpEmploye.TabStop = false;
             gpEmploye.Text = "Informations de l'employé";
@@ -795,7 +834,7 @@
             // 
             btnModifierEmployes.Cursor = Cursors.Hand;
             btnModifierEmployes.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnModifierEmployes.Location = new Point(15, 455);
+            btnModifierEmployes.Location = new Point(187, 396);
             btnModifierEmployes.Name = "btnModifierEmployes";
             btnModifierEmployes.Size = new Size(160, 40);
             btnModifierEmployes.TabIndex = 14;
@@ -807,7 +846,7 @@
             // 
             btnEffacerEmployes.Cursor = Cursors.Hand;
             btnEffacerEmployes.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEffacerEmployes.Location = new Point(187, 455);
+            btnEffacerEmployes.Location = new Point(187, 444);
             btnEffacerEmployes.Name = "btnEffacerEmployes";
             btnEffacerEmployes.Size = new Size(160, 40);
             btnEffacerEmployes.TabIndex = 15;
@@ -1012,7 +1051,8 @@
             gpSelectionProjet.Controls.Add(lblChoixProjet);
             gpSelectionProjet.Controls.Add(cboFiltreProjet);
             gpSelectionProjet.Controls.Add(btnEnregistrerModificationsEmployesParProjets);
-            gpSelectionProjet.Controls.Add(btnRetirerEmploye);
+            gpSelectionProjet.Controls.Add(btnRafraichirEmployesParProjets);
+            gpEmployeSelectionneProjet.Controls.Add(btnRetirerEmploye);
             gpSelectionProjet.Font = new Font("Segoe UI Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             gpSelectionProjet.ForeColor = SystemColors.ControlText;
             gpSelectionProjet.Location = new Point(14, 183);
@@ -1203,7 +1243,8 @@
             gpSelectionDepartement.Controls.Add(lblChoixDepartement);
             gpSelectionDepartement.Controls.Add(cboFiltreDepartement);
             gpSelectionDepartement.Controls.Add(btnEnregistrerModificationsEmployesParDepartement);
-            gpSelectionDepartement.Controls.Add(btnRetirerEmployeDepartement);
+            gpSelectionDepartement.Controls.Add(btnRafraichirEmployesParDepartement);
+            gpEmployeSelectionneDep.Controls.Add(btnRetirerEmployeDepartement);
             gpSelectionDepartement.Font = new Font("Segoe UI Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             gpSelectionDepartement.ForeColor = SystemColors.ControlText;
             gpSelectionDepartement.Location = new Point(14, 183);
@@ -1415,8 +1456,8 @@
             gpActionsEmployesProjets.Controls.Add(rtbRechercheEmployesProjets);
             gpActionsEmployesProjets.Controls.Add(btnRafraichirEmployesProjets);
             gpActionsEmployesProjets.Controls.Add(btnEnregistrerModificationsEmployesProjets);
-            gpActionsEmployesProjets.Controls.Add(btnAjouterEmployesProjets);
-            gpActionsEmployesProjets.Controls.Add(btnSupprimerEmployesProjets);
+            gpEmployeProjet.Controls.Add(btnAjouterEmployesProjets);
+            gpEmployeProjet.Controls.Add(btnSupprimerEmployesProjets);
             gpActionsEmployesProjets.Font = new Font("Segoe UI Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             gpActionsEmployesProjets.ForeColor = SystemColors.ControlText;
             gpActionsEmployesProjets.Location = new Point(14, 183);
@@ -1452,7 +1493,7 @@
             // 
             btnRafraichirEmployesProjets.Cursor = Cursors.Hand;
             btnRafraichirEmployesProjets.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRafraichirEmployesProjets.Location = new Point(870, 40);
+            btnRafraichirEmployesProjets.Location = new Point(730, 40);
             btnRafraichirEmployesProjets.Name = "btnRafraichirEmployesProjets";
             btnRafraichirEmployesProjets.Size = new Size(130, 36);
             btnRafraichirEmployesProjets.TabIndex = 4;
@@ -1474,7 +1515,7 @@
             gpEmployeProjet.ForeColor = SystemColors.ControlText;
             gpEmployeProjet.Location = new Point(670, 289);
             gpEmployeProjet.Name = "gpEmployeProjet";
-            gpEmployeProjet.Size = new Size(362, 513);
+            gpEmployeProjet.Size = new Size(362, 500);
             gpEmployeProjet.TabIndex = 3;
             gpEmployeProjet.TabStop = false;
             gpEmployeProjet.Text = "Informations de l'affectation";
@@ -1711,8 +1752,8 @@
             // 
             gpActionsProjets.Controls.Add(lblRechercheProjets);
             gpActionsProjets.Controls.Add(rtbRechercheProjets);
-            gpActionsProjets.Controls.Add(btnAjouterProjets);
-            gpActionsProjets.Controls.Add(btnSupprimerProjets);
+            gpProjet.Controls.Add(btnAjouterProjets);
+            gpProjet.Controls.Add(btnSupprimerProjets);
             gpActionsProjets.Controls.Add(btnRafraichirProjets);
             gpActionsProjets.Controls.Add(btnEnregistrerModificationsProjets);
             gpActionsProjets.Font = new Font("Segoe UI Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -1750,9 +1791,9 @@
             // 
             btnAjouterProjets.Cursor = Cursors.Hand;
             btnAjouterProjets.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAjouterProjets.Location = new Point(450, 40);
+            btnAjouterProjets.Location = new Point(15, 396);
             btnAjouterProjets.Name = "btnAjouterProjets";
-            btnAjouterProjets.Size = new Size(130, 36);
+            btnAjouterProjets.Size = new Size(160, 40);
             btnAjouterProjets.TabIndex = 2;
             btnAjouterProjets.Text = "Ajouter";
             btnAjouterProjets.UseVisualStyleBackColor = true;
@@ -1762,9 +1803,9 @@
             // 
             btnSupprimerProjets.Cursor = Cursors.Hand;
             btnSupprimerProjets.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSupprimerProjets.Location = new Point(590, 40);
+            btnSupprimerProjets.Location = new Point(15, 444);
             btnSupprimerProjets.Name = "btnSupprimerProjets";
-            btnSupprimerProjets.Size = new Size(130, 36);
+            btnSupprimerProjets.Size = new Size(160, 40);
             btnSupprimerProjets.TabIndex = 3;
             btnSupprimerProjets.Text = "Supprimer";
             btnSupprimerProjets.UseVisualStyleBackColor = true;
@@ -1774,7 +1815,7 @@
             // 
             btnRafraichirProjets.Cursor = Cursors.Hand;
             btnRafraichirProjets.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRafraichirProjets.Location = new Point(870, 40);
+            btnRafraichirProjets.Location = new Point(730, 40);
             btnRafraichirProjets.Name = "btnRafraichirProjets";
             btnRafraichirProjets.Size = new Size(130, 36);
             btnRafraichirProjets.TabIndex = 4;
@@ -1798,7 +1839,7 @@
             gpProjet.ForeColor = SystemColors.ControlText;
             gpProjet.Location = new Point(670, 289);
             gpProjet.Name = "gpProjet";
-            gpProjet.Size = new Size(362, 513);
+            gpProjet.Size = new Size(362, 500);
             gpProjet.TabIndex = 3;
             gpProjet.TabStop = false;
             gpProjet.Text = "Informations du projet";
@@ -1890,7 +1931,7 @@
             // 
             btnModifierProjets.Cursor = Cursors.Hand;
             btnModifierProjets.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnModifierProjets.Location = new Point(15, 455);
+            btnModifierProjets.Location = new Point(187, 396);
             btnModifierProjets.Name = "btnModifierProjets";
             btnModifierProjets.Size = new Size(160, 40);
             btnModifierProjets.TabIndex = 8;
@@ -1902,7 +1943,7 @@
             // 
             btnEffacerProjets.Cursor = Cursors.Hand;
             btnEffacerProjets.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEffacerProjets.Location = new Point(187, 455);
+            btnEffacerProjets.Location = new Point(187, 444);
             btnEffacerProjets.Name = "btnEffacerProjets";
             btnEffacerProjets.Size = new Size(160, 40);
             btnEffacerProjets.TabIndex = 9;
@@ -2088,8 +2129,8 @@
             // 
             gpActionsDepartements.Controls.Add(lblRechercheDepartements);
             gpActionsDepartements.Controls.Add(rtbRechercheDepartements);
-            gpActionsDepartements.Controls.Add(btnAjouterDepartements);
-            gpActionsDepartements.Controls.Add(btnSupprimerDepartements);
+            gpDepartement.Controls.Add(btnAjouterDepartements);
+            gpDepartement.Controls.Add(btnSupprimerDepartements);
             gpActionsDepartements.Controls.Add(btnRafraichirDepartements);
             gpActionsDepartements.Controls.Add(btnEnregistrerModificationsDepartements);
             gpActionsDepartements.Font = new Font("Segoe UI Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -2127,9 +2168,9 @@
             // 
             btnAjouterDepartements.Cursor = Cursors.Hand;
             btnAjouterDepartements.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAjouterDepartements.Location = new Point(450, 40);
+            btnAjouterDepartements.Location = new Point(15, 396);
             btnAjouterDepartements.Name = "btnAjouterDepartements";
-            btnAjouterDepartements.Size = new Size(130, 36);
+            btnAjouterDepartements.Size = new Size(160, 40);
             btnAjouterDepartements.TabIndex = 2;
             btnAjouterDepartements.Text = "Ajouter";
             btnAjouterDepartements.UseVisualStyleBackColor = true;
@@ -2139,9 +2180,9 @@
             // 
             btnSupprimerDepartements.Cursor = Cursors.Hand;
             btnSupprimerDepartements.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSupprimerDepartements.Location = new Point(590, 40);
+            btnSupprimerDepartements.Location = new Point(15, 444);
             btnSupprimerDepartements.Name = "btnSupprimerDepartements";
-            btnSupprimerDepartements.Size = new Size(130, 36);
+            btnSupprimerDepartements.Size = new Size(160, 40);
             btnSupprimerDepartements.TabIndex = 3;
             btnSupprimerDepartements.Text = "Supprimer";
             btnSupprimerDepartements.UseVisualStyleBackColor = true;
@@ -2151,7 +2192,7 @@
             // 
             btnRafraichirDepartements.Cursor = Cursors.Hand;
             btnRafraichirDepartements.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRafraichirDepartements.Location = new Point(870, 40);
+            btnRafraichirDepartements.Location = new Point(730, 40);
             btnRafraichirDepartements.Name = "btnRafraichirDepartements";
             btnRafraichirDepartements.Size = new Size(130, 36);
             btnRafraichirDepartements.TabIndex = 4;
@@ -2171,7 +2212,7 @@
             gpDepartement.ForeColor = SystemColors.ControlText;
             gpDepartement.Location = new Point(670, 289);
             gpDepartement.Name = "gpDepartement";
-            gpDepartement.Size = new Size(362, 513);
+            gpDepartement.Size = new Size(362, 500);
             gpDepartement.TabIndex = 3;
             gpDepartement.TabStop = false;
             gpDepartement.Text = "Informations du département";
@@ -2223,7 +2264,7 @@
             // 
             btnModifierDepartements.Cursor = Cursors.Hand;
             btnModifierDepartements.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnModifierDepartements.Location = new Point(15, 455);
+            btnModifierDepartements.Location = new Point(187, 396);
             btnModifierDepartements.Name = "btnModifierDepartements";
             btnModifierDepartements.Size = new Size(160, 40);
             btnModifierDepartements.TabIndex = 4;
@@ -2235,7 +2276,7 @@
             // 
             btnEffacerDepartements.Cursor = Cursors.Hand;
             btnEffacerDepartements.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEffacerDepartements.Location = new Point(187, 455);
+            btnEffacerDepartements.Location = new Point(187, 444);
             btnEffacerDepartements.Name = "btnEffacerDepartements";
             btnEffacerDepartements.Size = new Size(160, 40);
             btnEffacerDepartements.TabIndex = 5;
@@ -2403,7 +2444,8 @@
             gpSelectionEmploye.Controls.Add(lblChoixEmploye);
             gpSelectionEmploye.Controls.Add(cboFiltreEmploye);
             gpSelectionEmploye.Controls.Add(btnEnregistrerModificationsProjetsUnEmploye);
-            gpSelectionEmploye.Controls.Add(btnRetirerProjet);
+            gpSelectionEmploye.Controls.Add(btnRafraichirProjetsUnEmploye);
+            gpProjetSelectionne.Controls.Add(btnRetirerProjet);
             gpSelectionEmploye.Font = new Font("Segoe UI Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             gpSelectionEmploye.ForeColor = SystemColors.ControlText;
             gpSelectionEmploye.Location = new Point(14, 183);
@@ -2608,8 +2650,8 @@
             // 
             gpActionsRoles.Controls.Add(lblRechercheRoles);
             gpActionsRoles.Controls.Add(rtbRechercheRoles);
-            gpActionsRoles.Controls.Add(btnAjouterRoles);
-            gpActionsRoles.Controls.Add(btnSupprimerRoles);
+            gpRole.Controls.Add(btnAjouterRoles);
+            gpRole.Controls.Add(btnSupprimerRoles);
             gpActionsRoles.Controls.Add(btnRafraichirRoles);
             gpActionsRoles.Controls.Add(btnEnregistrerModificationsRoles);
             gpActionsRoles.Font = new Font("Segoe UI Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -2647,9 +2689,9 @@
             // 
             btnAjouterRoles.Cursor = Cursors.Hand;
             btnAjouterRoles.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAjouterRoles.Location = new Point(450, 40);
+            btnAjouterRoles.Location = new Point(15, 396);
             btnAjouterRoles.Name = "btnAjouterRoles";
-            btnAjouterRoles.Size = new Size(130, 36);
+            btnAjouterRoles.Size = new Size(160, 40);
             btnAjouterRoles.TabIndex = 2;
             btnAjouterRoles.Text = "Ajouter";
             btnAjouterRoles.UseVisualStyleBackColor = true;
@@ -2659,9 +2701,9 @@
             // 
             btnSupprimerRoles.Cursor = Cursors.Hand;
             btnSupprimerRoles.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSupprimerRoles.Location = new Point(590, 40);
+            btnSupprimerRoles.Location = new Point(15, 444);
             btnSupprimerRoles.Name = "btnSupprimerRoles";
-            btnSupprimerRoles.Size = new Size(130, 36);
+            btnSupprimerRoles.Size = new Size(160, 40);
             btnSupprimerRoles.TabIndex = 3;
             btnSupprimerRoles.Text = "Supprimer";
             btnSupprimerRoles.UseVisualStyleBackColor = true;
@@ -2671,7 +2713,7 @@
             // 
             btnRafraichirRoles.Cursor = Cursors.Hand;
             btnRafraichirRoles.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRafraichirRoles.Location = new Point(870, 40);
+            btnRafraichirRoles.Location = new Point(730, 40);
             btnRafraichirRoles.Name = "btnRafraichirRoles";
             btnRafraichirRoles.Size = new Size(130, 36);
             btnRafraichirRoles.TabIndex = 4;
@@ -2691,7 +2733,7 @@
             gpRole.ForeColor = SystemColors.ControlText;
             gpRole.Location = new Point(670, 289);
             gpRole.Name = "gpRole";
-            gpRole.Size = new Size(362, 513);
+            gpRole.Size = new Size(362, 500);
             gpRole.TabIndex = 3;
             gpRole.TabStop = false;
             gpRole.Text = "Informations du rôle";
@@ -2743,7 +2785,7 @@
             // 
             btnModifierRoles.Cursor = Cursors.Hand;
             btnModifierRoles.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnModifierRoles.Location = new Point(15, 455);
+            btnModifierRoles.Location = new Point(187, 396);
             btnModifierRoles.Name = "btnModifierRoles";
             btnModifierRoles.Size = new Size(160, 40);
             btnModifierRoles.TabIndex = 4;
@@ -2755,7 +2797,7 @@
             // 
             btnEffacerRoles.Cursor = Cursors.Hand;
             btnEffacerRoles.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEffacerRoles.Location = new Point(187, 455);
+            btnEffacerRoles.Location = new Point(187, 444);
             btnEffacerRoles.Name = "btnEffacerRoles";
             btnEffacerRoles.Size = new Size(160, 40);
             btnEffacerRoles.TabIndex = 5;
@@ -2899,7 +2941,7 @@
             gpEmployeSelectionneProjet.ForeColor = SystemColors.ControlText;
             gpEmployeSelectionneProjet.Location = new Point(670, 289);
             gpEmployeSelectionneProjet.Name = "gpEmployeSelectionneProjet";
-            gpEmployeSelectionneProjet.Size = new Size(362, 250);
+            gpEmployeSelectionneProjet.Size = new Size(362, 298);
             gpEmployeSelectionneProjet.TabIndex = 20;
             gpEmployeSelectionneProjet.TabStop = false;
             gpEmployeSelectionneProjet.Text = "Employé sélectionné";
@@ -2996,9 +3038,9 @@
             gpAssignerEmploye.Controls.Add(btnEffacerAssignationEmploye);
             gpAssignerEmploye.Font = new Font("Segoe UI Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             gpAssignerEmploye.ForeColor = SystemColors.ControlText;
-            gpAssignerEmploye.Location = new Point(670, 549);
+            gpAssignerEmploye.Location = new Point(670, 597);
             gpAssignerEmploye.Name = "gpAssignerEmploye";
-            gpAssignerEmploye.Size = new Size(362, 240);
+            gpAssignerEmploye.Size = new Size(362, 180);
             gpAssignerEmploye.TabIndex = 21;
             gpAssignerEmploye.TabStop = false;
             gpAssignerEmploye.Text = "Assigner un employé";
@@ -3045,7 +3087,7 @@
             // 
             btnAssignerEmploye.Cursor = Cursors.Hand;
             btnAssignerEmploye.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAssignerEmploye.Location = new Point(15, 190);
+            btnAssignerEmploye.Location = new Point(15, 130);
             btnAssignerEmploye.Name = "btnAssignerEmploye";
             btnAssignerEmploye.Size = new Size(160, 40);
             btnAssignerEmploye.TabIndex = 4;
@@ -3086,7 +3128,7 @@
             gpProjetSelectionne.ForeColor = SystemColors.ControlText;
             gpProjetSelectionne.Location = new Point(670, 289);
             gpProjetSelectionne.Name = "gpProjetSelectionne";
-            gpProjetSelectionne.Size = new Size(362, 250);
+            gpProjetSelectionne.Size = new Size(362, 298);
             gpProjetSelectionne.TabIndex = 20;
             gpProjetSelectionne.TabStop = false;
             gpProjetSelectionne.Text = "Projet sélectionné";
@@ -3162,9 +3204,9 @@
             gpAssignerProjet.Controls.Add(btnEffacerAssignationProjet);
             gpAssignerProjet.Font = new Font("Segoe UI Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             gpAssignerProjet.ForeColor = SystemColors.ControlText;
-            gpAssignerProjet.Location = new Point(670, 549);
+            gpAssignerProjet.Location = new Point(670, 597);
             gpAssignerProjet.Name = "gpAssignerProjet";
-            gpAssignerProjet.Size = new Size(362, 240);
+            gpAssignerProjet.Size = new Size(362, 180);
             gpAssignerProjet.TabIndex = 21;
             gpAssignerProjet.TabStop = false;
             gpAssignerProjet.Text = "Assigner un projet";
@@ -3211,7 +3253,7 @@
             // 
             btnAssignerProjet.Cursor = Cursors.Hand;
             btnAssignerProjet.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAssignerProjet.Location = new Point(15, 190);
+            btnAssignerProjet.Location = new Point(15, 130);
             btnAssignerProjet.Name = "btnAssignerProjet";
             btnAssignerProjet.Size = new Size(160, 40);
             btnAssignerProjet.TabIndex = 4;
@@ -3256,7 +3298,7 @@
             gpEmployeSelectionneDep.ForeColor = SystemColors.ControlText;
             gpEmployeSelectionneDep.Location = new Point(670, 289);
             gpEmployeSelectionneDep.Name = "gpEmployeSelectionneDep";
-            gpEmployeSelectionneDep.Size = new Size(362, 513);
+            gpEmployeSelectionneDep.Size = new Size(362, 500);
             gpEmployeSelectionneDep.TabIndex = 20;
             gpEmployeSelectionneDep.TabStop = false;
             gpEmployeSelectionneDep.Text = "Employé sélectionné";
@@ -3368,7 +3410,7 @@
             // 
             btnDeplacer.Cursor = Cursors.Hand;
             btnDeplacer.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDeplacer.Location = new Point(15, 455);
+            btnDeplacer.Location = new Point(15, 396);
             btnDeplacer.Name = "btnDeplacer";
             btnDeplacer.Size = new Size(160, 40);
             btnDeplacer.TabIndex = 10;
@@ -3399,7 +3441,7 @@
             // 
             btnEnregistrerModificationsEmployes.Cursor = Cursors.Hand;
             btnEnregistrerModificationsEmployes.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEnregistrerModificationsEmployes.Location = new Point(730, 40);
+            btnEnregistrerModificationsEmployes.Location = new Point(870, 40);
             btnEnregistrerModificationsEmployes.Name = "btnEnregistrerModificationsEmployes";
             btnEnregistrerModificationsEmployes.Size = new Size(130, 36);
             btnEnregistrerModificationsEmployes.TabIndex = 5;
@@ -3411,7 +3453,7 @@
             // 
             btnEnregistrerModificationsDepartements.Cursor = Cursors.Hand;
             btnEnregistrerModificationsDepartements.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEnregistrerModificationsDepartements.Location = new Point(730, 40);
+            btnEnregistrerModificationsDepartements.Location = new Point(870, 40);
             btnEnregistrerModificationsDepartements.Name = "btnEnregistrerModificationsDepartements";
             btnEnregistrerModificationsDepartements.Size = new Size(130, 36);
             btnEnregistrerModificationsDepartements.TabIndex = 5;
@@ -3423,7 +3465,7 @@
             // 
             btnEnregistrerModificationsProjets.Cursor = Cursors.Hand;
             btnEnregistrerModificationsProjets.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEnregistrerModificationsProjets.Location = new Point(730, 40);
+            btnEnregistrerModificationsProjets.Location = new Point(870, 40);
             btnEnregistrerModificationsProjets.Name = "btnEnregistrerModificationsProjets";
             btnEnregistrerModificationsProjets.Size = new Size(130, 36);
             btnEnregistrerModificationsProjets.TabIndex = 5;
@@ -3435,7 +3477,7 @@
             // 
             btnEnregistrerModificationsRoles.Cursor = Cursors.Hand;
             btnEnregistrerModificationsRoles.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEnregistrerModificationsRoles.Location = new Point(730, 40);
+            btnEnregistrerModificationsRoles.Location = new Point(870, 40);
             btnEnregistrerModificationsRoles.Name = "btnEnregistrerModificationsRoles";
             btnEnregistrerModificationsRoles.Size = new Size(130, 36);
             btnEnregistrerModificationsRoles.TabIndex = 5;
@@ -3447,7 +3489,7 @@
             // 
             btnEnregistrerModificationsEmployesProjets.Cursor = Cursors.Hand;
             btnEnregistrerModificationsEmployesProjets.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEnregistrerModificationsEmployesProjets.Location = new Point(730, 40);
+            btnEnregistrerModificationsEmployesProjets.Location = new Point(870, 40);
             btnEnregistrerModificationsEmployesProjets.Name = "btnEnregistrerModificationsEmployesProjets";
             btnEnregistrerModificationsEmployesProjets.Size = new Size(130, 36);
             btnEnregistrerModificationsEmployesProjets.TabIndex = 5;
@@ -3471,7 +3513,7 @@
             // 
             btnEffacerEmployeSelDep.Cursor = Cursors.Hand;
             btnEffacerEmployeSelDep.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEffacerEmployeSelDep.Location = new Point(187, 455);
+            btnEffacerEmployeSelDep.Location = new Point(187, 396);
             btnEffacerEmployeSelDep.Name = "btnEffacerEmployeSelDep";
             btnEffacerEmployeSelDep.Size = new Size(160, 40);
             btnEffacerEmployeSelDep.TabIndex = 11;
@@ -3495,7 +3537,7 @@
             // 
             btnEffacerAssignationEmploye.Cursor = Cursors.Hand;
             btnEffacerAssignationEmploye.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEffacerAssignationEmploye.Location = new Point(187, 190);
+            btnEffacerAssignationEmploye.Location = new Point(187, 130);
             btnEffacerAssignationEmploye.Name = "btnEffacerAssignationEmploye";
             btnEffacerAssignationEmploye.Size = new Size(160, 40);
             btnEffacerAssignationEmploye.TabIndex = 5;
@@ -3519,7 +3561,7 @@
             // 
             btnEffacerAssignationProjet.Cursor = Cursors.Hand;
             btnEffacerAssignationProjet.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEffacerAssignationProjet.Location = new Point(187, 190);
+            btnEffacerAssignationProjet.Location = new Point(187, 130);
             btnEffacerAssignationProjet.Name = "btnEffacerAssignationProjet";
             btnEffacerAssignationProjet.Size = new Size(160, 40);
             btnEffacerAssignationProjet.TabIndex = 5;
@@ -3531,9 +3573,9 @@
             // 
             btnRetirerEmployeDepartement.Cursor = Cursors.Hand;
             btnRetirerEmployeDepartement.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRetirerEmployeDepartement.Location = new Point(650, 40);
+            btnRetirerEmployeDepartement.Location = new Point(15, 444);
             btnRetirerEmployeDepartement.Name = "btnRetirerEmployeDepartement";
-            btnRetirerEmployeDepartement.Size = new Size(210, 36);
+            btnRetirerEmployeDepartement.Size = new Size(332, 40);
             btnRetirerEmployeDepartement.TabIndex = 3;
             btnRetirerEmployeDepartement.Text = "Retirer du département";
             btnRetirerEmployeDepartement.UseVisualStyleBackColor = true;
@@ -3543,9 +3585,9 @@
             // 
             btnRetirerEmploye.Cursor = Cursors.Hand;
             btnRetirerEmploye.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRetirerEmploye.Location = new Point(690, 40);
+            btnRetirerEmploye.Location = new Point(15, 248);
             btnRetirerEmploye.Name = "btnRetirerEmploye";
-            btnRetirerEmploye.Size = new Size(170, 36);
+            btnRetirerEmploye.Size = new Size(332, 40);
             btnRetirerEmploye.TabIndex = 3;
             btnRetirerEmploye.Text = "Retirer du projet";
             btnRetirerEmploye.UseVisualStyleBackColor = true;
@@ -3567,9 +3609,9 @@
             // 
             btnRetirerProjet.Cursor = Cursors.Hand;
             btnRetirerProjet.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRetirerProjet.Location = new Point(690, 40);
+            btnRetirerProjet.Location = new Point(15, 248);
             btnRetirerProjet.Name = "btnRetirerProjet";
-            btnRetirerProjet.Size = new Size(170, 36);
+            btnRetirerProjet.Size = new Size(332, 40);
             btnRetirerProjet.TabIndex = 3;
             btnRetirerProjet.Text = "Retirer le projet";
             btnRetirerProjet.UseVisualStyleBackColor = true;
@@ -3591,9 +3633,9 @@
             // 
             btnAjouterEmployesProjets.Cursor = Cursors.Hand;
             btnAjouterEmployesProjets.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAjouterEmployesProjets.Location = new Point(450, 40);
+            btnAjouterEmployesProjets.Location = new Point(15, 396);
             btnAjouterEmployesProjets.Name = "btnAjouterEmployesProjets";
-            btnAjouterEmployesProjets.Size = new Size(130, 36);
+            btnAjouterEmployesProjets.Size = new Size(160, 40);
             btnAjouterEmployesProjets.TabIndex = 2;
             btnAjouterEmployesProjets.Text = "Ajouter";
             btnAjouterEmployesProjets.UseVisualStyleBackColor = true;
@@ -3603,9 +3645,9 @@
             // 
             btnSupprimerEmployesProjets.Cursor = Cursors.Hand;
             btnSupprimerEmployesProjets.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSupprimerEmployesProjets.Location = new Point(590, 40);
+            btnSupprimerEmployesProjets.Location = new Point(15, 444);
             btnSupprimerEmployesProjets.Name = "btnSupprimerEmployesProjets";
-            btnSupprimerEmployesProjets.Size = new Size(130, 36);
+            btnSupprimerEmployesProjets.Size = new Size(160, 40);
             btnSupprimerEmployesProjets.TabIndex = 3;
             btnSupprimerEmployesProjets.Text = "Supprimer";
             btnSupprimerEmployesProjets.UseVisualStyleBackColor = true;
@@ -3615,7 +3657,7 @@
             // 
             btnModifierRoleEmployesProjets.Cursor = Cursors.Hand;
             btnModifierRoleEmployesProjets.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnModifierRoleEmployesProjets.Location = new Point(15, 455);
+            btnModifierRoleEmployesProjets.Location = new Point(187, 396);
             btnModifierRoleEmployesProjets.Name = "btnModifierRoleEmployesProjets";
             btnModifierRoleEmployesProjets.Size = new Size(160, 40);
             btnModifierRoleEmployesProjets.TabIndex = 6;
@@ -3627,7 +3669,7 @@
             // 
             btnEffacerEmployesProjets.Cursor = Cursors.Hand;
             btnEffacerEmployesProjets.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnEffacerEmployesProjets.Location = new Point(187, 455);
+            btnEffacerEmployesProjets.Location = new Point(187, 444);
             btnEffacerEmployesProjets.Name = "btnEffacerEmployesProjets";
             btnEffacerEmployesProjets.Size = new Size(160, 40);
             btnEffacerEmployesProjets.TabIndex = 7;
@@ -3778,6 +3820,9 @@
         private Button btnAjouterEmployes;
         private Button btnSupprimerEmployes;
         private Button btnRafraichirEmployes;
+        private Button btnRafraichirProjetsUnEmploye;
+        private Button btnRafraichirEmployesParProjets;
+        private Button btnRafraichirEmployesParDepartement;
         private GroupBox gpEmploye;
         private Label lblIdEmploye;
         private RichTextBox rtbIdEmploye;
