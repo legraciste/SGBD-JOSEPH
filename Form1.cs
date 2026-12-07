@@ -520,7 +520,30 @@ namespace SGBDJOSEPH
 
         // Pagination (partagée par les 8 pages)
 
-        private void btnAllerAuPremierBloc_Click(object sender, EventArgs e) { /* TODO */ }
+        // |< : première page (10 000 premiers éléments)
+        private void btnAllerAuPremierBloc_Click(object sender, EventArgs e)
+        {
+            // Déjà sur la première page
+            if (debut == 0)
+                return;
+
+            debut = 0;
+            ChargerPageActive();
+        }
+
+        // >| : dernière page (10 000 derniers éléments)
+        private void btnAllerAuDernierBloc_Click(object sender, EventArgs e)
+        {
+            // Début de la dernière page : le plus grand multiple de 10 000 avant total
+            int dernierDebut = Math.Max(0, (total - 1) / TaillePage * TaillePage);
+
+            // Déjà sur la dernière page
+            if (debut == dernierDebut)
+                return;
+
+            debut = dernierDebut;
+            ChargerPageActive();
+        }
 
         // << : page des 10 000 éléments précédents
         private void btnPrecedentDixMille_Click(object sender, EventArgs e)
@@ -555,8 +578,6 @@ namespace SGBDJOSEPH
             debut += TaillePage;
             ChargerPageActive();
         }
-
-        private void btnAllerAuDernierBloc_Click(object sender, EventArgs e) { /* TODO */ }
 
         // Recharge la grille de la page affichée à partir de la ligne "debut"
         private void ChargerPageActive()
