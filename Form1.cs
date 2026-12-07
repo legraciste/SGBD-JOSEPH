@@ -13,6 +13,10 @@ namespace SGBDJOSEPH
         private int debut = 0;
         private int total = 0;
 
+        // Recherche par ID : null = pas de recherche, toutes les lignes
+        private const string TexteRecherche = "Rechercher par ID";
+        private int? idRecherche = null;
+
         public Form1()
         {
             InitializeComponent();
@@ -95,6 +99,7 @@ namespace SGBDJOSEPH
         {
             AfficherPanel(panelEmployes);
             debut = 0;
+            ViderRecherche(rtbRechercheEmployes);
             ChargerEmployes();
         }
 
@@ -106,9 +111,14 @@ namespace SGBDJOSEPH
             {
                 using (var context = new PostgreSQLDbContext())
                 {
-                    total = await context.Employes.CountAsync();
+                    var requete = context.Employes.AsQueryable();
 
-                    var employes = await context.Employes
+                    if (idRecherche != null)
+                        requete = requete.Where(emp => emp.idEmploye == idRecherche);
+
+                    total = await requete.CountAsync();
+
+                    var employes = await requete
                         .OrderBy(emp => emp.idEmploye)
                         .Skip(debut)
                         .Take(TaillePage)
@@ -130,6 +140,7 @@ namespace SGBDJOSEPH
         {
             AfficherPanel(panelDepartements);
             debut = 0;
+            ViderRecherche(rtbRechercheDepartements);
             ChargerDepartements();
         }
 
@@ -141,9 +152,14 @@ namespace SGBDJOSEPH
             {
                 using (var context = new PostgreSQLDbContext())
                 {
-                    total = await context.Set<Departement>().CountAsync();
+                    var requete = context.Set<Departement>().AsQueryable();
 
-                    var departements = await context.Set<Departement>()
+                    if (idRecherche != null)
+                        requete = requete.Where(d => d.idDepartement == idRecherche);
+
+                    total = await requete.CountAsync();
+
+                    var departements = await requete
                         .OrderBy(d => d.idDepartement)
                         .Skip(debut)
                         .Take(TaillePage)
@@ -165,6 +181,7 @@ namespace SGBDJOSEPH
         {
             AfficherPanel(panelProjets);
             debut = 0;
+            ViderRecherche(rtbRechercheProjets);
             ChargerProjets();
         }
 
@@ -176,9 +193,14 @@ namespace SGBDJOSEPH
             {
                 using (var context = new PostgreSQLDbContext())
                 {
-                    total = await context.Projets.CountAsync();
+                    var requete = context.Projets.AsQueryable();
 
-                    var projets = await context.Projets
+                    if (idRecherche != null)
+                        requete = requete.Where(p => p.idProjet == idRecherche);
+
+                    total = await requete.CountAsync();
+
+                    var projets = await requete
                         .OrderBy(p => p.idProjet)
                         .Skip(debut)
                         .Take(TaillePage)
@@ -200,6 +222,7 @@ namespace SGBDJOSEPH
         {
             AfficherPanel(panelRoles);
             debut = 0;
+            ViderRecherche(rtbRechercheRoles);
             ChargerRoles();
         }
 
@@ -211,9 +234,14 @@ namespace SGBDJOSEPH
             {
                 using (var context = new PostgreSQLDbContext())
                 {
-                    total = await context.Roles.CountAsync();
+                    var requete = context.Roles.AsQueryable();
 
-                    var roles = await context.Roles
+                    if (idRecherche != null)
+                        requete = requete.Where(r => r.idRole == idRecherche);
+
+                    total = await requete.CountAsync();
+
+                    var roles = await requete
                         .OrderBy(r => r.idRole)
                         .Skip(debut)
                         .Take(TaillePage)
@@ -235,6 +263,7 @@ namespace SGBDJOSEPH
         {
             AfficherPanel(panelEmployesProjets);
             debut = 0;
+            ViderRecherche(rtbRechercheEmployesProjets);
             ChargerEmployesProjets();
         }
 
@@ -246,9 +275,14 @@ namespace SGBDJOSEPH
             {
                 using (var context = new PostgreSQLDbContext())
                 {
-                    total = await context.EmployesProjets.CountAsync();
+                    var requete = context.EmployesProjets.AsQueryable();
 
-                    var affectations = await context.EmployesProjets
+                    if (idRecherche != null)
+                        requete = requete.Where(ep => ep.idEmploye == idRecherche || ep.idProjet == idRecherche);
+
+                    total = await requete.CountAsync();
+
+                    var affectations = await requete
                         .OrderBy(ep => ep.idEmploye)
                         .ThenBy(ep => ep.idProjet)
                         .Skip(debut)
@@ -386,10 +420,69 @@ namespace SGBDJOSEPH
         // Pages de tables (Employés, Départements, Projets, Employés_Projets)
         // Les boutons des 4 pages partagent ces méthodes : on regarde pageActive.
 
+        // Recherche par ID : recharge la grille à chaque changement du texte
         private void txtRecherche_TextChanged(object sender, EventArgs e)
         {
-            string texte = ((RichTextBox)sender).Text;
-            // TODO : filtrer la grille de pageActive avec "texte"
+            var rtb = (RichTextBox)sender;
+
+            // Le placeholder n'est pas une recherche
+            if (rtb.Text == TexteRecherche)
+                return;
+
+            string texte = rtb.Text.Trim();
+
+            if (texte == "")
+            {
+                // Déjà sans recherche : rien à recharger
+                if (idRecherche == null)
+                    return;
+
+                idRecherche = null;
+            }
+            else if (int.TryParse(texte, out int id))
+            {
+                idRecherche = id;
+            }
+            else
+            {
+                // Pas un nombre : on ne cherche pas
+                return;
+            }
+
+            debut = 0;
+            ChargerPageActive();
+        }
+
+        // Placeholder : disparaît quand on clique dans la barre de recherche
+        private void rtbRecherche_Enter(object sender, EventArgs e)
+        {
+            var rtb = (RichTextBox)sender;
+
+            if (rtb.Text == TexteRecherche)
+            {
+                rtb.Text = "";
+                rtb.ForeColor = SystemColors.WindowText;
+            }
+        }
+
+        // Placeholder : revient quand on quitte une barre de recherche vide
+        private void rtbRecherche_Leave(object sender, EventArgs e)
+        {
+            var rtb = (RichTextBox)sender;
+
+            if (rtb.Text.Trim() == "")
+            {
+                rtb.ForeColor = SystemColors.GrayText;
+                rtb.Text = TexteRecherche;
+            }
+        }
+
+        // Remet le placeholder et enlève la recherche (quand on arrive sur une page)
+        private void ViderRecherche(RichTextBox rtb)
+        {
+            idRecherche = null;
+            rtb.ForeColor = SystemColors.GrayText;
+            rtb.Text = TexteRecherche;
         }
 
         private void btnAjouter_Click(object sender, EventArgs e)
@@ -531,20 +624,6 @@ namespace SGBDJOSEPH
             ChargerPageActive();
         }
 
-        // >| : dernière page (10 000 derniers éléments)
-        private void btnAllerAuDernierBloc_Click(object sender, EventArgs e)
-        {
-            // Début de la dernière page : le plus grand multiple de 10 000 avant total
-            int dernierDebut = Math.Max(0, (total - 1) / TaillePage * TaillePage);
-
-            // Déjà sur la dernière page
-            if (debut == dernierDebut)
-                return;
-
-            debut = dernierDebut;
-            ChargerPageActive();
-        }
-
         // << : page des 10 000 éléments précédents
         private void btnPrecedentDixMille_Click(object sender, EventArgs e)
         {
@@ -576,6 +655,20 @@ namespace SGBDJOSEPH
                 return;
 
             debut += TaillePage;
+            ChargerPageActive();
+        }
+
+        // >| : dernière page (10 000 derniers éléments)
+        private void btnAllerAuDernierBloc_Click(object sender, EventArgs e)
+        {
+            // Début de la dernière page : le plus grand multiple de 10 000 avant total
+            int dernierDebut = Math.Max(0, (total - 1) / TaillePage * TaillePage);
+
+            // Déjà sur la dernière page
+            if (debut == dernierDebut)
+                return;
+
+            debut = dernierDebut;
             ChargerPageActive();
         }
 

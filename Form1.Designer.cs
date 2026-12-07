@@ -583,8 +583,11 @@
             rtbRechercheEmployes.ScrollBars = RichTextBoxScrollBars.None;
             rtbRechercheEmployes.Size = new Size(300, 32);
             rtbRechercheEmployes.TabIndex = 1;
-            rtbRechercheEmployes.Text = "";
+            rtbRechercheEmployes.ForeColor = SystemColors.GrayText;
+            rtbRechercheEmployes.Text = "Rechercher par ID";
             rtbRechercheEmployes.TextChanged += txtRecherche_TextChanged;
+            rtbRechercheEmployes.Enter += rtbRecherche_Enter;
+            rtbRechercheEmployes.Leave += rtbRecherche_Leave;
             // 
             // btnAjouterEmployes
             // 
@@ -1486,8 +1489,11 @@
             rtbRechercheEmployesProjets.ScrollBars = RichTextBoxScrollBars.None;
             rtbRechercheEmployesProjets.Size = new Size(300, 32);
             rtbRechercheEmployesProjets.TabIndex = 1;
-            rtbRechercheEmployesProjets.Text = "";
+            rtbRechercheEmployesProjets.ForeColor = SystemColors.GrayText;
+            rtbRechercheEmployesProjets.Text = "Rechercher par ID";
             rtbRechercheEmployesProjets.TextChanged += txtRecherche_TextChanged;
+            rtbRechercheEmployesProjets.Enter += rtbRecherche_Enter;
+            rtbRechercheEmployesProjets.Leave += rtbRecherche_Leave;
             // 
             // btnRafraichirEmployesProjets
             // 
@@ -1784,8 +1790,11 @@
             rtbRechercheProjets.ScrollBars = RichTextBoxScrollBars.None;
             rtbRechercheProjets.Size = new Size(300, 32);
             rtbRechercheProjets.TabIndex = 1;
-            rtbRechercheProjets.Text = "";
+            rtbRechercheProjets.ForeColor = SystemColors.GrayText;
+            rtbRechercheProjets.Text = "Rechercher par ID";
             rtbRechercheProjets.TextChanged += txtRecherche_TextChanged;
+            rtbRechercheProjets.Enter += rtbRecherche_Enter;
+            rtbRechercheProjets.Leave += rtbRecherche_Leave;
             // 
             // btnAjouterProjets
             // 
@@ -2161,8 +2170,11 @@
             rtbRechercheDepartements.ScrollBars = RichTextBoxScrollBars.None;
             rtbRechercheDepartements.Size = new Size(300, 32);
             rtbRechercheDepartements.TabIndex = 1;
-            rtbRechercheDepartements.Text = "";
+            rtbRechercheDepartements.ForeColor = SystemColors.GrayText;
+            rtbRechercheDepartements.Text = "Rechercher par ID";
             rtbRechercheDepartements.TextChanged += txtRecherche_TextChanged;
+            rtbRechercheDepartements.Enter += rtbRecherche_Enter;
+            rtbRechercheDepartements.Leave += rtbRecherche_Leave;
             // 
             // btnAjouterDepartements
             // 
@@ -2682,8 +2694,11 @@
             rtbRechercheRoles.ScrollBars = RichTextBoxScrollBars.None;
             rtbRechercheRoles.Size = new Size(300, 32);
             rtbRechercheRoles.TabIndex = 1;
-            rtbRechercheRoles.Text = "";
+            rtbRechercheRoles.ForeColor = SystemColors.GrayText;
+            rtbRechercheRoles.Text = "Rechercher par ID";
             rtbRechercheRoles.TextChanged += txtRecherche_TextChanged;
+            rtbRechercheRoles.Enter += rtbRecherche_Enter;
+            rtbRechercheRoles.Leave += rtbRecherche_Leave;
             // 
             // btnAjouterRoles
             // 
