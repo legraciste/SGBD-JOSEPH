@@ -1061,6 +1061,16 @@ namespace SGBDJOSEPH
             ChargerEmployes();
         }
 
+        // ID vide pour les employés en attente : PostgreSQL ne leur a pas encore donné de numéro
+        private void dgvEmployes_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (dgvEmployes.Columns[e.ColumnIndex].DataPropertyName == "idEmploye" && e.Value is int id && id == 0)
+            {
+                e.Value = "";
+                e.FormattingApplied = true;
+            }
+        }
+
         // Bouton Vider : remet la fiche employé à vide
         private void ViderFicheEmploye()
         {

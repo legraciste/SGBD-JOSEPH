@@ -953,6 +953,7 @@
             dgvEmployes.Size = new Size(641, 486);
             dgvEmployes.TabIndex = 11;
             dgvEmployes.SelectionChanged += dgvTable_SelectionChanged;
+            dgvEmployes.CellFormatting += dgvEmployes_CellFormatting;
             // 
             // idEmploye
             // 
