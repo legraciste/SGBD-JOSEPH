@@ -101,6 +101,9 @@ namespace SGBDJOSEPH
 
         private void btnEmployes_Click(object sender, EventArgs e)
         {
+            if (!PeutQuitterPage(panelEmployes))
+                return;
+
             AfficherPanel(panelEmployes);
             debut = 0;
             ViderRecherche(rtbRechercheEmployes);
@@ -165,6 +168,9 @@ namespace SGBDJOSEPH
 
         private void btnDepartements_Click(object sender, EventArgs e)
         {
+            if (!PeutQuitterPage(panelDepartements))
+                return;
+
             AfficherPanel(panelDepartements);
             debut = 0;
             ViderRecherche(rtbRechercheDepartements);
@@ -206,6 +212,9 @@ namespace SGBDJOSEPH
 
         private void btnProjets_Click(object sender, EventArgs e)
         {
+            if (!PeutQuitterPage(panelProjets))
+                return;
+
             AfficherPanel(panelProjets);
             debut = 0;
             ViderRecherche(rtbRechercheProjets);
@@ -247,6 +256,9 @@ namespace SGBDJOSEPH
 
         private void btnRoles_Click(object sender, EventArgs e)
         {
+            if (!PeutQuitterPage(panelRoles))
+                return;
+
             AfficherPanel(panelRoles);
             debut = 0;
             ViderRecherche(rtbRechercheRoles);
@@ -288,6 +300,9 @@ namespace SGBDJOSEPH
 
         private void btnEmployesProjets_Click(object sender, EventArgs e)
         {
+            if (!PeutQuitterPage(panelEmployesProjets))
+                return;
+
             AfficherPanel(panelEmployesProjets);
             debut = 0;
             ViderRecherche(rtbRechercheEmployesProjets);
@@ -330,6 +345,9 @@ namespace SGBDJOSEPH
 
         private async void btnEmployesParDepartement_Click(object sender, EventArgs e)
         {
+            if (!PeutQuitterPage(panelEmployesParDepartement))
+                return;
+
             AfficherPanel(panelEmployesParDepartement);
 
             DebutChargement(progressBarEmployesParDepartement, lblChargementEmployesParDepartement);
@@ -369,6 +387,9 @@ namespace SGBDJOSEPH
 
         private async void btnEmployesParProjet_Click(object sender, EventArgs e)
         {
+            if (!PeutQuitterPage(panelEmployesParProjets))
+                return;
+
             AfficherPanel(panelEmployesParProjets);
 
             DebutChargement(progressBarEmployesParProjets, lblChargementEmployesParProjets);
@@ -406,6 +427,9 @@ namespace SGBDJOSEPH
 
         private async void btnProjetsEmploye_Click(object sender, EventArgs e)
         {
+            if (!PeutQuitterPage(panelProjetsUnEmploye))
+                return;
+
             AfficherPanel(panelProjetsUnEmploye);
 
             DebutChargement(progressBarProjetsUnEmploye, lblChargementProjetsUnEmploye);
@@ -1122,6 +1146,50 @@ namespace SGBDJOSEPH
 
         private void dgvProjetsAssignes_SelectionChanged(object sender, EventArgs e)
         {
+        }
+
+        // Changements gardés dans contexteModifications et pas encore enregistrés
+        private int NombreChangementsEnAttente()
+        {
+            return contexteModifications.ChangeTracker.Entries()
+                .Count(entree => entree.State != EntityState.Unchanged);
+        }
+
+        // Avertit avant de quitter la page s'il reste des changements non enregistrés.
+        // Retourne false si l'utilisateur veut rester sur la page.
+        private bool PeutQuitterPage(Panel destination)
+        {
+            // On reste sur la même page : rien n'est perdu
+            if (destination == pageActive)
+                return true;
+
+            int nb = NombreChangementsEnAttente();
+            if (nb == 0)
+                return true;
+
+            var reponse = MessageBox.Show("Vous avez " + nb + " changement(s) non enregistré(s).\n\n"
+                                          + "Voulez-vous quitter la page sans enregistrer ? Vos changements seront perdus.",
+                                          "Changements non enregistrés", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (reponse != DialogResult.Yes)
+                return false;
+
+            // L'utilisateur accepte de perdre ses changements
+            contexteModifications.ChangeTracker.Clear();
+            return true;
+        }
+
+        // Même avertissement quand on ferme l'application
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            int nb = NombreChangementsEnAttente();
+            if (nb == 0)
+                return;
+
+            var reponse = MessageBox.Show("Vous avez " + nb + " changement(s) non enregistré(s).\n\n"
+                                          + "Voulez-vous fermer l'application sans enregistrer ? Vos changements seront perdus.",
+                                          "Changements non enregistrés", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (reponse != DialogResult.Yes)
+                e.Cancel = true;
         }
 
         private async void Form1_Shown(object sender, EventArgs e)

@@ -3752,6 +3752,7 @@
             Name = "Form1";
             Text = "SGBD - Joseph";
             Shown += Form1_Shown;
+            FormClosing += Form1_FormClosing;
             panelMenu.ResumeLayout(false);
             panelMenu.PerformLayout();
             panelContenu.ResumeLayout(false);
