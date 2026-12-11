@@ -14,13 +14,13 @@ public class Employe
 	public required string prenom { get; set; }
 	public required string nom { get; set; }
 
-	[Column("date_embauche")]
-	public DateTime dateEmbauche { get; set; }
+    [Column("date_embauche", TypeName = "date")]
+    public DateTime dateEmbauche { get; set; }
 
-	[Column("date_fin_emploi")]
-	public DateTime? dateFinEmploi { get; set; }
+    [Column("date_fin_emploi", TypeName = "date")]
+    public DateTime? dateFinEmploi { get; set; }
 
-	[Column("id_departement")]
+    [Column("id_departement")]
 	public int? idDepartement { get; set; }
 
 	public decimal? salaire { get; set; }

@@ -14,13 +14,13 @@ public class Projet
 	[Column("nom_projet")]
 	public required string nomProjet { get; set; }
 
-	[Column("date_debut")]
-	public DateTime dateDebut { get; set; }
+    [Column("date_debut", TypeName = "date")]
+    public DateTime dateDebut { get; set; }
 
-	[Column("date_fin")]
-	public DateTime? dateFin { get; set; }
+    [Column("date_fin", TypeName = "date")]
+    public DateTime? dateFin { get; set; }
 
-	// Relation avec EmployeProjet
-	public ICollection<EmployeProjet> employesProjets { get; set; }
+    // Relation avec EmployeProjet
+    public ICollection<EmployeProjet> employesProjets { get; set; }
 		= new List<EmployeProjet>();
 }
