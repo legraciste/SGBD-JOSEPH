@@ -1,5 +1,6 @@
 using CorrigeEF;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 namespace SGBDJOSEPH
 {
@@ -670,15 +671,13 @@ namespace SGBDJOSEPH
                 // Les changements sont dans la base : le context n'a plus besoin de les garder
                 contexteModifications.ChangeTracker.Clear();
 
-                MessageBox.Show(nb + " changement(s) enregistré(s) dans la base.", "Enregistrement réussi",
+                MessageBox.Show("Vos changements ont été enregistrés (" + nb + ").", "Enregistrement réussi",
                                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (DbUpdateException ex)
             {
-                // Une contrainte de la base (unicité, clé étrangère, CHECK...) a refusé l'enregistrement
-                MessageBox.Show("La base de données a refusé l'enregistrement. Rien n'a été enregistré :\n\n"
-                                + (ex.InnerException?.Message ?? ex.Message),
-                                "Enregistrement refusé", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Vos changements n'ont pas été enregistrés.\n\n" + MessageErreurEnregistrement(ex),
+                                "Enregistrement impossible", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -686,6 +685,27 @@ namespace SGBDJOSEPH
             }
 
             ChargerEmployes();
+        }
+
+        // Traduit l'erreur renvoyée à l'enregistrement en message compréhensible pour l'utilisateur
+        private string MessageErreurEnregistrement(DbUpdateException ex)
+        {
+            // Code d'erreur standard de PostgreSQL (SqlState)
+            if (ex.InnerException is PostgresException erreur)
+            {
+                if (erreur.SqlState == "23505")
+                    return "Un élément avec ces informations existe déjà. Modifiez les valeurs en double.";
+                if (erreur.SqlState == "23503")
+                    return "Un élément lié n'existe plus (par exemple le département choisi). Rafraîchissez la page et refaites votre choix.";
+                if (erreur.SqlState == "23502")
+                    return "Un champ obligatoire est vide. Remplissez tous les champs obligatoires.";
+                if (erreur.SqlState == "22001")
+                    return "Un texte est trop long. Raccourcissez-le.";
+                if (erreur.SqlState == "23514")
+                    return "Une valeur ne respecte pas les règles permises. Vérifiez les dates et les montants.";
+            }
+
+            return "Une erreur inattendue s'est produite. Vérifiez les informations saisies et réessayez.";
         }
 
         private void btnAnnuler_Click(object sender, EventArgs e)
