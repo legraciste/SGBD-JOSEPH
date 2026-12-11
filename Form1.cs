@@ -1054,6 +1054,9 @@ namespace SGBDJOSEPH
                 salaire = salaire
             });
 
+            MessageBox.Show("L'employé " + prenom + " " + nom + " a été ajouté.\n\nCliquez sur Enregistrer pour conserver vos changements.",
+                            "Ajout en attente", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
             ViderFicheEmploye();
             ChargerEmployes();
         }
