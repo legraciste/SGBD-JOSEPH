@@ -17,6 +17,9 @@ namespace SGBDJOSEPH
         private const string TexteRecherche = "Rechercher par ID";
         private int? idRecherche = null;
 
+        // Garde les ajouts (et plus tard modifications, suppressions) jusqu'au bouton Enregistrer
+        private PostgreSQLDbContext contexteModifications = new PostgreSQLDbContext();
+
         public Form1()
         {
             InitializeComponent();
@@ -101,6 +104,23 @@ namespace SGBDJOSEPH
             debut = 0;
             ViderRecherche(rtbRechercheEmployes);
             ChargerEmployes();
+            ChargerListeDepartementsEmploye();
+        }
+
+        // Liste des départements de la fiche employé (clé étrangère id_departement)
+        private async void ChargerListeDepartementsEmploye()
+        {
+            using (var context = new PostgreSQLDbContext())
+            {
+                cboDepartementEmploye.DisplayMember = "nomDepartement";
+                cboDepartementEmploye.ValueMember = "idDepartement";
+                cboDepartementEmploye.DataSource = await context.Set<Departement>()
+                    .OrderBy(d => d.nomDepartement)
+                    .ToListAsync();
+
+                // Aucun département au départ : id_departement peut être vide
+                cboDepartementEmploye.SelectedIndex = -1;
+            }
         }
 
         private async void ChargerEmployes()
@@ -124,10 +144,16 @@ namespace SGBDJOSEPH
                         .Take(TaillePage)
                         .ToListAsync();
 
+                    string lignes = LignesAffichees(employes.Count);
+
+                    // Les ajouts en attente s'affichent à la fin de la grille (ID 0 tant qu'ils ne sont pas enregistrés)
+                    var ajouts = EmployesEnAttente();
+                    employes.AddRange(ajouts);
+
                     dgvEmployes.AutoGenerateColumns = false;
                     dgvEmployes.DataSource = employes;
 
-                    lblNbEmployes.Text = "Nombre d'employés : " + total + LignesAffichees(employes.Count);
+                    lblNbEmployes.Text = "Nombre d'employés : " + total + lignes + TexteEnAttente(ajouts.Count);
                 }
             }
             finally
@@ -494,7 +520,7 @@ namespace SGBDJOSEPH
 
             if (pageActive == panelEmployes)
             {
-                // TODO : vider gpEmploye pour un nouvel employé
+                AjouterEmploye();
             }
             else if (pageActive == panelDepartements)
             {
@@ -603,7 +629,63 @@ namespace SGBDJOSEPH
 
         private void btnEnregistrerModifications_Click(object sender, EventArgs e)
         {
-            // Enregistrer dans la base toutes les modifications en attente de la page active
+            if (pageActive == panelEmployes)
+                EnregistrerEmployes();
+        }
+
+        // Texte ajouté au compteur quand des changements attendent le bouton Enregistrer
+        private string TexteEnAttente(int nb)
+        {
+            if (nb == 0)
+                return "";
+            return "   |   " + nb + " ajout(s) en attente : cliquez sur Enregistrer";
+        }
+
+        // Employés ajoutés dans contexteModifications mais pas encore enregistrés
+        private List<Employe> EmployesEnAttente()
+        {
+            return contexteModifications.ChangeTracker.Entries<Employe>()
+                .Where(entree => entree.State == EntityState.Added)
+                .Select(entree => entree.Entity)
+                .ToList();
+        }
+
+        // Envoie à la base tous les changements gardés dans contexteModifications
+        private async void EnregistrerEmployes()
+        {
+            if (!contexteModifications.ChangeTracker.HasChanges())
+            {
+                MessageBox.Show("Aucune modification à enregistrer.", "Enregistrer",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DebutChargement(progressBar1, lblChargementEmployes);
+
+            try
+            {
+                // SaveChanges est une transaction : tout est enregistré, ou rien
+                int nb = await contexteModifications.SaveChangesAsync();
+
+                // Les changements sont dans la base : le context n'a plus besoin de les garder
+                contexteModifications.ChangeTracker.Clear();
+
+                MessageBox.Show(nb + " changement(s) enregistré(s) dans la base.", "Enregistrement réussi",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (DbUpdateException ex)
+            {
+                // Une contrainte de la base (unicité, clé étrangère, CHECK...) a refusé l'enregistrement
+                MessageBox.Show("La base de données a refusé l'enregistrement. Rien n'a été enregistré :\n\n"
+                                + (ex.InnerException?.Message ?? ex.Message),
+                                "Enregistrement refusé", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                FinChargement(progressBar1, lblChargementEmployes);
+            }
+
+            ChargerEmployes();
         }
 
         private void btnAnnuler_Click(object sender, EventArgs e)
@@ -898,6 +980,95 @@ namespace SGBDJOSEPH
 
         private void btnEffacer_Click(object sender, EventArgs e)
         {
+            if (pageActive == panelEmployes)
+                ViderFicheEmploye();
+        }
+
+        // Ajout d'un employé : on vérifie la saisie, puis on le met en attente du bouton Enregistrer
+        private async void AjouterEmploye()
+        {
+            string prenom = rtbPrenom.Text.Trim();
+            string nom = rtbNom.Text.Trim();
+            DateTime dateEmbauche = dtpDateEmbauche.Value.Date;
+            DateTime? dateFinEmploi = null;
+            if (dtpDateFinEmploi.Checked)
+                dateFinEmploi = dtpDateFinEmploi.Value.Date;
+            int? idDepartement = null;
+            if (cboDepartementEmploye.SelectedValue is int id)
+                idDepartement = id;
+            decimal salaire = nudSalaire.Value;
+
+            List<string> erreurs = new List<string>();
+
+            // prenom : character varying(255), obligatoire
+            if (prenom == "")
+                erreurs.Add("- Le prénom est obligatoire.");
+            else if (prenom.Length > 255)
+                erreurs.Add("- Le prénom contient " + prenom.Length + " caractères : le maximum est 255.");
+
+            // nom : character varying(255), obligatoire
+            if (nom == "")
+                erreurs.Add("- Le nom est obligatoire.");
+            else if (nom.Length > 255)
+                erreurs.Add("- Le nom contient " + nom.Length + " caractères : le maximum est 255.");
+
+            // Règle logique : un emploi ne peut pas finir avant d'avoir commencé
+            if (dateFinEmploi != null && dateFinEmploi < dateEmbauche)
+                erreurs.Add("- La date de fin d'emploi (" + dateFinEmploi.Value.ToShortDateString()
+                    + ") est avant la date d'embauche (" + dateEmbauche.ToShortDateString() + ").");
+
+            // salaire : numeric(12,2) = 10 chiffres avant la virgule, 2 après
+            if (salaire < 0)
+                erreurs.Add("- Le salaire ne peut pas être négatif.");
+            else if (salaire > 9999999999.99m)
+                erreurs.Add("- Le salaire dépasse le maximum permis (9 999 999 999,99).");
+
+            if (erreurs.Count > 0)
+            {
+                MessageBox.Show("L'employé n'a pas été ajouté :\n\n" + string.Join("\n", erreurs),
+                                "Saisie invalide", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Clé étrangère : le département choisi doit encore exister
+            if (idDepartement != null)
+            {
+                using (var context = new PostgreSQLDbContext())
+                {
+                    if (!await context.Set<Departement>().AnyAsync(d => d.idDepartement == idDepartement))
+                    {
+                        MessageBox.Show("L'employé n'a pas été ajouté :\n\n- Le département choisi n'existe plus. Rafraîchissez la page.",
+                                        "Saisie invalide", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                }
+            }
+
+            contexteModifications.Employes.Add(new Employe
+            {
+                prenom = prenom,
+                nom = nom,
+                dateEmbauche = dateEmbauche,
+                dateFinEmploi = dateFinEmploi,
+                idDepartement = idDepartement,
+                salaire = salaire
+            });
+
+            ViderFicheEmploye();
+            ChargerEmployes();
+        }
+
+        // Bouton Vider : remet la fiche employé à vide
+        private void ViderFicheEmploye()
+        {
+            rtbIdEmploye.Text = "";
+            rtbPrenom.Text = "";
+            rtbNom.Text = "";
+            dtpDateEmbauche.Value = DateTime.Today;
+            dtpDateFinEmploi.Value = DateTime.Today;
+            dtpDateFinEmploi.Checked = false;
+            cboDepartementEmploye.SelectedIndex = -1;
+            nudSalaire.Value = 0;
         }
 
         private void btnRetirerEmployeDepartement_Click(object sender, EventArgs e)
