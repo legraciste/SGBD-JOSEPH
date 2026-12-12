@@ -226,6 +226,9 @@ namespace SGBDJOSEPH
                     // Les lignes modifiées et pas encore enregistrées s'affichent avec leurs nouvelles valeurs
                     AfficherModifies(departements, (a, b) => a.idDepartement == b.idDepartement);
 
+                    // Les lignes supprimées et pas encore enregistrées ne s'affichent plus
+                    RetirerSupprimes(departements, (a, b) => a.idDepartement == b.idDepartement);
+
                     dgvDepartements.DataSource = departements;
 
                     lblNbDepartements.Text = "Nombre de départements : " + total + lignes + TexteEnAttente(NombreChangementsEnAttente());
@@ -279,6 +282,9 @@ namespace SGBDJOSEPH
                     // Les lignes modifiées et pas encore enregistrées s'affichent avec leurs nouvelles valeurs
                     AfficherModifies(projets, (a, b) => a.idProjet == b.idProjet);
 
+                    // Les lignes supprimées et pas encore enregistrées ne s'affichent plus
+                    RetirerSupprimes(projets, (a, b) => a.idProjet == b.idProjet);
+
                     dgvProjets.DataSource = projets;
 
                     lblNbProjets.Text = "Nombre de projets : " + total + lignes + TexteEnAttente(NombreChangementsEnAttente());
@@ -331,6 +337,9 @@ namespace SGBDJOSEPH
 
                     // Les lignes modifiées et pas encore enregistrées s'affichent avec leurs nouvelles valeurs
                     AfficherModifies(roles, (a, b) => a.idRole == b.idRole);
+
+                    // Les lignes supprimées et pas encore enregistrées ne s'affichent plus
+                    RetirerSupprimes(roles, (a, b) => a.idRole == b.idRole);
 
                     dgvRoles.DataSource = roles;
 
@@ -443,6 +452,9 @@ namespace SGBDJOSEPH
 
                     // Les lignes modifiées et pas encore enregistrées s'affichent avec leurs nouvelles valeurs
                     AfficherModifies(affectations, (a, b) => a.idEmploye == b.idEmploye && a.idProjet == b.idProjet);
+
+                    // Les lignes supprimées et pas encore enregistrées ne s'affichent plus
+                    RetirerSupprimes(affectations, (a, b) => a.idEmploye == b.idEmploye && a.idProjet == b.idProjet);
 
                     dgvEmployesProjets.DataSource = affectations;
 
@@ -665,38 +677,15 @@ namespace SGBDJOSEPH
         private void btnSupprimer_Click(object sender, EventArgs e)
         {
             if (pageActive == panelEmployes)
-            {
                 SupprimerEmploye();
-                return;
-            }
-
-            var reponse = MessageBox.Show("Supprimer l'enregistrement sélectionné ?", "Confirmation",
-                                          MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-            if (reponse != DialogResult.Yes)
-                return;
-
-            if (pageActive == panelRoles)
-            {
-                // TODO : supprimer le rôle sélectionné dans dgvRoles
-                // (refusé par la base s'il est encore utilisé dans employes_projets)
-            }
-
-            if (pageActive == panelEmployes)
-            {
-                // TODO : supprimer l'employé sélectionné dans dgvDonneesRecuperees
-            }
             else if (pageActive == panelDepartements)
-            {
-                // TODO : supprimer le département sélectionné dans dgvDepartements
-            }
+                SupprimerDepartement();
             else if (pageActive == panelProjets)
-            {
-                // TODO : supprimer le projet sélectionné dans dgvProjets
-            }
+                SupprimerProjet();
+            else if (pageActive == panelRoles)
+                SupprimerRole();
             else if (pageActive == panelEmployesProjets)
-            {
-                // TODO : supprimer l'affectation sélectionnée dans dgvEmployesProjets
-            }
+                SupprimerAffectation();
         }
 
         private void btnRafraichir_Click(object sender, EventArgs e)
@@ -1772,6 +1761,237 @@ namespace SGBDJOSEPH
             MessageBox.Show(texte + "\n\nCliquez sur Enregistrer pour conserver vos changements.",
                             "Modification en attente", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return true;
+        }
+
+        // ----- Méthodes communes à la suppression
+
+        // Demande confirmation. Retourne true si l'utilisateur répond Oui.
+        private bool ConfirmerSuppression(string question)
+        {
+            var reponse = MessageBox.Show(question, "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            return reponse == DialogResult.Yes;
+        }
+
+        // Supprimer un ajout pas encore enregistré : on annule simplement l'ajout
+        private void AnnulerAjout(object element, string texte)
+        {
+            contexteModifications.Entry(element).State = EntityState.Detached;
+            MessageBox.Show(texte, "Ajout annulé", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        // Suppression refusée à cause d'une clé étrangère
+        private void BloquerSuppression(string titre, string raison, string conseil)
+        {
+            MessageBox.Show(titre + " :\n\n- " + raison + "\n\n" + conseil,
+                            "Suppression impossible", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        // Suppression mise en attente du bouton Enregistrer
+        private void ConfirmerSuppressionEnAttente(string texte)
+        {
+            MessageBox.Show(texte + "\n\nCliquez sur Enregistrer pour conserver vos changements.",
+                            "Suppression en attente", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        // ----- Suppression d'un département
+
+        private async void SupprimerDepartement()
+        {
+            if (departementSelectionne == null)
+            {
+                AucuneSelection("un département");
+                return;
+            }
+
+            Departement departement = departementSelectionne;
+            string nom = departement.nomDepartement;
+
+            if (!ConfirmerSuppression("Voulez-vous supprimer le département " + nom + TexteId(departement.idDepartement) + " ?"))
+                return;
+
+            if (EstAjoutEnAttente(departement))
+            {
+                AnnulerAjout(departement, "L'ajout du département " + nom + " a été annulé.");
+                ViderFicheDepartement();
+                ChargerDepartements();
+                return;
+            }
+
+            // Clé étrangère employes.id_departement : aucun employé ne doit être dans ce département
+            int nbEmployes;
+            using (var context = new PostgreSQLDbContext())
+            {
+                nbEmployes = await context.Employes.CountAsync(emp => emp.idDepartement == departement.idDepartement);
+            }
+            nbEmployes += AjoutsEnAttente<Employe>().Count(emp => emp.idDepartement == departement.idDepartement);
+
+            if (nbEmployes > 0)
+            {
+                BloquerSuppression("Le département " + nom + " n'a pas été supprimé",
+                                   "Il contient " + nbEmployes + " employé(s).",
+                                   "Déplacez ou retirez d'abord ses employés (page Employés par département), puis réessayez.");
+                return;
+            }
+
+            var cible = await contexteModifications.Set<Departement>().FindAsync(departement.idDepartement);
+            if (cible == null)
+            {
+                ElementIntrouvable();
+                return;
+            }
+
+            contexteModifications.Set<Departement>().Remove(cible);
+
+            ConfirmerSuppressionEnAttente("Le département " + nom + " a été supprimé.");
+            ViderFicheDepartement();
+            ChargerDepartements();
+        }
+
+        // ----- Suppression d'un projet
+
+        private async void SupprimerProjet()
+        {
+            if (projetSelectionne == null)
+            {
+                AucuneSelection("un projet");
+                return;
+            }
+
+            Projet projet = projetSelectionne;
+            string nom = projet.nomProjet;
+
+            if (!ConfirmerSuppression("Voulez-vous supprimer le projet " + nom + TexteId(projet.idProjet) + " ?"))
+                return;
+
+            if (EstAjoutEnAttente(projet))
+            {
+                AnnulerAjout(projet, "L'ajout du projet " + nom + " a été annulé.");
+                ViderFicheProjet();
+                ChargerProjets();
+                return;
+            }
+
+            // Clé étrangère employes_projets.id_projet : aucun employé ne doit être affecté au projet
+            int nbAffectations;
+            using (var context = new PostgreSQLDbContext())
+            {
+                nbAffectations = await context.EmployesProjets.CountAsync(ep => ep.idProjet == projet.idProjet);
+            }
+            nbAffectations += AjoutsEnAttente<EmployeProjet>().Count(ep => ep.idProjet == projet.idProjet);
+
+            if (nbAffectations > 0)
+            {
+                BloquerSuppression("Le projet " + nom + " n'a pas été supprimé",
+                                   nbAffectations + " employé(s) y sont affectés.",
+                                   "Retirez d'abord ces affectations (page Employés_Projets ou Employés par projet), puis réessayez.");
+                return;
+            }
+
+            var cible = await contexteModifications.Projets.FindAsync(projet.idProjet);
+            if (cible == null)
+            {
+                ElementIntrouvable();
+                return;
+            }
+
+            contexteModifications.Projets.Remove(cible);
+
+            ConfirmerSuppressionEnAttente("Le projet " + nom + " a été supprimé.");
+            ViderFicheProjet();
+            ChargerProjets();
+        }
+
+        // ----- Suppression d'un rôle
+
+        private async void SupprimerRole()
+        {
+            if (roleSelectionne == null)
+            {
+                AucuneSelection("un rôle");
+                return;
+            }
+
+            Role role = roleSelectionne;
+            string nom = role.nomRole;
+
+            if (!ConfirmerSuppression("Voulez-vous supprimer le rôle " + nom + TexteId(role.idRole) + " ?"))
+                return;
+
+            if (EstAjoutEnAttente(role))
+            {
+                AnnulerAjout(role, "L'ajout du rôle " + nom + " a été annulé.");
+                ViderFicheRole();
+                ChargerRoles();
+                return;
+            }
+
+            // Clé étrangère employes_projets.id_role : aucune affectation ne doit utiliser ce rôle
+            int nbAffectations;
+            using (var context = new PostgreSQLDbContext())
+            {
+                nbAffectations = await context.EmployesProjets.CountAsync(ep => ep.idRole == role.idRole);
+            }
+            nbAffectations += AjoutsEnAttente<EmployeProjet>().Count(ep => ep.idRole == role.idRole);
+
+            if (nbAffectations > 0)
+            {
+                BloquerSuppression("Le rôle " + nom + " n'a pas été supprimé",
+                                   "Il est utilisé dans " + nbAffectations + " affectation(s).",
+                                   "Changez d'abord le rôle de ces affectations (page Employés_Projets), puis réessayez.");
+                return;
+            }
+
+            var cible = await contexteModifications.Roles.FindAsync(role.idRole);
+            if (cible == null)
+            {
+                ElementIntrouvable();
+                return;
+            }
+
+            contexteModifications.Roles.Remove(cible);
+
+            ConfirmerSuppressionEnAttente("Le rôle " + nom + " a été supprimé.");
+            ViderFicheRole();
+            ChargerRoles();
+        }
+
+        // ----- Suppression d'une affectation (aucune autre table ne dépend de employes_projets)
+
+        private async void SupprimerAffectation()
+        {
+            if (affectationSelectionnee == null)
+            {
+                AucuneSelection("une affectation");
+                return;
+            }
+
+            EmployeProjet affectation = affectationSelectionnee;
+            string texte = "l'affectation de l'employé " + affectation.idEmploye + " au projet " + affectation.idProjet;
+
+            if (!ConfirmerSuppression("Voulez-vous supprimer " + texte + " ?"))
+                return;
+
+            if (EstAjoutEnAttente(affectation))
+            {
+                AnnulerAjout(affectation, "L'ajout de " + texte + " a été annulé.");
+                ViderFicheAffectation();
+                ChargerEmployesProjets();
+                return;
+            }
+
+            var cible = await contexteModifications.EmployesProjets.FindAsync(affectation.idEmploye, affectation.idProjet);
+            if (cible == null)
+            {
+                ElementIntrouvable();
+                return;
+            }
+
+            contexteModifications.EmployesProjets.Remove(cible);
+
+            ConfirmerSuppressionEnAttente("L'affectation de l'employé " + affectation.idEmploye + " au projet "
+                                          + affectation.idProjet + " a été supprimée.");
+            ViderFicheAffectation();
+            ChargerEmployesProjets();
         }
 
         // ----- Modification d'un département
