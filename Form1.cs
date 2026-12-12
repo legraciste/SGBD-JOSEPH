@@ -76,10 +76,13 @@ namespace SGBDJOSEPH
         private void SelectionnerLigne(int deplacement)
         {
             DataGridView? grille = GrilleActive();
-            if (grille == null || grille.CurrentRow == null)
+            if (grille == null)
                 return;
 
-            int ligne = grille.CurrentRow.Index + deplacement;
+            // Aucune ligne sélectionnée : on commence par la première
+            int ligne = 0;
+            if (grille.CurrentRow != null)
+                ligne = grille.CurrentRow.Index + deplacement;
 
             // Déjà sur la première ou la dernière ligne : on ne bouge pas
             if (ligne < 0 || ligne >= grille.Rows.Count)
@@ -686,8 +689,14 @@ namespace SGBDJOSEPH
         private void dgvTable_SelectionChanged(object sender, EventArgs e)
         {
             var grille = (DataGridView)sender;
-            if (grille.CurrentRow == null)
+
+            // Aucune ligne sélectionnée : la fiche est vide
+            if (grille.CurrentRow == null || grille.SelectedCells.Count == 0)
+            {
+                if (pageActive == panelEmployes)
+                    ViderFicheEmploye();
                 return;
+            }
 
             if (pageActive == panelEmployes && grille.CurrentRow.DataBoundItem is Employe employe)
                 RemplirFicheEmploye(employe);
@@ -1117,7 +1126,12 @@ namespace SGBDJOSEPH
         private void btnEffacer_Click(object sender, EventArgs e)
         {
             if (pageActive == panelEmployes)
+            {
+                // On désélectionne aussi la ligne : la fiche sert alors à un nouvel employé
+                dgvEmployes.ClearSelection();
+                dgvEmployes.CurrentCell = null;
                 ViderFicheEmploye();
+            }
             else if (pageActive == panelDepartements)
                 ViderFicheDepartement();
             else if (pageActive == panelProjets)
@@ -1131,6 +1145,19 @@ namespace SGBDJOSEPH
         // Ajout d'un employé : on vérifie la saisie, puis on le met en attente du bouton Enregistrer
         private async void AjouterEmploye()
         {
+            // Un employé de la grille est sélectionné : la fiche montre un employé qui existe déjà
+            if (employeSelectionne != null)
+            {
+                string qui = "Cet employé existe déjà";
+                if (employeSelectionne.idEmploye != 0)
+                    qui += " (ID " + employeSelectionne.idEmploye + ")";
+
+                MessageBox.Show(qui + ".\n\nPour changer ses informations, cliquez sur Modifier.\n"
+                                + "Pour ajouter un nouvel employé, cliquez d'abord sur Vider.",
+                                "Employé existant", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             if (AfficherErreurs("L'employé n'a pas été ajouté", ErreursFicheEmploye()))
                 return;
 
@@ -1272,6 +1299,13 @@ namespace SGBDJOSEPH
                 employe.idDepartement = null;
 
             employe.salaire = nudSalaire.Value;
+        }
+
+        // Après chaque chargement : aucune ligne sélectionnée au départ
+        private void dgvEmployes_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            dgvEmployes.ClearSelection();
+            dgvEmployes.CurrentCell = null;
         }
 
         // Affiche dans la fiche l'employé choisi dans la grille

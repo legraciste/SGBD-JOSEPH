@@ -954,6 +954,7 @@
             dgvEmployes.TabIndex = 11;
             dgvEmployes.SelectionChanged += dgvTable_SelectionChanged;
             dgvEmployes.CellFormatting += dgvIdEnAttente_CellFormatting;
+            dgvEmployes.DataBindingComplete += dgvEmployes_DataBindingComplete;
             // 
             // idEmploye
             // 
