@@ -954,7 +954,7 @@
             dgvEmployes.TabIndex = 11;
             dgvEmployes.SelectionChanged += dgvTable_SelectionChanged;
             dgvEmployes.CellFormatting += dgvIdEnAttente_CellFormatting;
-            dgvEmployes.DataBindingComplete += dgvEmployes_DataBindingComplete;
+            dgvEmployes.DataBindingComplete += dgvSansSelection_DataBindingComplete;
             // 
             // idEmploye
             // 
@@ -1685,6 +1685,7 @@
             dgvEmployesProjets.Size = new Size(641, 486);
             dgvEmployesProjets.TabIndex = 11;
             dgvEmployesProjets.SelectionChanged += dgvTable_SelectionChanged;
+            dgvEmployesProjets.DataBindingComplete += dgvSansSelection_DataBindingComplete;
             // 
             // colEmployesProjetsIdEmploye
             // 
@@ -2059,6 +2060,7 @@
             dgvProjets.Size = new Size(641, 486);
             dgvProjets.TabIndex = 11;
             dgvProjets.SelectionChanged += dgvTable_SelectionChanged;
+            dgvProjets.DataBindingComplete += dgvSansSelection_DataBindingComplete;
             dgvProjets.CellFormatting += dgvIdEnAttente_CellFormatting;
             // 
             // colProjetsId
@@ -2396,6 +2398,7 @@
             dgvDepartements.Size = new Size(641, 486);
             dgvDepartements.TabIndex = 11;
             dgvDepartements.SelectionChanged += dgvTable_SelectionChanged;
+            dgvDepartements.DataBindingComplete += dgvSansSelection_DataBindingComplete;
             dgvDepartements.CellFormatting += dgvIdEnAttente_CellFormatting;
             // 
             // colDepartementsId
@@ -2921,6 +2924,7 @@
             dgvRoles.Size = new Size(641, 486);
             dgvRoles.TabIndex = 11;
             dgvRoles.SelectionChanged += dgvTable_SelectionChanged;
+            dgvRoles.DataBindingComplete += dgvSansSelection_DataBindingComplete;
             dgvRoles.CellFormatting += dgvIdEnAttente_CellFormatting;
             // 
             // colRolesId

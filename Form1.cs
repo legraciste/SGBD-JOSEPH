@@ -24,6 +24,12 @@ namespace SGBDJOSEPH
         // Employé de la ligne sélectionnée dans la grille (null après Vider)
         private Employe? employeSelectionne = null;
 
+        // Élément de la ligne sélectionnée sur les autres pages de tables (null après Vider)
+        private Departement? departementSelectionne = null;
+        private Projet? projetSelectionne = null;
+        private Role? roleSelectionne = null;
+        private EmployeProjet? affectationSelectionnee = null;
+
         public Form1()
         {
             InitializeComponent();
@@ -161,16 +167,7 @@ namespace SGBDJOSEPH
                     employes.AddRange(ajouts);
 
                     // Les employés modifiés et pas encore enregistrés s'affichent avec leurs nouvelles valeurs
-                    var modifies = contexteModifications.ChangeTracker.Entries<Employe>()
-                        .Where(entree => entree.State == EntityState.Modified)
-                        .Select(entree => entree.Entity)
-                        .ToList();
-                    for (int i = 0; i < employes.Count; i++)
-                    {
-                        var modifie = modifies.FirstOrDefault(m => m.idEmploye == employes[i].idEmploye);
-                        if (modifie != null)
-                            employes[i] = modifie;
-                    }
+                    AfficherModifies(employes, (a, b) => a.idEmploye == b.idEmploye);
 
                     dgvEmployes.AutoGenerateColumns = false;
                     dgvEmployes.DataSource = employes;
@@ -223,6 +220,9 @@ namespace SGBDJOSEPH
                     var ajouts = AjoutsEnAttente<Departement>();
                     departements.AddRange(ajouts);
 
+                    // Les lignes modifiées et pas encore enregistrées s'affichent avec leurs nouvelles valeurs
+                    AfficherModifies(departements, (a, b) => a.idDepartement == b.idDepartement);
+
                     dgvDepartements.DataSource = departements;
 
                     lblNbDepartements.Text = "Nombre de départements : " + total + lignes + TexteEnAttente(NombreChangementsEnAttente());
@@ -273,6 +273,9 @@ namespace SGBDJOSEPH
                     var ajouts = AjoutsEnAttente<Projet>();
                     projets.AddRange(ajouts);
 
+                    // Les lignes modifiées et pas encore enregistrées s'affichent avec leurs nouvelles valeurs
+                    AfficherModifies(projets, (a, b) => a.idProjet == b.idProjet);
+
                     dgvProjets.DataSource = projets;
 
                     lblNbProjets.Text = "Nombre de projets : " + total + lignes + TexteEnAttente(NombreChangementsEnAttente());
@@ -322,6 +325,9 @@ namespace SGBDJOSEPH
                     // Les ajouts en attente s'affichent à la fin de la grille
                     var ajouts = AjoutsEnAttente<Role>();
                     roles.AddRange(ajouts);
+
+                    // Les lignes modifiées et pas encore enregistrées s'affichent avec leurs nouvelles valeurs
+                    AfficherModifies(roles, (a, b) => a.idRole == b.idRole);
 
                     dgvRoles.DataSource = roles;
 
@@ -431,6 +437,9 @@ namespace SGBDJOSEPH
                     // Les ajouts en attente s'affichent à la fin de la grille
                     var ajouts = AjoutsEnAttente<EmployeProjet>();
                     affectations.AddRange(ajouts);
+
+                    // Les lignes modifiées et pas encore enregistrées s'affichent avec leurs nouvelles valeurs
+                    AfficherModifies(affectations, (a, b) => a.idEmploye == b.idEmploye && a.idProjet == b.idProjet);
 
                     dgvEmployesProjets.DataSource = affectations;
 
@@ -693,13 +702,37 @@ namespace SGBDJOSEPH
             // Aucune ligne sélectionnée : la fiche est vide
             if (grille.CurrentRow == null || grille.SelectedCells.Count == 0)
             {
-                if (pageActive == panelEmployes)
-                    ViderFicheEmploye();
+                ViderFichePageActive();
                 return;
             }
 
-            if (pageActive == panelEmployes && grille.CurrentRow.DataBoundItem is Employe employe)
+            object? ligne = grille.CurrentRow.DataBoundItem;
+
+            if (pageActive == panelEmployes && ligne is Employe employe)
                 RemplirFicheEmploye(employe);
+            else if (pageActive == panelDepartements && ligne is Departement departement)
+                RemplirFicheDepartement(departement);
+            else if (pageActive == panelProjets && ligne is Projet projet)
+                RemplirFicheProjet(projet);
+            else if (pageActive == panelRoles && ligne is Role role)
+                RemplirFicheRole(role);
+            else if (pageActive == panelEmployesProjets && ligne is EmployeProjet affectation)
+                RemplirFicheAffectation(affectation);
+        }
+
+        // Vide la fiche de la page affichée
+        private void ViderFichePageActive()
+        {
+            if (pageActive == panelEmployes)
+                ViderFicheEmploye();
+            else if (pageActive == panelDepartements)
+                ViderFicheDepartement();
+            else if (pageActive == panelProjets)
+                ViderFicheProjet();
+            else if (pageActive == panelRoles)
+                ViderFicheRole();
+            else if (pageActive == panelEmployesProjets)
+                ViderFicheAffectation();
         }
 
         private void btnEnregistrer_Click(object sender, EventArgs e)
@@ -763,6 +796,22 @@ namespace SGBDJOSEPH
             if (nb == 0)
                 return "";
             return "   |   " + nb + " changement(s) en attente : cliquez sur Enregistrer";
+        }
+
+        // Remplace dans la liste affichée les lignes modifiées par leur version en attente
+        private void AfficherModifies<T>(List<T> liste, Func<T, T, bool> memeLigne) where T : class
+        {
+            var modifies = contexteModifications.ChangeTracker.Entries<T>()
+                .Where(entree => entree.State == EntityState.Modified)
+                .Select(entree => entree.Entity)
+                .ToList();
+
+            for (int i = 0; i < liste.Count; i++)
+            {
+                var modifie = modifies.FirstOrDefault(m => memeLigne(m, liste[i]));
+                if (modifie != null)
+                    liste[i] = modifie;
+            }
         }
 
         // Éléments ajoutés dans contexteModifications mais pas encore enregistrés (Employe, Projet, Role...)
@@ -1121,25 +1170,25 @@ namespace SGBDJOSEPH
         {
             if (pageActive == panelEmployes)
                 ModifierEmploye();
+            else if (pageActive == panelDepartements)
+                ModifierDepartement();
+            else if (pageActive == panelProjets)
+                ModifierProjet();
+            else if (pageActive == panelRoles)
+                ModifierRole();
         }
 
         private void btnEffacer_Click(object sender, EventArgs e)
         {
-            if (pageActive == panelEmployes)
+            // On désélectionne aussi la ligne : la fiche sert alors à un nouvel élément
+            DataGridView? grille = GrilleActive();
+            if (grille != null)
             {
-                // On désélectionne aussi la ligne : la fiche sert alors à un nouvel employé
-                dgvEmployes.ClearSelection();
-                dgvEmployes.CurrentCell = null;
-                ViderFicheEmploye();
+                grille.ClearSelection();
+                grille.CurrentCell = null;
             }
-            else if (pageActive == panelDepartements)
-                ViderFicheDepartement();
-            else if (pageActive == panelProjets)
-                ViderFicheProjet();
-            else if (pageActive == panelRoles)
-                ViderFicheRole();
-            else if (pageActive == panelEmployesProjets)
-                ViderFicheAffectation();
+
+            ViderFichePageActive();
         }
 
         // Ajout d'un employé : on vérifie la saisie, puis on le met en attente du bouton Enregistrer
@@ -1301,11 +1350,12 @@ namespace SGBDJOSEPH
             employe.salaire = nudSalaire.Value;
         }
 
-        // Après chaque chargement : aucune ligne sélectionnée au départ
-        private void dgvEmployes_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        // Après chaque chargement : aucune ligne sélectionnée au départ (grilles des pages de tables)
+        private void dgvSansSelection_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
-            dgvEmployes.ClearSelection();
-            dgvEmployes.CurrentCell = null;
+            var grille = (DataGridView)sender;
+            grille.ClearSelection();
+            grille.CurrentCell = null;
         }
 
         // Affiche dans la fiche l'employé choisi dans la grille
@@ -1398,6 +1448,12 @@ namespace SGBDJOSEPH
 
         private void AjouterDepartement()
         {
+            if (departementSelectionne != null)
+            {
+                BloquerAjout("Ce département existe déjà" + TexteId(departementSelectionne.idDepartement));
+                return;
+            }
+
             string nom = rtbNomDepartement.Text.Trim();
 
             List<string> erreurs = new List<string>();
@@ -1415,6 +1471,7 @@ namespace SGBDJOSEPH
 
         private void ViderFicheDepartement()
         {
+            departementSelectionne = null;
             rtbIdDepartement.Text = "";
             rtbNomDepartement.Text = "";
         }
@@ -1423,6 +1480,12 @@ namespace SGBDJOSEPH
 
         private void AjouterProjet()
         {
+            if (projetSelectionne != null)
+            {
+                BloquerAjout("Ce projet existe déjà" + TexteId(projetSelectionne.idProjet));
+                return;
+            }
+
             string nom = rtbNomProjet.Text.Trim();
             DateTime dateDebut = dtpDateDebutProjet.Value.Date;
             DateTime? dateFin = null;
@@ -1454,6 +1517,7 @@ namespace SGBDJOSEPH
 
         private void ViderFicheProjet()
         {
+            projetSelectionne = null;
             rtbIdProjet.Text = "";
             rtbNomProjet.Text = "";
             dtpDateDebutProjet.Value = DateTime.Today;
@@ -1465,6 +1529,12 @@ namespace SGBDJOSEPH
 
         private void AjouterRole()
         {
+            if (roleSelectionne != null)
+            {
+                BloquerAjout("Ce rôle existe déjà" + TexteId(roleSelectionne.idRole));
+                return;
+            }
+
             string nom = rtbNomRole.Text.Trim();
 
             List<string> erreurs = new List<string>();
@@ -1482,6 +1552,7 @@ namespace SGBDJOSEPH
 
         private void ViderFicheRole()
         {
+            roleSelectionne = null;
             rtbIdRole.Text = "";
             rtbNomRole.Text = "";
         }
@@ -1490,6 +1561,13 @@ namespace SGBDJOSEPH
 
         private async void AjouterAffectation()
         {
+            if (affectationSelectionnee != null)
+            {
+                BloquerAjout("Cette affectation existe déjà (employé " + affectationSelectionnee.idEmploye
+                             + ", projet " + affectationSelectionnee.idProjet + ")");
+                return;
+            }
+
             List<string> erreurs = new List<string>();
 
             // Les trois colonnes sont obligatoires (clé primaire id_employe + id_projet, et id_role)
@@ -1550,6 +1628,7 @@ namespace SGBDJOSEPH
 
         private void ViderFicheAffectation()
         {
+            affectationSelectionnee = null;
             cboEmployeAffectation.Enabled = true;
             cboProjetAffectation.Enabled = true;
             cboEmployeAffectation.SelectedIndex = -1;
@@ -1558,12 +1637,274 @@ namespace SGBDJOSEPH
             cboRoleAffectation.SelectedIndex = -1;
         }
 
+        // ----- Méthodes communes à la modification
+
+        // " (ID 12)", ou rien pour un ajout pas encore enregistré
+        private string TexteId(int id)
+        {
+            if (id == 0)
+                return "";
+            return " (ID " + id + ")";
+        }
+
+        // Ajouter alors qu'une ligne de la grille est sélectionnée
+        private void BloquerAjout(string existeDeja)
+        {
+            MessageBox.Show(existeDeja + ".\n\nPour changer ses informations, cliquez sur Modifier.\n"
+                            + "Pour ajouter un nouvel élément, cliquez d'abord sur Vider.",
+                            "Élément existant", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        // Modifier sans ligne sélectionnée
+        private void AucuneSelection(string quoi)
+        {
+            MessageBox.Show("Sélectionnez d'abord " + quoi + " dans la liste.", "Aucune sélection",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        // La ligne a été supprimée de la table depuis son affichage
+        private void ElementIntrouvable()
+        {
+            MessageBox.Show("Cet élément n'existe plus. Rafraîchissez la page.", "Modification impossible",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        // true si l'objet est un ajout pas encore enregistré (il est déjà dans contexteModifications)
+        private bool EstAjoutEnAttente(object element)
+        {
+            return contexteModifications.ChangeTracker.Entries()
+                .Any(entree => entree.Entity == element && entree.State == EntityState.Added);
+        }
+
+        // Après la copie de la fiche : message de confirmation, ou "rien n'a changé".
+        // Retourne true si la modification est en attente.
+        private bool ConfirmerModification(object cible, string texte)
+        {
+            if (contexteModifications.Entry(cible).State == EntityState.Unchanged)
+            {
+                MessageBox.Show("Aucune valeur n'a été changée.", "Modifier",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return false;
+            }
+
+            MessageBox.Show(texte + "\n\nCliquez sur Enregistrer pour conserver vos changements.",
+                            "Modification en attente", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return true;
+        }
+
+        // ----- Modification d'un département
+
+        private void RemplirFicheDepartement(Departement departement)
+        {
+            departementSelectionne = departement;
+            rtbIdDepartement.Text = departement.idDepartement == 0 ? "" : departement.idDepartement.ToString();
+            rtbNomDepartement.Text = departement.nomDepartement;
+        }
+
+        private async void ModifierDepartement()
+        {
+            if (departementSelectionne == null)
+            {
+                AucuneSelection("un département");
+                return;
+            }
+
+            string nom = rtbNomDepartement.Text.Trim();
+
+            List<string> erreurs = new List<string>();
+            VerifierTexte(nom, "Nom", erreurs);
+
+            if (AfficherErreurs("Le département n'a pas été modifié", erreurs))
+                return;
+
+            Departement? cible = departementSelectionne;
+            if (!EstAjoutEnAttente(cible))
+                cible = await contexteModifications.Set<Departement>().FindAsync(departementSelectionne.idDepartement);
+
+            if (cible == null)
+            {
+                ElementIntrouvable();
+                return;
+            }
+
+            cible.nomDepartement = nom;
+
+            if (ConfirmerModification(cible, "Le département " + nom + " a été modifié."))
+                ChargerDepartements();
+        }
+
+        // ----- Modification d'un projet
+
+        private void RemplirFicheProjet(Projet projet)
+        {
+            projetSelectionne = projet;
+            rtbIdProjet.Text = projet.idProjet == 0 ? "" : projet.idProjet.ToString();
+            rtbNomProjet.Text = projet.nomProjet;
+            dtpDateDebutProjet.Value = projet.dateDebut;
+
+            if (projet.dateFin != null)
+            {
+                dtpDateFinProjet.Value = projet.dateFin.Value;
+                dtpDateFinProjet.Checked = true;
+            }
+            else
+            {
+                dtpDateFinProjet.Value = DateTime.Today;
+                dtpDateFinProjet.Checked = false;
+            }
+        }
+
+        private async void ModifierProjet()
+        {
+            if (projetSelectionne == null)
+            {
+                AucuneSelection("un projet");
+                return;
+            }
+
+            string nom = rtbNomProjet.Text.Trim();
+            DateTime dateDebut = dtpDateDebutProjet.Value.Date;
+            DateTime? dateFin = null;
+            if (dtpDateFinProjet.Checked)
+                dateFin = dtpDateFinProjet.Value.Date;
+
+            List<string> erreurs = new List<string>();
+            VerifierTexte(nom, "Nom", erreurs);
+
+            // Règle logique : un projet ne peut pas finir avant d'avoir commencé
+            if (dateFin != null && dateFin < dateDebut)
+                erreurs.Add("- La date de fin (" + dateFin.Value.ToShortDateString()
+                    + ") est avant la date de début (" + dateDebut.ToShortDateString() + ").");
+
+            if (AfficherErreurs("Le projet n'a pas été modifié", erreurs))
+                return;
+
+            Projet? cible = projetSelectionne;
+            if (!EstAjoutEnAttente(cible))
+                cible = await contexteModifications.Projets.FindAsync(projetSelectionne.idProjet);
+
+            if (cible == null)
+            {
+                ElementIntrouvable();
+                return;
+            }
+
+            cible.nomProjet = nom;
+            cible.dateDebut = dateDebut;
+            cible.dateFin = dateFin;
+
+            if (ConfirmerModification(cible, "Le projet " + nom + " a été modifié."))
+                ChargerProjets();
+        }
+
+        // ----- Modification d'un rôle
+
+        private void RemplirFicheRole(Role role)
+        {
+            roleSelectionne = role;
+            rtbIdRole.Text = role.idRole == 0 ? "" : role.idRole.ToString();
+            rtbNomRole.Text = role.nomRole;
+        }
+
+        private async void ModifierRole()
+        {
+            if (roleSelectionne == null)
+            {
+                AucuneSelection("un rôle");
+                return;
+            }
+
+            string nom = rtbNomRole.Text.Trim();
+
+            List<string> erreurs = new List<string>();
+            VerifierTexte(nom, "Nom", erreurs);
+
+            if (AfficherErreurs("Le rôle n'a pas été modifié", erreurs))
+                return;
+
+            Role? cible = roleSelectionne;
+            if (!EstAjoutEnAttente(cible))
+                cible = await contexteModifications.Roles.FindAsync(roleSelectionne.idRole);
+
+            if (cible == null)
+            {
+                ElementIntrouvable();
+                return;
+            }
+
+            cible.nomRole = nom;
+
+            if (ConfirmerModification(cible, "Le rôle " + nom + " a été modifié."))
+                ChargerRoles();
+        }
+
+        // ----- Modification d'une affectation (Employés_Projets)
+        // La clé primaire (id_employe, id_projet) ne change pas : seul id_role peut être modifié.
+
+        private void RemplirFicheAffectation(EmployeProjet affectation)
+        {
+            affectationSelectionnee = affectation;
+
+            // La liste des employés n'en contient que 50 : on écrit l'ID directement
+            cboEmployeAffectation.SelectedIndex = -1;
+            cboEmployeAffectation.Text = affectation.idEmploye.ToString();
+            cboProjetAffectation.SelectedValue = affectation.idProjet;
+            cboRoleAffectation.SelectedValue = affectation.idRole;
+
+            cboEmployeAffectation.Enabled = false;
+            cboProjetAffectation.Enabled = false;
+        }
+
+        private async void ModifierRoleAffectation()
+        {
+            if (affectationSelectionnee == null)
+            {
+                AucuneSelection("une affectation");
+                return;
+            }
+
+            if (cboRoleAffectation.SelectedValue is not int idRole)
+            {
+                AfficherErreurs("Le rôle n'a pas été modifié", new List<string> { "- Choisissez un rôle dans la liste." });
+                return;
+            }
+
+            // Clé étrangère : le rôle choisi doit encore exister
+            using (var context = new PostgreSQLDbContext())
+            {
+                if (!await context.Roles.AnyAsync(r => r.idRole == idRole))
+                {
+                    AfficherErreurs("Le rôle n'a pas été modifié",
+                        new List<string> { "- Le rôle choisi n'existe plus. Rafraîchissez la page." });
+                    return;
+                }
+            }
+
+            EmployeProjet? cible = affectationSelectionnee;
+            if (!EstAjoutEnAttente(cible))
+                cible = await contexteModifications.EmployesProjets.FindAsync(affectationSelectionnee.idEmploye, affectationSelectionnee.idProjet);
+
+            if (cible == null)
+            {
+                ElementIntrouvable();
+                return;
+            }
+
+            cible.idRole = idRole;
+
+            if (ConfirmerModification(cible, "Le rôle de l'employé " + cible.idEmploye + " sur le projet "
+                                             + cible.idProjet + " est maintenant le rôle " + idRole + "."))
+                ChargerEmployesProjets();
+        }
+
         private void btnRetirerEmployeDepartement_Click(object sender, EventArgs e)
         {
         }
 
         private void btnModifierRole_Click(object sender, EventArgs e)
         {
+            if (pageActive == panelEmployesProjets)
+                ModifierRoleAffectation();
         }
 
         private void dgvEmployesDuDepartement_SelectionChanged(object sender, EventArgs e)
