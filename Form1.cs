@@ -169,6 +169,9 @@ namespace SGBDJOSEPH
                     // Les employés modifiés et pas encore enregistrés s'affichent avec leurs nouvelles valeurs
                     AfficherModifies(employes, (a, b) => a.idEmploye == b.idEmploye);
 
+                    // Les employés supprimés et pas encore enregistrés ne s'affichent plus
+                    RetirerSupprimes(employes, (a, b) => a.idEmploye == b.idEmploye);
+
                     dgvEmployes.AutoGenerateColumns = false;
                     dgvEmployes.DataSource = employes;
 
@@ -661,6 +664,12 @@ namespace SGBDJOSEPH
 
         private void btnSupprimer_Click(object sender, EventArgs e)
         {
+            if (pageActive == panelEmployes)
+            {
+                SupprimerEmploye();
+                return;
+            }
+
             var reponse = MessageBox.Show("Supprimer l'enregistrement sélectionné ?", "Confirmation",
                                           MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (reponse != DialogResult.Yes)
@@ -812,6 +821,17 @@ namespace SGBDJOSEPH
                 if (modifie != null)
                     liste[i] = modifie;
             }
+        }
+
+        // Enlève de la liste affichée les lignes supprimées en attente
+        private void RetirerSupprimes<T>(List<T> liste, Func<T, T, bool> memeLigne) where T : class
+        {
+            var supprimes = contexteModifications.ChangeTracker.Entries<T>()
+                .Where(entree => entree.State == EntityState.Deleted)
+                .Select(entree => entree.Entity)
+                .ToList();
+
+            liste.RemoveAll(ligne => supprimes.Any(s => memeLigne(s, ligne)));
         }
 
         // Éléments ajoutés dans contexteModifications mais pas encore enregistrés (Employe, Projet, Role...)
@@ -1291,6 +1311,68 @@ namespace SGBDJOSEPH
 
             MessageBox.Show("L'employé " + cible.prenom + " " + cible.nom + " a été modifié.\n\nCliquez sur Enregistrer pour conserver vos changements.",
                             "Modification en attente", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            ChargerEmployes();
+        }
+
+        // Suppression de l'employé sélectionné : mise en attente du bouton Enregistrer
+        private async void SupprimerEmploye()
+        {
+            if (employeSelectionne == null)
+            {
+                AucuneSelection("un employé");
+                return;
+            }
+
+            Employe employe = employeSelectionne;
+            string nomComplet = employe.prenom + " " + employe.nom;
+
+            var reponse = MessageBox.Show("Voulez-vous supprimer l'employé " + nomComplet + TexteId(employe.idEmploye) + " ?",
+                                          "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (reponse != DialogResult.Yes)
+                return;
+
+            // Ajout pas encore enregistré : on annule simplement l'ajout
+            if (EstAjoutEnAttente(employe))
+            {
+                contexteModifications.Entry(employe).State = EntityState.Detached;
+
+                MessageBox.Show("L'ajout de l'employé " + nomComplet + " a été annulé.", "Ajout annulé",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ViderFicheEmploye();
+                ChargerEmployes();
+                return;
+            }
+
+            // Clé étrangère employes_projets.id_employe : l'employé ne doit plus être affecté à un projet
+            int nbAffectations;
+            using (var context = new PostgreSQLDbContext())
+            {
+                nbAffectations = await context.EmployesProjets.CountAsync(ep => ep.idEmploye == employe.idEmploye);
+            }
+            nbAffectations += AjoutsEnAttente<EmployeProjet>().Count(ep => ep.idEmploye == employe.idEmploye);
+
+            if (nbAffectations > 0)
+            {
+                MessageBox.Show("L'employé " + nomComplet + " n'a pas été supprimé :\n\n"
+                                + "- Il est affecté à " + nbAffectations + " projet(s).\n\n"
+                                + "Retirez d'abord ses affectations (page Employés_Projets ou Projets d'un employé), puis réessayez.",
+                                "Suppression impossible", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // FindAsync cherche d'abord dans contexteModifications (employé déjà modifié), sinon dans la table
+            var cible = await contexteModifications.Employes.FindAsync(employe.idEmploye);
+            if (cible == null)
+            {
+                ElementIntrouvable();
+                return;
+            }
+
+            contexteModifications.Employes.Remove(cible);
+
+            MessageBox.Show("L'employé " + nomComplet + " a été supprimé.\n\nCliquez sur Enregistrer pour conserver vos changements.",
+                            "Suppression en attente", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            ViderFicheEmploye();
             ChargerEmployes();
         }
 
