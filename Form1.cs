@@ -30,6 +30,9 @@ namespace SGBDJOSEPH
         private Role? roleSelectionne = null;
         private EmployeProjet? affectationSelectionnee = null;
 
+        // Employé sélectionné sur la page Employés par département
+        private Employe? employeSelectionneDep = null;
+
         public Form1()
         {
             InitializeComponent();
@@ -480,7 +483,7 @@ namespace SGBDJOSEPH
             {
                 using (var context = new PostgreSQLDbContext())
                 {
-                    var departements = await context.Departements
+                    var departements = await context.Set<Departement>()
                         .OrderBy(d => d.nomDepartement)
                         .ToListAsync();
 
@@ -731,6 +734,8 @@ namespace SGBDJOSEPH
                 ViderFicheRole();
             else if (pageActive == panelEmployesProjets)
                 ViderFicheAffectation();
+            else if (pageActive == panelEmployesParDepartement)
+                ViderFicheEmployeDep();
         }
 
         private void btnEnregistrer_Click(object sender, EventArgs e)
@@ -1008,10 +1013,25 @@ namespace SGBDJOSEPH
                         .Take(TaillePage)
                         .ToListAsync();
 
+                    string lignes = LignesAffichees(employes.Count);
+
+                    // Déplacements et retraits pas encore enregistrés :
+                    // on affiche les nouvelles valeurs, on enlève ceux qui ont quitté ce département
+                    // et on ajoute ceux qui y ont été déplacés
+                    AfficherModifies(employes, (a, b) => a.idEmploye == b.idEmploye);
+                    employes.RemoveAll(emp => emp.idDepartement != idDepartement);
+
+                    var arrives = contexteModifications.ChangeTracker.Entries<Employe>()
+                        .Where(entree => entree.State == EntityState.Modified && entree.Entity.idDepartement == idDepartement)
+                        .Select(entree => entree.Entity)
+                        .Where(emp => !employes.Contains(emp))
+                        .ToList();
+                    employes.AddRange(arrives);
+
                     dgvEmployesDuDepartement.AutoGenerateColumns = false;
                     dgvEmployesDuDepartement.DataSource = employes;
 
-                    lblNbEmployesDuDepartement.Text = "Nombre d'employés : " + total + LignesAffichees(employes.Count);
+                    lblNbEmployesDuDepartement.Text = "Nombre d'employés : " + total + lignes + TexteEnAttente(NombreChangementsEnAttente());
                 }
             }
             finally
@@ -1020,9 +1040,79 @@ namespace SGBDJOSEPH
             }
         }
 
-        private void btnDeplacer_Click(object sender, EventArgs e)
+        // Déplace l'employé sélectionné vers le département choisi dans « Déplacer vers »
+        private async void btnDeplacer_Click(object sender, EventArgs e)
         {
-            // TODO : changer le département de l'employé sélectionné vers cboDepartementCible
+            if (employeSelectionneDep == null)
+            {
+                AucuneSelection("un employé");
+                return;
+            }
+
+            Employe employe = employeSelectionneDep;
+            string nomComplet = employe.prenom + " " + employe.nom;
+
+            List<string> erreurs = new List<string>();
+
+            if (cboDepartementCible.SelectedValue is not int idCible)
+            {
+                erreurs.Add("- Choisissez le département de destination dans « Déplacer vers ».");
+                idCible = 0;
+            }
+            else if (idCible == employe.idDepartement)
+            {
+                erreurs.Add("- L'employé est déjà dans le département " + cboDepartementCible.Text + ".");
+            }
+
+            if (AfficherErreurs("L'employé n'a pas été déplacé", erreurs))
+                return;
+
+            // Clé étrangère employes.id_departement : le département de destination doit encore exister
+            using (var context = new PostgreSQLDbContext())
+            {
+                if (!await context.Set<Departement>().AnyAsync(d => d.idDepartement == idCible))
+                {
+                    AfficherErreurs("L'employé n'a pas été déplacé",
+                        new List<string> { "- Le département choisi n'existe plus. Rafraîchissez la page." });
+                    return;
+                }
+            }
+
+            var cible = await contexteModifications.Employes.FindAsync(employe.idEmploye);
+            if (cible == null)
+            {
+                ElementIntrouvable();
+                return;
+            }
+
+            cible.idDepartement = idCible;
+
+            if (ConfirmerModification(cible, "L'employé " + nomComplet + " a été déplacé vers le département "
+                                             + cboDepartementCible.Text + "."))
+            {
+                ViderFicheEmployeDep();
+                ChargerEmployesDuDepartement();
+            }
+        }
+
+        // Remplit la section « Employé sélectionné »
+        private void RemplirFicheEmployeDep(Employe employe)
+        {
+            employeSelectionneDep = employe;
+            rtbIdEmployeSelDep.Text = employe.idEmploye.ToString();
+            rtbPrenomEmployeSelDep.Text = employe.prenom;
+            rtbNomEmployeSelDep.Text = employe.nom;
+            rtbDepartementEmployeSelDep.Text = cboFiltreDepartement.Text;
+        }
+
+        private void ViderFicheEmployeDep()
+        {
+            employeSelectionneDep = null;
+            rtbIdEmployeSelDep.Text = "";
+            rtbPrenomEmployeSelDep.Text = "";
+            rtbNomEmployeSelDep.Text = "";
+            rtbDepartementEmployeSelDep.Text = "";
+            cboDepartementCible.SelectedIndex = -1;
         }
 
         private void cboFiltreProjet_SelectedIndexChanged(object sender, EventArgs e)
@@ -1365,39 +1455,15 @@ namespace SGBDJOSEPH
             ChargerEmployes();
         }
 
-        // Vérifie la fiche employé selon les contraintes de la table employes
+        // Vérifie la fiche employé : les règles sont dans la classe métier Validation.
+        // Le délégué (lambda) range chaque erreur signalée dans la liste affichée par l'interface.
         private List<string> ErreursFicheEmploye()
         {
-            string prenom = rtbPrenom.Text.Trim();
-            string nom = rtbNom.Text.Trim();
-            DateTime dateEmbauche = dtpDateEmbauche.Value.Date;
-            decimal salaire = nudSalaire.Value;
+            var saisie = new Employe { prenom = "", nom = "" };
+            CopierFicheDans(saisie);
 
             List<string> erreurs = new List<string>();
-
-            // prenom : character varying(255), obligatoire
-            if (prenom == "")
-                erreurs.Add("- Le prénom est obligatoire.");
-            else if (prenom.Length > 255)
-                erreurs.Add("- Le prénom contient " + prenom.Length + " caractères : le maximum est 255.");
-
-            // nom : character varying(255), obligatoire
-            if (nom == "")
-                erreurs.Add("- Le nom est obligatoire.");
-            else if (nom.Length > 255)
-                erreurs.Add("- Le nom contient " + nom.Length + " caractères : le maximum est 255.");
-
-            // Règle logique : un emploi ne peut pas finir avant d'avoir commencé
-            if (dtpDateFinEmploi.Checked && dtpDateFinEmploi.Value.Date < dateEmbauche)
-                erreurs.Add("- La date de fin d'emploi (" + dtpDateFinEmploi.Value.ToShortDateString()
-                    + ") est avant la date d'embauche (" + dateEmbauche.ToShortDateString() + ").");
-
-            // salaire : numeric(12,2) = 10 chiffres avant la virgule, 2 après
-            if (salaire < 0)
-                erreurs.Add("- Le salaire ne peut pas être négatif.");
-            else if (salaire > 9999999999.99m)
-                erreurs.Add("- Le salaire dépasse le maximum permis (9 999 999 999,99).");
-
+            Validation.ValiderEmploye(saisie, message => erreurs.Add("- " + message));
             return erreurs;
         }
 
@@ -1488,15 +1554,6 @@ namespace SGBDJOSEPH
             nudSalaire.Value = 0;
         }
 
-        // Vérifie un texte obligatoire de type character varying(255)
-        private void VerifierTexte(string valeur, string nomChamp, List<string> erreurs)
-        {
-            if (valeur == "")
-                erreurs.Add("- Le champ « " + nomChamp + " » est obligatoire.");
-            else if (valeur.Length > 255)
-                erreurs.Add("- Le champ « " + nomChamp + " » contient " + valeur.Length + " caractères : le maximum est 255.");
-        }
-
         // Affiche la liste des erreurs. Retourne true s'il y en a (l'ajout doit être bloqué).
         private bool AfficherErreurs(string titre, List<string> erreurs)
         {
@@ -1528,7 +1585,9 @@ namespace SGBDJOSEPH
             string nom = rtbNomDepartement.Text.Trim();
 
             List<string> erreurs = new List<string>();
-            VerifierTexte(nom, "Nom", erreurs);
+
+            // Règles de la table departements : la classe Validation signale chaque erreur par le délégué
+            Validation.ValiderDepartement(new Departement { nomDepartement = nom }, message => erreurs.Add("- " + message));
 
             if (AfficherErreurs("Le département n'a pas été ajouté", erreurs))
                 return;
@@ -1564,12 +1623,10 @@ namespace SGBDJOSEPH
                 dateFin = dtpDateFinProjet.Value.Date;
 
             List<string> erreurs = new List<string>();
-            VerifierTexte(nom, "Nom", erreurs);
 
-            // Règle logique : un projet ne peut pas finir avant d'avoir commencé
-            if (dateFin != null && dateFin < dateDebut)
-                erreurs.Add("- La date de fin (" + dateFin.Value.ToShortDateString()
-                    + ") est avant la date de début (" + dateDebut.ToShortDateString() + ").");
+            // Règles de la table projets : la classe Validation signale chaque erreur par le délégué
+            Validation.ValiderProjet(new Projet { nomProjet = nom, dateDebut = dateDebut, dateFin = dateFin },
+                                     message => erreurs.Add("- " + message));
 
             if (AfficherErreurs("Le projet n'a pas été ajouté", erreurs))
                 return;
@@ -1609,7 +1666,9 @@ namespace SGBDJOSEPH
             string nom = rtbNomRole.Text.Trim();
 
             List<string> erreurs = new List<string>();
-            VerifierTexte(nom, "Nom", erreurs);
+
+            // Règles de la table roles : la classe Validation signale chaque erreur par le délégué
+            Validation.ValiderRole(new Role { nomRole = nom }, message => erreurs.Add("- " + message));
 
             if (AfficherErreurs("Le rôle n'a pas été ajouté", erreurs))
                 return;
@@ -2014,7 +2073,9 @@ namespace SGBDJOSEPH
             string nom = rtbNomDepartement.Text.Trim();
 
             List<string> erreurs = new List<string>();
-            VerifierTexte(nom, "Nom", erreurs);
+
+            // Règles de la table departements : la classe Validation signale chaque erreur par le délégué
+            Validation.ValiderDepartement(new Departement { nomDepartement = nom }, message => erreurs.Add("- " + message));
 
             if (AfficherErreurs("Le département n'a pas été modifié", erreurs))
                 return;
@@ -2071,12 +2132,10 @@ namespace SGBDJOSEPH
                 dateFin = dtpDateFinProjet.Value.Date;
 
             List<string> erreurs = new List<string>();
-            VerifierTexte(nom, "Nom", erreurs);
 
-            // Règle logique : un projet ne peut pas finir avant d'avoir commencé
-            if (dateFin != null && dateFin < dateDebut)
-                erreurs.Add("- La date de fin (" + dateFin.Value.ToShortDateString()
-                    + ") est avant la date de début (" + dateDebut.ToShortDateString() + ").");
+            // Règles de la table projets : la classe Validation signale chaque erreur par le délégué
+            Validation.ValiderProjet(new Projet { nomProjet = nom, dateDebut = dateDebut, dateFin = dateFin },
+                                     message => erreurs.Add("- " + message));
 
             if (AfficherErreurs("Le projet n'a pas été modifié", erreurs))
                 return;
@@ -2119,7 +2178,9 @@ namespace SGBDJOSEPH
             string nom = rtbNomRole.Text.Trim();
 
             List<string> erreurs = new List<string>();
-            VerifierTexte(nom, "Nom", erreurs);
+
+            // Règles de la table roles : la classe Validation signale chaque erreur par le délégué
+            Validation.ValiderRole(new Role { nomRole = nom }, message => erreurs.Add("- " + message));
 
             if (AfficherErreurs("Le rôle n'a pas été modifié", erreurs))
                 return;
@@ -2199,8 +2260,38 @@ namespace SGBDJOSEPH
                 ChargerEmployesProjets();
         }
 
-        private void btnRetirerEmployeDepartement_Click(object sender, EventArgs e)
+        // Retire l'employé sélectionné de son département (id_departement devient vide)
+        private async void btnRetirerEmployeDepartement_Click(object sender, EventArgs e)
         {
+            if (employeSelectionneDep == null)
+            {
+                AucuneSelection("un employé");
+                return;
+            }
+
+            Employe employe = employeSelectionneDep;
+            string nomComplet = employe.prenom + " " + employe.nom;
+
+            if (!ConfirmerSuppression("Voulez-vous retirer l'employé " + nomComplet + " du département "
+                                      + cboFiltreDepartement.Text + " ?\n\nIl restera dans la table Employés, sans département."))
+                return;
+
+            var cible = await contexteModifications.Employes.FindAsync(employe.idEmploye);
+            if (cible == null)
+            {
+                ElementIntrouvable();
+                return;
+            }
+
+            // id_departement peut être vide dans la table employes
+            cible.idDepartement = null;
+
+            if (ConfirmerModification(cible, "L'employé " + nomComplet + " a été retiré du département "
+                                             + cboFiltreDepartement.Text + "."))
+            {
+                ViderFicheEmployeDep();
+                ChargerEmployesDuDepartement();
+            }
         }
 
         private void btnModifierRole_Click(object sender, EventArgs e)
@@ -2211,6 +2302,15 @@ namespace SGBDJOSEPH
 
         private void dgvEmployesDuDepartement_SelectionChanged(object sender, EventArgs e)
         {
+            // Aucune ligne sélectionnée : la section « Employé sélectionné » est vide
+            if (dgvEmployesDuDepartement.CurrentRow == null || dgvEmployesDuDepartement.SelectedCells.Count == 0)
+            {
+                ViderFicheEmployeDep();
+                return;
+            }
+
+            if (dgvEmployesDuDepartement.CurrentRow.DataBoundItem is Employe employe)
+                RemplirFicheEmployeDep(employe);
         }
 
         private void dgvEmployesAssignes_SelectionChanged(object sender, EventArgs e)

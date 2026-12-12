@@ -1588,6 +1588,7 @@
             dgvEmployesDuDepartement.ReadOnly = true;
             dgvEmployesDuDepartement.Size = new Size(641, 486);
             dgvEmployesDuDepartement.TabIndex = 2;
+            dgvEmployesDuDepartement.DataBindingComplete += dgvSansSelection_DataBindingComplete;
             dgvEmployesDuDepartement.SelectionChanged += dgvEmployesDuDepartement_SelectionChanged;
             // 
             // colEmpDepId
