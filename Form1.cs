@@ -21,6 +21,9 @@ namespace SGBDJOSEPH
         // Garde les ajouts (et plus tard modifications, suppressions) jusqu'au bouton Enregistrer
         private PostgreSQLDbContext contexteModifications = new PostgreSQLDbContext();
 
+        // Employé de la ligne sélectionnée dans la grille (null après Vider)
+        private Employe? employeSelectionne = null;
+
         public Form1()
         {
             InitializeComponent();
@@ -154,10 +157,22 @@ namespace SGBDJOSEPH
                     var ajouts = AjoutsEnAttente<Employe>();
                     employes.AddRange(ajouts);
 
+                    // Les employés modifiés et pas encore enregistrés s'affichent avec leurs nouvelles valeurs
+                    var modifies = contexteModifications.ChangeTracker.Entries<Employe>()
+                        .Where(entree => entree.State == EntityState.Modified)
+                        .Select(entree => entree.Entity)
+                        .ToList();
+                    for (int i = 0; i < employes.Count; i++)
+                    {
+                        var modifie = modifies.FirstOrDefault(m => m.idEmploye == employes[i].idEmploye);
+                        if (modifie != null)
+                            employes[i] = modifie;
+                    }
+
                     dgvEmployes.AutoGenerateColumns = false;
                     dgvEmployes.DataSource = employes;
 
-                    lblNbEmployes.Text = "Nombre d'employés : " + total + lignes + TexteEnAttente(ajouts.Count);
+                    lblNbEmployes.Text = "Nombre d'employés : " + total + lignes + TexteEnAttente(NombreChangementsEnAttente());
                 }
             }
             finally
@@ -207,7 +222,7 @@ namespace SGBDJOSEPH
 
                     dgvDepartements.DataSource = departements;
 
-                    lblNbDepartements.Text = "Nombre de départements : " + total + lignes + TexteEnAttente(ajouts.Count);
+                    lblNbDepartements.Text = "Nombre de départements : " + total + lignes + TexteEnAttente(NombreChangementsEnAttente());
                 }
             }
             finally
@@ -257,7 +272,7 @@ namespace SGBDJOSEPH
 
                     dgvProjets.DataSource = projets;
 
-                    lblNbProjets.Text = "Nombre de projets : " + total + lignes + TexteEnAttente(ajouts.Count);
+                    lblNbProjets.Text = "Nombre de projets : " + total + lignes + TexteEnAttente(NombreChangementsEnAttente());
                 }
             }
             finally
@@ -307,7 +322,7 @@ namespace SGBDJOSEPH
 
                     dgvRoles.DataSource = roles;
 
-                    lblNbRoles.Text = "Nombre de rôles : " + total + lignes + TexteEnAttente(ajouts.Count);
+                    lblNbRoles.Text = "Nombre de rôles : " + total + lignes + TexteEnAttente(NombreChangementsEnAttente());
                 }
             }
             finally
@@ -416,7 +431,7 @@ namespace SGBDJOSEPH
 
                     dgvEmployesProjets.DataSource = affectations;
 
-                    lblNbEmployesProjets.Text = "Nombre d'affectations : " + total + lignes + TexteEnAttente(ajouts.Count);
+                    lblNbEmployesProjets.Text = "Nombre d'affectations : " + total + lignes + TexteEnAttente(NombreChangementsEnAttente());
                 }
             }
             finally
@@ -674,7 +689,8 @@ namespace SGBDJOSEPH
             if (grille.CurrentRow == null)
                 return;
 
-            // TODO : remplir la fiche de pageActive avec grille.CurrentRow
+            if (pageActive == panelEmployes && grille.CurrentRow.DataBoundItem is Employe employe)
+                RemplirFicheEmploye(employe);
         }
 
         private void btnEnregistrer_Click(object sender, EventArgs e)
@@ -737,7 +753,7 @@ namespace SGBDJOSEPH
         {
             if (nb == 0)
                 return "";
-            return "   |   " + nb + " ajout(s) en attente : cliquez sur Enregistrer";
+            return "   |   " + nb + " changement(s) en attente : cliquez sur Enregistrer";
         }
 
         // Éléments ajoutés dans contexteModifications mais pas encore enregistrés (Employe, Projet, Role...)
@@ -1094,6 +1110,8 @@ namespace SGBDJOSEPH
 
         private void btnModifier_Click(object sender, EventArgs e)
         {
+            if (pageActive == panelEmployes)
+                ModifierEmploye();
         }
 
         private void btnEffacer_Click(object sender, EventArgs e)
@@ -1113,15 +1131,99 @@ namespace SGBDJOSEPH
         // Ajout d'un employé : on vérifie la saisie, puis on le met en attente du bouton Enregistrer
         private async void AjouterEmploye()
         {
+            if (AfficherErreurs("L'employé n'a pas été ajouté", ErreursFicheEmploye()))
+                return;
+
+            // Clé étrangère : le département choisi doit encore exister
+            if (cboDepartementEmploye.SelectedValue is int idDepartement)
+            {
+                using (var context = new PostgreSQLDbContext())
+                {
+                    if (!await context.Set<Departement>().AnyAsync(d => d.idDepartement == idDepartement))
+                    {
+                        AfficherErreurs("L'employé n'a pas été ajouté",
+                            new List<string> { "- Le département choisi n'existe plus. Rafraîchissez la page." });
+                        return;
+                    }
+                }
+            }
+
+            var employe = new Employe { prenom = "", nom = "" };
+            CopierFicheDans(employe);
+            contexteModifications.Employes.Add(employe);
+
+            ConfirmerAjout("L'employé " + employe.prenom + " " + employe.nom + " a été ajouté.");
+            ViderFicheEmploye();
+            ChargerEmployes();
+        }
+
+        // Modification de l'employé sélectionné : mise en attente du bouton Enregistrer
+        private async void ModifierEmploye()
+        {
+            if (employeSelectionne == null)
+            {
+                MessageBox.Show("Sélectionnez d'abord un employé dans la liste.", "Aucun employé sélectionné",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (AfficherErreurs("L'employé n'a pas été modifié", ErreursFicheEmploye()))
+                return;
+
+            // Clé étrangère : le département choisi doit encore exister
+            if (cboDepartementEmploye.SelectedValue is int idDepartement)
+            {
+                using (var context = new PostgreSQLDbContext())
+                {
+                    if (!await context.Set<Departement>().AnyAsync(d => d.idDepartement == idDepartement))
+                    {
+                        AfficherErreurs("L'employé n'a pas été modifié",
+                            new List<string> { "- Le département choisi n'existe plus. Rafraîchissez la page." });
+                        return;
+                    }
+                }
+            }
+
+            Employe cible;
+            if (employeSelectionne.idEmploye == 0)
+            {
+                // Ajout pas encore enregistré : c'est déjà l'objet gardé par contexteModifications
+                cible = employeSelectionne;
+            }
+            else
+            {
+                // FindAsync cherche d'abord dans contexteModifications, sinon dans la table
+                var trouve = await contexteModifications.Employes.FindAsync(employeSelectionne.idEmploye);
+                if (trouve == null)
+                {
+                    MessageBox.Show("Cet employé n'existe plus. Rafraîchissez la page.", "Modification impossible",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                cible = trouve;
+            }
+
+            CopierFicheDans(cible);
+
+            // EF compare avec les valeurs d'origine : rien n'a changé ?
+            if (contexteModifications.Entry(cible).State == EntityState.Unchanged)
+            {
+                MessageBox.Show("Aucune valeur n'a été changée.", "Modifier",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            MessageBox.Show("L'employé " + cible.prenom + " " + cible.nom + " a été modifié.\n\nCliquez sur Enregistrer pour conserver vos changements.",
+                            "Modification en attente", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            ChargerEmployes();
+        }
+
+        // Vérifie la fiche employé selon les contraintes de la table employes
+        private List<string> ErreursFicheEmploye()
+        {
             string prenom = rtbPrenom.Text.Trim();
             string nom = rtbNom.Text.Trim();
             DateTime dateEmbauche = dtpDateEmbauche.Value.Date;
-            DateTime? dateFinEmploi = null;
-            if (dtpDateFinEmploi.Checked)
-                dateFinEmploi = dtpDateFinEmploi.Value.Date;
-            int? idDepartement = null;
-            if (cboDepartementEmploye.SelectedValue is int id)
-                idDepartement = id;
             decimal salaire = nudSalaire.Value;
 
             List<string> erreurs = new List<string>();
@@ -1139,8 +1241,8 @@ namespace SGBDJOSEPH
                 erreurs.Add("- Le nom contient " + nom.Length + " caractères : le maximum est 255.");
 
             // Règle logique : un emploi ne peut pas finir avant d'avoir commencé
-            if (dateFinEmploi != null && dateFinEmploi < dateEmbauche)
-                erreurs.Add("- La date de fin d'emploi (" + dateFinEmploi.Value.ToShortDateString()
+            if (dtpDateFinEmploi.Checked && dtpDateFinEmploi.Value.Date < dateEmbauche)
+                erreurs.Add("- La date de fin d'emploi (" + dtpDateFinEmploi.Value.ToShortDateString()
                     + ") est avant la date d'embauche (" + dateEmbauche.ToShortDateString() + ").");
 
             // salaire : numeric(12,2) = 10 chiffres avant la virgule, 2 après
@@ -1149,42 +1251,61 @@ namespace SGBDJOSEPH
             else if (salaire > 9999999999.99m)
                 erreurs.Add("- Le salaire dépasse le maximum permis (9 999 999 999,99).");
 
-            if (erreurs.Count > 0)
+            return erreurs;
+        }
+
+        // Copie les valeurs de la fiche dans un employé
+        private void CopierFicheDans(Employe employe)
+        {
+            employe.prenom = rtbPrenom.Text.Trim();
+            employe.nom = rtbNom.Text.Trim();
+            employe.dateEmbauche = dtpDateEmbauche.Value.Date;
+
+            if (dtpDateFinEmploi.Checked)
+                employe.dateFinEmploi = dtpDateFinEmploi.Value.Date;
+            else
+                employe.dateFinEmploi = null;
+
+            if (cboDepartementEmploye.SelectedValue is int idDepartement)
+                employe.idDepartement = idDepartement;
+            else
+                employe.idDepartement = null;
+
+            employe.salaire = nudSalaire.Value;
+        }
+
+        // Affiche dans la fiche l'employé choisi dans la grille
+        private void RemplirFicheEmploye(Employe employe)
+        {
+            employeSelectionne = employe;
+
+            // ID vide pour un ajout pas encore enregistré
+            if (employe.idEmploye == 0)
+                rtbIdEmploye.Text = "";
+            else
+                rtbIdEmploye.Text = employe.idEmploye.ToString();
+
+            rtbPrenom.Text = employe.prenom;
+            rtbNom.Text = employe.nom;
+            dtpDateEmbauche.Value = employe.dateEmbauche;
+
+            if (employe.dateFinEmploi != null)
             {
-                MessageBox.Show("L'employé n'a pas été ajouté :\n\n" + string.Join("\n", erreurs),
-                                "Saisie invalide", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                dtpDateFinEmploi.Value = employe.dateFinEmploi.Value;
+                dtpDateFinEmploi.Checked = true;
+            }
+            else
+            {
+                dtpDateFinEmploi.Value = DateTime.Today;
+                dtpDateFinEmploi.Checked = false;
             }
 
-            // Clé étrangère : le département choisi doit encore exister
-            if (idDepartement != null)
-            {
-                using (var context = new PostgreSQLDbContext())
-                {
-                    if (!await context.Set<Departement>().AnyAsync(d => d.idDepartement == idDepartement))
-                    {
-                        MessageBox.Show("L'employé n'a pas été ajouté :\n\n- Le département choisi n'existe plus. Rafraîchissez la page.",
-                                        "Saisie invalide", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        return;
-                    }
-                }
-            }
+            if (employe.idDepartement != null)
+                cboDepartementEmploye.SelectedValue = employe.idDepartement.Value;
+            else
+                cboDepartementEmploye.SelectedIndex = -1;
 
-            contexteModifications.Employes.Add(new Employe
-            {
-                prenom = prenom,
-                nom = nom,
-                dateEmbauche = dateEmbauche,
-                dateFinEmploi = dateFinEmploi,
-                idDepartement = idDepartement,
-                salaire = salaire
-            });
-
-            MessageBox.Show("L'employé " + prenom + " " + nom + " a été ajouté.\n\nCliquez sur Enregistrer pour conserver vos changements.",
-                            "Ajout en attente", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            ViderFicheEmploye();
-            ChargerEmployes();
+            nudSalaire.Value = Math.Min(employe.salaire ?? 0, nudSalaire.Maximum);
         }
 
         // ID vide pour les lignes en attente : PostgreSQL ne leur a pas encore donné de numéro.
@@ -1201,6 +1322,7 @@ namespace SGBDJOSEPH
         // Bouton Vider : remet la fiche employé à vide
         private void ViderFicheEmploye()
         {
+            employeSelectionne = null;
             rtbIdEmploye.Text = "";
             rtbPrenom.Text = "";
             rtbNom.Text = "";
