@@ -151,7 +151,7 @@ namespace SGBDJOSEPH
                     string lignes = LignesAffichees(employes.Count);
 
                     // Les ajouts en attente s'affichent à la fin de la grille (ID 0 tant qu'ils ne sont pas enregistrés)
-                    var ajouts = EmployesEnAttente();
+                    var ajouts = AjoutsEnAttente<Employe>();
                     employes.AddRange(ajouts);
 
                     dgvEmployes.AutoGenerateColumns = false;
@@ -199,9 +199,15 @@ namespace SGBDJOSEPH
                         .ToListAsync();
 
                     dgvDepartements.AutoGenerateColumns = false;
+                    string lignes = LignesAffichees(departements.Count);
+
+                    // Les ajouts en attente s'affichent à la fin de la grille
+                    var ajouts = AjoutsEnAttente<Departement>();
+                    departements.AddRange(ajouts);
+
                     dgvDepartements.DataSource = departements;
 
-                    lblNbDepartements.Text = "Nombre de départements : " + total + LignesAffichees(departements.Count);
+                    lblNbDepartements.Text = "Nombre de départements : " + total + lignes + TexteEnAttente(ajouts.Count);
                 }
             }
             finally
@@ -243,9 +249,15 @@ namespace SGBDJOSEPH
                         .ToListAsync();
 
                     dgvProjets.AutoGenerateColumns = false;
+                    string lignes = LignesAffichees(projets.Count);
+
+                    // Les ajouts en attente s'affichent à la fin de la grille
+                    var ajouts = AjoutsEnAttente<Projet>();
+                    projets.AddRange(ajouts);
+
                     dgvProjets.DataSource = projets;
 
-                    lblNbProjets.Text = "Nombre de projets : " + total + LignesAffichees(projets.Count);
+                    lblNbProjets.Text = "Nombre de projets : " + total + lignes + TexteEnAttente(ajouts.Count);
                 }
             }
             finally
@@ -287,9 +299,15 @@ namespace SGBDJOSEPH
                         .ToListAsync();
 
                     dgvRoles.AutoGenerateColumns = false;
+                    string lignes = LignesAffichees(roles.Count);
+
+                    // Les ajouts en attente s'affichent à la fin de la grille
+                    var ajouts = AjoutsEnAttente<Role>();
+                    roles.AddRange(ajouts);
+
                     dgvRoles.DataSource = roles;
 
-                    lblNbRoles.Text = "Nombre de rôles : " + total + LignesAffichees(roles.Count);
+                    lblNbRoles.Text = "Nombre de rôles : " + total + lignes + TexteEnAttente(ajouts.Count);
                 }
             }
             finally
@@ -307,6 +325,65 @@ namespace SGBDJOSEPH
             debut = 0;
             ViderRecherche(rtbRechercheEmployesProjets);
             ChargerEmployesProjets();
+            ChargerListesAffectation();
+        }
+
+        // Listes de la fiche affectation : employés (50 à la fois), projets, rôles
+        private async void ChargerListesAffectation()
+        {
+            using (var context = new PostgreSQLDbContext())
+            {
+                cboEmployeAffectation.DisplayMember = "nomComplet";
+                cboEmployeAffectation.ValueMember = "idEmploye";
+                cboEmployeAffectation.DataSource = await context.Employes
+                    .OrderBy(emp => emp.nom)
+                    .ThenBy(emp => emp.prenom)
+                    .Take(50)
+                    .Select(emp => new { emp.idEmploye, nomComplet = emp.prenom + " " + emp.nom })
+                    .ToListAsync();
+
+                cboProjetAffectation.DisplayMember = "nomProjet";
+                cboProjetAffectation.ValueMember = "idProjet";
+                cboProjetAffectation.DataSource = await context.Projets
+                    .OrderBy(p => p.nomProjet)
+                    .ToListAsync();
+
+                cboRoleAffectation.DisplayMember = "nomRole";
+                cboRoleAffectation.ValueMember = "idRole";
+                cboRoleAffectation.DataSource = await context.Roles
+                    .OrderBy(r => r.nomRole)
+                    .ToListAsync();
+
+                ViderFicheAffectation();
+            }
+        }
+
+        // Recherche pendant la frappe dans la liste des employés de la fiche affectation
+        private async void cboEmployeAffectation_TextUpdate(object sender, EventArgs e)
+        {
+            string texte = cboEmployeAffectation.Text;
+
+            using (var context = new PostgreSQLDbContext())
+            {
+                var employes = await context.Employes
+                    .Where(emp => (emp.prenom + " " + emp.nom).ToLower().Contains(texte.ToLower()))
+                    .OrderBy(emp => emp.nom)
+                    .ThenBy(emp => emp.prenom)
+                    .Take(50)
+                    .Select(emp => new { emp.idEmploye, nomComplet = emp.prenom + " " + emp.nom })
+                    .ToListAsync();
+
+                // L'utilisateur a tapé autre chose pendant la requête : on ignore ce résultat
+                if (cboEmployeAffectation.Text != texte)
+                    return;
+
+                cboEmployeAffectation.DataSource = employes;
+                cboEmployeAffectation.SelectedIndex = -1;
+                cboEmployeAffectation.DroppedDown = true;
+                cboEmployeAffectation.Text = texte;
+                cboEmployeAffectation.SelectionStart = texte.Length;
+                Cursor.Current = Cursors.Default;
+            }
         }
 
         private async void ChargerEmployesProjets()
@@ -332,9 +409,15 @@ namespace SGBDJOSEPH
                         .ToListAsync();
 
                     dgvEmployesProjets.AutoGenerateColumns = false;
+                    string lignes = LignesAffichees(affectations.Count);
+
+                    // Les ajouts en attente s'affichent à la fin de la grille
+                    var ajouts = AjoutsEnAttente<EmployeProjet>();
+                    affectations.AddRange(ajouts);
+
                     dgvEmployesProjets.DataSource = affectations;
 
-                    lblNbEmployesProjets.Text = "Nombre d'affectations : " + total + LignesAffichees(affectations.Count);
+                    lblNbEmployesProjets.Text = "Nombre d'affectations : " + total + lignes + TexteEnAttente(ajouts.Count);
                 }
             }
             finally
@@ -538,30 +621,16 @@ namespace SGBDJOSEPH
 
         private void btnAjouter_Click(object sender, EventArgs e)
         {
-            if (pageActive == panelRoles)
-            {
-                // TODO : vider gpRole
-            }
-
             if (pageActive == panelEmployes)
-            {
                 AjouterEmploye();
-            }
             else if (pageActive == panelDepartements)
-            {
-                // TODO : vider gpDepartement
-            }
+                AjouterDepartement();
             else if (pageActive == panelProjets)
-            {
-                // TODO : vider gpProjet
-            }
+                AjouterProjet();
+            else if (pageActive == panelRoles)
+                AjouterRole();
             else if (pageActive == panelEmployesProjets)
-            {
-                // Nouvelle affectation : on peut choisir l'employé et le projet
-                cboEmployeAffectation.Enabled = true;
-                cboProjetAffectation.Enabled = true;
-                // TODO : vider gpEmployeProjet
-            }
+                AjouterAffectation();
         }
 
         private void btnSupprimer_Click(object sender, EventArgs e)
@@ -607,14 +676,6 @@ namespace SGBDJOSEPH
                 return;
 
             // TODO : remplir la fiche de pageActive avec grille.CurrentRow
-
-            if (pageActive == panelEmployesProjets)
-            {
-                // La clé de employes_projets est (id_employe, id_projet) :
-                // pour une affectation existante, seul le rôle peut être modifié.
-                cboEmployeAffectation.Enabled = false;
-                cboProjetAffectation.Enabled = false;
-            }
         }
 
         private void btnEnregistrer_Click(object sender, EventArgs e)
@@ -655,7 +716,21 @@ namespace SGBDJOSEPH
         private void btnEnregistrerModifications_Click(object sender, EventArgs e)
         {
             if (pageActive == panelEmployes)
-                EnregistrerEmployes();
+                EnregistrerChangements(progressBar1, lblChargementEmployes);
+            else if (pageActive == panelDepartements)
+                EnregistrerChangements(progressBarDepartements, lblChargementDepartements);
+            else if (pageActive == panelProjets)
+                EnregistrerChangements(progressBarProjets, lblChargementProjets);
+            else if (pageActive == panelRoles)
+                EnregistrerChangements(progressBarRoles, lblChargementRoles);
+            else if (pageActive == panelEmployesProjets)
+                EnregistrerChangements(progressBarEmployesProjets, lblChargementEmployesProjets);
+            else if (pageActive == panelEmployesParDepartement)
+                EnregistrerChangements(progressBarEmployesParDepartement, lblChargementEmployesParDepartement);
+            else if (pageActive == panelEmployesParProjets)
+                EnregistrerChangements(progressBarEmployesParProjets, lblChargementEmployesParProjets);
+            else if (pageActive == panelProjetsUnEmploye)
+                EnregistrerChangements(progressBarProjetsUnEmploye, lblChargementProjetsUnEmploye);
         }
 
         // Texte ajouté au compteur quand des changements attendent le bouton Enregistrer
@@ -666,17 +741,17 @@ namespace SGBDJOSEPH
             return "   |   " + nb + " ajout(s) en attente : cliquez sur Enregistrer";
         }
 
-        // Employés ajoutés dans contexteModifications mais pas encore enregistrés
-        private List<Employe> EmployesEnAttente()
+        // Éléments ajoutés dans contexteModifications mais pas encore enregistrés (Employe, Projet, Role...)
+        private List<T> AjoutsEnAttente<T>() where T : class
         {
-            return contexteModifications.ChangeTracker.Entries<Employe>()
+            return contexteModifications.ChangeTracker.Entries<T>()
                 .Where(entree => entree.State == EntityState.Added)
                 .Select(entree => entree.Entity)
                 .ToList();
         }
 
         // Envoie à la base tous les changements gardés dans contexteModifications
-        private async void EnregistrerEmployes()
+        private async void EnregistrerChangements(ProgressBar barre, Label lblChargement)
         {
             if (!contexteModifications.ChangeTracker.HasChanges())
             {
@@ -685,7 +760,7 @@ namespace SGBDJOSEPH
                 return;
             }
 
-            DebutChargement(progressBar1, lblChargementEmployes);
+            DebutChargement(barre, lblChargement);
 
             try
             {
@@ -705,10 +780,10 @@ namespace SGBDJOSEPH
             }
             finally
             {
-                FinChargement(progressBar1, lblChargementEmployes);
+                FinChargement(barre, lblChargement);
             }
 
-            ChargerEmployes();
+            ChargerPageActive();
         }
 
         // Traduit l'erreur renvoyée à l'enregistrement en message compréhensible pour l'utilisateur
@@ -1026,6 +1101,14 @@ namespace SGBDJOSEPH
         {
             if (pageActive == panelEmployes)
                 ViderFicheEmploye();
+            else if (pageActive == panelDepartements)
+                ViderFicheDepartement();
+            else if (pageActive == panelProjets)
+                ViderFicheProjet();
+            else if (pageActive == panelRoles)
+                ViderFicheRole();
+            else if (pageActive == panelEmployesProjets)
+                ViderFicheAffectation();
         }
 
         // Ajout d'un employé : on vérifie la saisie, puis on le met en attente du bouton Enregistrer
@@ -1105,10 +1188,11 @@ namespace SGBDJOSEPH
             ChargerEmployes();
         }
 
-        // ID vide pour les employés en attente : PostgreSQL ne leur a pas encore donné de numéro
-        private void dgvEmployes_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        // ID vide pour les lignes en attente : PostgreSQL ne leur a pas encore donné de numéro.
+        // Sert pour Employés, Départements, Projets et Rôles (la 1re colonne est l'ID).
+        private void dgvIdEnAttente_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            if (dgvEmployes.Columns[e.ColumnIndex].DataPropertyName == "idEmploye" && e.Value is int id && id == 0)
+            if (e.ColumnIndex == 0 && e.Value is int id && id == 0)
             {
                 e.Value = "";
                 e.FormattingApplied = true;
@@ -1126,6 +1210,199 @@ namespace SGBDJOSEPH
             dtpDateFinEmploi.Checked = false;
             cboDepartementEmploye.SelectedIndex = -1;
             nudSalaire.Value = 0;
+        }
+
+        // Vérifie un texte obligatoire de type character varying(255)
+        private void VerifierTexte(string valeur, string nomChamp, List<string> erreurs)
+        {
+            if (valeur == "")
+                erreurs.Add("- Le champ « " + nomChamp + " » est obligatoire.");
+            else if (valeur.Length > 255)
+                erreurs.Add("- Le champ « " + nomChamp + " » contient " + valeur.Length + " caractères : le maximum est 255.");
+        }
+
+        // Affiche la liste des erreurs. Retourne true s'il y en a (l'ajout doit être bloqué).
+        private bool AfficherErreurs(string titre, List<string> erreurs)
+        {
+            if (erreurs.Count == 0)
+                return false;
+
+            MessageBox.Show(titre + " :\n\n" + string.Join("\n", erreurs),
+                            "Saisie invalide", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return true;
+        }
+
+        // Message après un ajout réussi dans contexteModifications
+        private void ConfirmerAjout(string texte)
+        {
+            MessageBox.Show(texte + "\n\nCliquez sur Enregistrer pour conserver vos changements.",
+                            "Ajout en attente", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        // ----- Départements
+
+        private void AjouterDepartement()
+        {
+            string nom = rtbNomDepartement.Text.Trim();
+
+            List<string> erreurs = new List<string>();
+            VerifierTexte(nom, "Nom", erreurs);
+
+            if (AfficherErreurs("Le département n'a pas été ajouté", erreurs))
+                return;
+
+            contexteModifications.Set<Departement>().Add(new Departement { nomDepartement = nom });
+
+            ConfirmerAjout("Le département " + nom + " a été ajouté.");
+            ViderFicheDepartement();
+            ChargerDepartements();
+        }
+
+        private void ViderFicheDepartement()
+        {
+            rtbIdDepartement.Text = "";
+            rtbNomDepartement.Text = "";
+        }
+
+        // ----- Projets
+
+        private void AjouterProjet()
+        {
+            string nom = rtbNomProjet.Text.Trim();
+            DateTime dateDebut = dtpDateDebutProjet.Value.Date;
+            DateTime? dateFin = null;
+            if (dtpDateFinProjet.Checked)
+                dateFin = dtpDateFinProjet.Value.Date;
+
+            List<string> erreurs = new List<string>();
+            VerifierTexte(nom, "Nom", erreurs);
+
+            // Règle logique : un projet ne peut pas finir avant d'avoir commencé
+            if (dateFin != null && dateFin < dateDebut)
+                erreurs.Add("- La date de fin (" + dateFin.Value.ToShortDateString()
+                    + ") est avant la date de début (" + dateDebut.ToShortDateString() + ").");
+
+            if (AfficherErreurs("Le projet n'a pas été ajouté", erreurs))
+                return;
+
+            contexteModifications.Projets.Add(new Projet
+            {
+                nomProjet = nom,
+                dateDebut = dateDebut,
+                dateFin = dateFin
+            });
+
+            ConfirmerAjout("Le projet " + nom + " a été ajouté.");
+            ViderFicheProjet();
+            ChargerProjets();
+        }
+
+        private void ViderFicheProjet()
+        {
+            rtbIdProjet.Text = "";
+            rtbNomProjet.Text = "";
+            dtpDateDebutProjet.Value = DateTime.Today;
+            dtpDateFinProjet.Value = DateTime.Today;
+            dtpDateFinProjet.Checked = false;
+        }
+
+        // ----- Rôles
+
+        private void AjouterRole()
+        {
+            string nom = rtbNomRole.Text.Trim();
+
+            List<string> erreurs = new List<string>();
+            VerifierTexte(nom, "Nom", erreurs);
+
+            if (AfficherErreurs("Le rôle n'a pas été ajouté", erreurs))
+                return;
+
+            contexteModifications.Roles.Add(new Role { nomRole = nom });
+
+            ConfirmerAjout("Le rôle " + nom + " a été ajouté.");
+            ViderFicheRole();
+            ChargerRoles();
+        }
+
+        private void ViderFicheRole()
+        {
+            rtbIdRole.Text = "";
+            rtbNomRole.Text = "";
+        }
+
+        // ----- Employés_Projets
+
+        private async void AjouterAffectation()
+        {
+            List<string> erreurs = new List<string>();
+
+            // Les trois colonnes sont obligatoires (clé primaire id_employe + id_projet, et id_role)
+            if (cboEmployeAffectation.SelectedValue is not int idEmploye)
+            {
+                erreurs.Add("- Choisissez un employé dans la liste.");
+                idEmploye = 0;
+            }
+            if (cboProjetAffectation.SelectedValue is not int idProjet)
+            {
+                erreurs.Add("- Choisissez un projet dans la liste.");
+                idProjet = 0;
+            }
+            if (cboRoleAffectation.SelectedValue is not int idRole)
+            {
+                erreurs.Add("- Choisissez un rôle dans la liste.");
+                idRole = 0;
+            }
+
+            if (AfficherErreurs("L'affectation n'a pas été ajoutée", erreurs))
+                return;
+
+            string employe = cboEmployeAffectation.Text;
+            string projet = cboProjetAffectation.Text;
+
+            // Clé primaire (id_employe, id_projet) : déjà ajoutée et pas encore enregistrée ?
+            bool dejaEnAttente = AjoutsEnAttente<EmployeProjet>()
+                .Any(ep => ep.idEmploye == idEmploye && ep.idProjet == idProjet);
+
+            using (var context = new PostgreSQLDbContext())
+            {
+                // Clé primaire : déjà présente dans la table ?
+                if (dejaEnAttente || await context.EmployesProjets.AnyAsync(ep => ep.idEmploye == idEmploye && ep.idProjet == idProjet))
+                    erreurs.Add("- " + employe + " est déjà affecté au projet " + projet
+                        + ". Un employé n'a qu'un seul rôle par projet : modifiez son rôle à la place.");
+
+                // Clés étrangères : l'employé, le projet et le rôle doivent encore exister
+                if (!await context.Employes.AnyAsync(emp => emp.idEmploye == idEmploye))
+                    erreurs.Add("- L'employé choisi n'existe plus. Rafraîchissez la page.");
+                if (!await context.Projets.AnyAsync(p => p.idProjet == idProjet))
+                    erreurs.Add("- Le projet choisi n'existe plus. Rafraîchissez la page.");
+                if (!await context.Roles.AnyAsync(r => r.idRole == idRole))
+                    erreurs.Add("- Le rôle choisi n'existe plus. Rafraîchissez la page.");
+            }
+
+            if (AfficherErreurs("L'affectation n'a pas été ajoutée", erreurs))
+                return;
+
+            contexteModifications.EmployesProjets.Add(new EmployeProjet
+            {
+                idEmploye = idEmploye,
+                idProjet = idProjet,
+                idRole = idRole
+            });
+
+            ConfirmerAjout(employe + " a été affecté au projet " + projet + ".");
+            ViderFicheAffectation();
+            ChargerEmployesProjets();
+        }
+
+        private void ViderFicheAffectation()
+        {
+            cboEmployeAffectation.Enabled = true;
+            cboProjetAffectation.Enabled = true;
+            cboEmployeAffectation.SelectedIndex = -1;
+            cboEmployeAffectation.Text = "";
+            cboProjetAffectation.SelectedIndex = -1;
+            cboRoleAffectation.SelectedIndex = -1;
         }
 
         private void btnRetirerEmployeDepartement_Click(object sender, EventArgs e)

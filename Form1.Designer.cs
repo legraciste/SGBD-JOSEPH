@@ -953,7 +953,7 @@
             dgvEmployes.Size = new Size(641, 486);
             dgvEmployes.TabIndex = 11;
             dgvEmployes.SelectionChanged += dgvTable_SelectionChanged;
-            dgvEmployes.CellFormatting += dgvEmployes_CellFormatting;
+            dgvEmployes.CellFormatting += dgvIdEnAttente_CellFormatting;
             // 
             // idEmploye
             // 
@@ -1539,13 +1539,14 @@
             // 
             // cboEmployeAffectation
             // 
-            cboEmployeAffectation.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboEmployeAffectation.DropDownStyle = ComboBoxStyle.DropDown;
             cboEmployeAffectation.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cboEmployeAffectation.FormattingEnabled = true;
             cboEmployeAffectation.Location = new Point(140, 50);
             cboEmployeAffectation.Name = "cboEmployeAffectation";
             cboEmployeAffectation.Size = new Size(205, 25);
             cboEmployeAffectation.TabIndex = 1;
+            cboEmployeAffectation.TextUpdate += cboEmployeAffectation_TextUpdate;
             // 
             // lblProjetAffectation
             // 
@@ -2057,6 +2058,7 @@
             dgvProjets.Size = new Size(641, 486);
             dgvProjets.TabIndex = 11;
             dgvProjets.SelectionChanged += dgvTable_SelectionChanged;
+            dgvProjets.CellFormatting += dgvIdEnAttente_CellFormatting;
             // 
             // colProjetsId
             // 
@@ -2393,6 +2395,7 @@
             dgvDepartements.Size = new Size(641, 486);
             dgvDepartements.TabIndex = 11;
             dgvDepartements.SelectionChanged += dgvTable_SelectionChanged;
+            dgvDepartements.CellFormatting += dgvIdEnAttente_CellFormatting;
             // 
             // colDepartementsId
             // 
@@ -2917,6 +2920,7 @@
             dgvRoles.Size = new Size(641, 486);
             dgvRoles.TabIndex = 11;
             dgvRoles.SelectionChanged += dgvTable_SelectionChanged;
+            dgvRoles.CellFormatting += dgvIdEnAttente_CellFormatting;
             // 
             // colRolesId
             // 
