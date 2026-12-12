@@ -138,4 +138,49 @@
   <metadata name="salaire.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
+  <metadata name="idEmploye.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="prenomEmploye.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="nomEmploye.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="dateEmbauche.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="dateFinEmploi.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="idDepartement.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="salaire.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="lblTexteAccueil.Text" xml:space="preserve">
+    <value>Cette application permet de consulter et de gérer les données de l'entreprise : les employés, les départements, les projets, les rôles et les affectations des employés aux projets.
+
+Pour commencer, choisissez une page dans le menu de gauche.
+
+LES TABLES
+•  Employés : prénom, nom, dates d'embauche et de fin d'emploi, département et salaire.
+•  Départements, Projets et Rôles : la liste de chacun, avec leurs informations.
+•  Employés_Projets : quel employé travaille sur quel projet, et avec quel rôle.
+
+LES VUES
+•  Employés par département : les employés d'un département choisi.
+•  Employés par projet : les employés affectés à un projet choisi.
+•  Projets d'un employé : les projets d'un employé choisi (tapez son nom pour le trouver).
+
+COMMENT ÇA MARCHE
+•  Cliquez sur une ligne de la liste : ses informations s'affichent dans la fiche à droite.
+•  Ajouter, Modifier et Supprimer préparent vos changements. Ils sont conservés seulement quand vous cliquez sur Enregistrer.
+•  Si vous quittez une page ou l'application sans enregistrer, un avertissement s'affiche.
+•  Vider efface la fiche pour saisir un nouvel élément.
+•  Une saisie invalide est refusée, avec un message qui explique quoi corriger.
+•  La barre de recherche trouve un élément par son ID.
+•  La liste affiche 10 000 lignes à la fois : les boutons |&lt;  ❮❮  ❮  ❯  ❯❯  &gt;| permettent de naviguer.</value>
+  </data>
 </root>
