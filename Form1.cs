@@ -328,53 +328,52 @@ namespace SGBDJOSEPH
             ChargerListesAffectation();
         }
 
-        // Listes de la fiche affectation : employés (50 à la fois), projets, rôles
+        // Listes de la fiche affectation, par ID comme la table : employés (50 à la fois), projets, rôles
         private async void ChargerListesAffectation()
         {
             using (var context = new PostgreSQLDbContext())
             {
-                cboEmployeAffectation.DisplayMember = "nomComplet";
+                cboEmployeAffectation.DisplayMember = "idEmploye";
                 cboEmployeAffectation.ValueMember = "idEmploye";
                 cboEmployeAffectation.DataSource = await context.Employes
-                    .OrderBy(emp => emp.nom)
-                    .ThenBy(emp => emp.prenom)
+                    .OrderBy(emp => emp.idEmploye)
                     .Take(50)
-                    .Select(emp => new { emp.idEmploye, nomComplet = emp.prenom + " " + emp.nom })
+                    .Select(emp => new { emp.idEmploye })
                     .ToListAsync();
 
-                cboProjetAffectation.DisplayMember = "nomProjet";
+                cboProjetAffectation.DisplayMember = "idProjet";
                 cboProjetAffectation.ValueMember = "idProjet";
                 cboProjetAffectation.DataSource = await context.Projets
-                    .OrderBy(p => p.nomProjet)
+                    .OrderBy(p => p.idProjet)
                     .ToListAsync();
 
-                cboRoleAffectation.DisplayMember = "nomRole";
+                cboRoleAffectation.DisplayMember = "idRole";
                 cboRoleAffectation.ValueMember = "idRole";
                 cboRoleAffectation.DataSource = await context.Roles
-                    .OrderBy(r => r.nomRole)
+                    .OrderBy(r => r.idRole)
                     .ToListAsync();
 
                 ViderFicheAffectation();
             }
         }
 
-        // Recherche pendant la frappe dans la liste des employés de la fiche affectation
+        // Recherche pendant la frappe dans la liste des employés de la fiche affectation :
+        // les ID qui commencent par les chiffres tapés (ex. 12 -> 12, 120, 1203...)
         private async void cboEmployeAffectation_TextUpdate(object sender, EventArgs e)
         {
-            string texte = cboEmployeAffectation.Text;
+            string texte = cboEmployeAffectation.Text.Trim();
 
             using (var context = new PostgreSQLDbContext())
             {
                 var employes = await context.Employes
-                    .Where(emp => (emp.prenom + " " + emp.nom).ToLower().Contains(texte.ToLower()))
-                    .OrderBy(emp => emp.nom)
-                    .ThenBy(emp => emp.prenom)
+                    .Where(emp => emp.idEmploye.ToString().StartsWith(texte))
+                    .OrderBy(emp => emp.idEmploye)
                     .Take(50)
-                    .Select(emp => new { emp.idEmploye, nomComplet = emp.prenom + " " + emp.nom })
+                    .Select(emp => new { emp.idEmploye })
                     .ToListAsync();
 
                 // L'utilisateur a tapé autre chose pendant la requête : on ignore ce résultat
-                if (cboEmployeAffectation.Text != texte)
+                if (cboEmployeAffectation.Text.Trim() != texte)
                     return;
 
                 cboEmployeAffectation.DataSource = employes;
@@ -1357,8 +1356,6 @@ namespace SGBDJOSEPH
             if (AfficherErreurs("L'affectation n'a pas été ajoutée", erreurs))
                 return;
 
-            string employe = cboEmployeAffectation.Text;
-            string projet = cboProjetAffectation.Text;
 
             // Clé primaire (id_employe, id_projet) : déjà ajoutée et pas encore enregistrée ?
             bool dejaEnAttente = AjoutsEnAttente<EmployeProjet>()
@@ -1368,7 +1365,7 @@ namespace SGBDJOSEPH
             {
                 // Clé primaire : déjà présente dans la table ?
                 if (dejaEnAttente || await context.EmployesProjets.AnyAsync(ep => ep.idEmploye == idEmploye && ep.idProjet == idProjet))
-                    erreurs.Add("- " + employe + " est déjà affecté au projet " + projet
+                    erreurs.Add("- L'employé " + idEmploye + " est déjà affecté au projet " + idProjet
                         + ". Un employé n'a qu'un seul rôle par projet : modifiez son rôle à la place.");
 
                 // Clés étrangères : l'employé, le projet et le rôle doivent encore exister
@@ -1390,7 +1387,7 @@ namespace SGBDJOSEPH
                 idRole = idRole
             });
 
-            ConfirmerAjout(employe + " a été affecté au projet " + projet + ".");
+            ConfirmerAjout("L'employé " + idEmploye + " a été affecté au projet " + idProjet + " avec le rôle " + idRole + ".");
             ViderFicheAffectation();
             ChargerEmployesProjets();
         }
