@@ -611,7 +611,7 @@ namespace SGBDJOSEPH
                         .OrderBy(emp => emp.nom)
                         .ThenBy(emp => emp.prenom)
                         .Take(50)
-                        .Select(emp => new { emp.idEmploye, nomComplet = emp.prenom + " " + emp.nom })
+                        .Select(emp => new { emp.idEmploye, nomComplet = emp.idEmploye + " - " + emp.prenom + " " + emp.nom })
                         .ToListAsync();
 
                     // Aucun choix au départ : les projets se chargent quand l'utilisateur choisit un employé
@@ -1372,7 +1372,7 @@ namespace SGBDJOSEPH
             }
         }
 
-        // Recherche pendant la frappe : seulement 50 employés dans la liste à la fois
+        // Recherche pendant la frappe (par ID ou par nom) : seulement 50 employés dans la liste à la fois
         private async void cboFiltreEmploye_TextUpdate(object sender, EventArgs e)
         {
             string texte = cboFiltreEmploye.Text;
@@ -1380,11 +1380,11 @@ namespace SGBDJOSEPH
             using (var context = new PostgreSQLDbContext())
             {
                 var employes = await context.Employes
-                    .Where(emp => (emp.prenom + " " + emp.nom).ToLower().Contains(texte.ToLower()))
+                    .Where(emp => (emp.idEmploye.ToString() + " " + emp.prenom + " " + emp.nom).ToLower().Contains(texte.ToLower()))
                     .OrderBy(emp => emp.nom)
                     .ThenBy(emp => emp.prenom)
                     .Take(50)
-                    .Select(emp => new { emp.idEmploye, nomComplet = emp.prenom + " " + emp.nom })
+                    .Select(emp => new { emp.idEmploye, nomComplet = emp.idEmploye + " - " + emp.prenom + " " + emp.nom })
                     .ToListAsync();
 
                 // L'utilisateur a tapé autre chose pendant la requête : on ignore ce résultat
@@ -2563,7 +2563,7 @@ namespace SGBDJOSEPH
             cboRoleAssignationProjet.SelectedIndex = -1;
         }
 
-        // Employés pas encore affectés au projet affiché, 50 à la fois (recherche par nom)
+        // Employés pas encore affectés au projet affiché, 50 à la fois (recherche par ID ou par nom)
         private async void ChargerEmployesDisponibles(string texte, bool ouvrirListe)
         {
             if (cboFiltreProjet.SelectedValue is not int idProjet)
@@ -2573,11 +2573,11 @@ namespace SGBDJOSEPH
             {
                 var employes = await context.Employes
                     .Where(emp => !emp.employesProjets.Any(ep => ep.idProjet == idProjet))
-                    .Where(emp => (emp.prenom + " " + emp.nom).ToLower().Contains(texte.ToLower()))
+                    .Where(emp => (emp.idEmploye.ToString() + " " + emp.prenom + " " + emp.nom).ToLower().Contains(texte.ToLower()))
                     .OrderBy(emp => emp.nom)
                     .ThenBy(emp => emp.prenom)
                     .Take(50)
-                    .Select(emp => new { emp.idEmploye, nomComplet = emp.prenom + " " + emp.nom })
+                    .Select(emp => new { emp.idEmploye, nomComplet = emp.idEmploye + " - " + emp.prenom + " " + emp.nom })
                     .ToListAsync();
 
                 // L'utilisateur a tapé autre chose pendant la requête : on ignore ce résultat
