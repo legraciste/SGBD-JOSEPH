@@ -3824,6 +3824,7 @@
             lblTexteAccueil.Size = new Size(920, 640);
             lblTexteAccueil.TabIndex = 9;
             lblTexteAccueil.Text = resources.GetString("lblTexteAccueil.Text");
+            lblTexteAccueil.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panelEnTete
             // 

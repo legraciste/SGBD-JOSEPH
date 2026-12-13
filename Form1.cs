@@ -1,5 +1,5 @@
 /*
-    Auteur : Prénom Nom
+    Auteur : Joseph Legraciste Kamdem
     Projet : SGBD - Joseph
     Date de dernière mise à jour : 12 décembre 2026
 
