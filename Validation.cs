@@ -99,5 +99,77 @@ namespace SGBDJOSEPH
             // nom_role : character varying(255), obligatoire
             return ValiderTexte(role.nomRole, "Nom", signalerErreur);
         }
+
+        // Table employes_projets : les trois colonnes sont obligatoires (not null)
+        public static bool ValiderAffectation(int? idEmploye, int? idProjet, int? idRole, Action<string> signalerErreur)
+        {
+            bool valide = true;
+
+            if (idEmploye == null)
+            {
+                signalerErreur("Choisissez un employé dans la liste.");
+                valide = false;
+            }
+            if (idProjet == null)
+            {
+                signalerErreur("Choisissez un projet dans la liste.");
+                valide = false;
+            }
+            if (!ValiderChoixRole(idRole, signalerErreur))
+                valide = false;
+
+            return valide;
+        }
+
+        // Clé primaire (id_employe, id_projet) : un employé n'a qu'un seul rôle par projet
+        public static bool ValiderAffectationUnique(bool dejaAffecte, int idEmploye, int idProjet, Action<string> signalerErreur)
+        {
+            if (dejaAffecte)
+            {
+                signalerErreur("L'employé " + idEmploye + " est déjà affecté au projet " + idProjet
+                    + ". Un employé n'a qu'un seul rôle par projet : modifiez son rôle à la place.");
+                return false;
+            }
+            return true;
+        }
+
+        // id_role : obligatoire (modification du rôle d'une affectation)
+        public static bool ValiderChoixRole(int? idRole, Action<string> signalerErreur)
+        {
+            if (idRole == null)
+            {
+                signalerErreur("Choisissez un rôle dans la liste.");
+                return false;
+            }
+            return true;
+        }
+
+        // Déplacement d'un employé : un département de destination différent de l'actuel
+        public static bool ValiderDeplacement(int? idCible, int? idDepartementActuel, string nomCible, Action<string> signalerErreur)
+        {
+            if (idCible == null)
+            {
+                signalerErreur("Choisissez le département de destination dans « Déplacer vers ».");
+                return false;
+            }
+            if (idCible == idDepartementActuel)
+            {
+                signalerErreur("L'employé est déjà dans le département " + nomCible + ".");
+                return false;
+            }
+            return true;
+        }
+
+        // Clé étrangère : l'élément choisi doit encore exister dans sa table.
+        // L'interface fait la recherche dans la base et transmet le résultat.
+        public static bool ValiderExistence(bool existe, string elementChoisi, Action<string> signalerErreur)
+        {
+            if (!existe)
+            {
+                signalerErreur(elementChoisi + " n'existe plus. Rafraîchissez la page.");
+                return false;
+            }
+            return true;
+        }
     }
 }

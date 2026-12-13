@@ -31,6 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             panelMenu = new Panel();
             panel1 = new Panel();
+            label1 = new Label();
             btnEmployes = new Button();
             lblMenu = new Label();
             btnDepartements = new Button();
@@ -325,7 +326,6 @@
             lblTexteAccueil = new Label();
             panelEnTete = new Panel();
             lblTitreApplication = new Label();
-            label1 = new Label();
             panelMenu.SuspendLayout();
             panel1.SuspendLayout();
             panelContenu.SuspendLayout();
@@ -395,6 +395,15 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(269, 100);
             panel1.TabIndex = 1;
+            // 
+            // label1
+            // 
+            label1.Font = new Font("Goudy Stout", 10F, FontStyle.Bold);
+            label1.Location = new Point(3, 20);
+            label1.Name = "label1";
+            label1.Size = new Size(259, 61);
+            label1.TabIndex = 0;
+            label1.Text = "Mini-système de gestion de base de données";
             // 
             // btnEmployes
             // 
@@ -1125,6 +1134,7 @@
             dgvEmployesAssignes.ReadOnly = true;
             dgvEmployesAssignes.Size = new Size(641, 486);
             dgvEmployesAssignes.TabIndex = 3;
+            dgvEmployesAssignes.DataBindingComplete += dgvSansSelection_DataBindingComplete;
             dgvEmployesAssignes.SelectionChanged += dgvEmployesAssignes_SelectionChanged;
             // 
             // colEmpAssId
@@ -1411,13 +1421,13 @@
             // 
             // cboEmployesDisponibles
             // 
-            cboEmployesDisponibles.DropDownStyle = ComboBoxStyle.DropDownList;
             cboEmployesDisponibles.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cboEmployesDisponibles.FormattingEnabled = true;
             cboEmployesDisponibles.Location = new Point(140, 43);
             cboEmployesDisponibles.Name = "cboEmployesDisponibles";
             cboEmployesDisponibles.Size = new Size(205, 25);
             cboEmployesDisponibles.TabIndex = 1;
+            cboEmployesDisponibles.TextUpdate += cboEmployesDisponibles_TextUpdate;
             // 
             // lblRoleAssignationEmploye
             // 
@@ -3113,6 +3123,7 @@
             dgvProjetsAssignes.ReadOnly = true;
             dgvProjetsAssignes.Size = new Size(641, 486);
             dgvProjetsAssignes.TabIndex = 3;
+            dgvProjetsAssignes.DataBindingComplete += dgvSansSelection_DataBindingComplete;
             dgvProjetsAssignes.SelectionChanged += dgvProjetsAssignes_SelectionChanged;
             // 
             // colProjAssId
@@ -3836,15 +3847,6 @@
             lblTitreApplication.TabIndex = 0;
             lblTitreApplication.Text = "SGBD - Joseph";
             lblTitreApplication.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // label1
-            // 
-            label1.Font = new Font("Segoe UI Black", 13F, FontStyle.Bold);
-            label1.Location = new Point(27, 18);
-            label1.Name = "label1";
-            label1.Size = new Size(215, 61);
-            label1.TabIndex = 0;
-            label1.Text = "Système de gestion de base de données mini";
             // 
             // Form1
             // 
