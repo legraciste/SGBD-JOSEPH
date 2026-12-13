@@ -1,5 +1,5 @@
-/*********************************************************************************
-    Auteur : Joseph Legraciste
+/*
+    Auteur : Prénom Nom
     Projet : SGBD - Joseph
     Date de dernière mise à jour : 12 décembre 2026
 
@@ -9,7 +9,7 @@
     modifier et supprimer les employés, départements, projets, rôles et
     affectations, en respectant les contraintes de la base. Les changements
     sont envoyés à la base avec le bouton Enregistrer.
-**********************************************************************************/
+*/
 
 /*
     Choix de la programmation asynchrone (async / await)
@@ -802,9 +802,22 @@ namespace SGBDJOSEPH
                 SupprimerAffectation();
         }
 
+        // Rafraîchir : relit les données de la page affichée dans la base.
+        // La page de 10 000 lignes et la recherche restent les mêmes, et les changements
+        // en attente (pas encore enregistrés) restent affichés.
         private void btnRafraichir_Click(object sender, EventArgs e)
         {
-            // TODO : recharger la table de pageActive
+            ChargerPageActive();
+
+            // Listes de choix de la page, qui ont pu changer dans la base
+            if (pageActive == panelEmployes)
+                ChargerListeDepartementsEmploye();
+            else if (pageActive == panelEmployesProjets)
+                ChargerListesAffectation();
+            else if (pageActive == panelEmployesParProjets)
+                ChargerEmployesDisponibles("", false);
+            else if (pageActive == panelProjetsUnEmploye)
+                ChargerProjetsDisponibles();
         }
 
         private void dgvTable_SelectionChanged(object sender, EventArgs e)
