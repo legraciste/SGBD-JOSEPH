@@ -1,3 +1,58 @@
+/*********************************************************************************
+    Auteur : Joseph Legraciste
+    Projet : SGBD - Joseph
+    Date de dernière mise à jour : 12 décembre 2026
+
+    Description :
+    Application Windows Forms (.NET 10) de gestion des données de l'entreprise
+    (PostgreSQL, Entity Framework Core). Elle permet de consulter, ajouter,
+    modifier et supprimer les employés, départements, projets, rôles et
+    affectations, en respectant les contraintes de la base. Les changements
+    sont envoyés à la base avec le bouton Enregistrer.
+**********************************************************************************/
+
+/*
+    Choix de la programmation asynchrone (async / await)
+
+    Les traitements longs de ce programme sont les requêtes envoyées à la base
+    PostgreSQL. Pendant ces requêtes, le programme ne calcule rien : il attend
+    seulement la réponse du serveur. C'est une attente d'entrée/sortie, pas un
+    calcul qui occupe le processeur.
+
+    Pourquoi async / await plutôt que du multithreading :
+
+    - Avec await, l'attente ne bloque pas le thread de l'interface. La fenêtre
+      reste réactive pendant le chargement : on peut cliquer, faire défiler, et
+      la barre de chargement s'anime.
+
+    - Aucun thread supplémentaire n'est créé pour attendre. Un thread ou un
+      BackgroundWorker serait bloqué à ne rien faire pendant la requête.
+
+    - Après un await, le code reprend sur le thread de l'interface. On peut
+      donc remplir directement les DataGridView, les ComboBox et les labels,
+      sans Invoke ni synchronisation entre threads.
+
+    - EF Core fournit déjà les méthodes asynchrones nécessaires : ToListAsync,
+      CountAsync, AnyAsync, FindAsync et SaveChangesAsync.
+
+    - Le multithreading serait utile pour un gros calcul fait par le
+      processeur, ce qui n'est pas le cas ici.
+
+    Règles suivies dans le programme :
+
+    - Les gestionnaires d'événements (clics, sélections) sont en async void,
+      la seule forme permise pour un événement WinForms.
+
+    - Un DbContext ne peut pas faire deux requêtes en même temps. Chaque
+      chargement utilise donc son propre contexte (using), et un contexte
+      séparé (contexteModifications) garde les ajouts, modifications et
+      suppressions jusqu'au bouton Enregistrer.
+
+    - DebutChargement et FinChargement, placés dans un try / finally, affichent
+      la barre de chargement pendant chaque requête et l'arrêtent même en cas
+      d'erreur.
+*/
+
 using CorrigeEF;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -32,6 +87,11 @@ namespace SGBDJOSEPH
 
         // Employé sélectionné sur la page Employés par département
         private Employe? employeSelectionneDep = null;
+
+        // Noms affichés à côté des ID dans la grille Employés_Projets (« ID - Nom »)
+        private Dictionary<int, string> nomsEmployesAffectation = new Dictionary<int, string>();
+        private Dictionary<int, string> nomsProjetsAffectation = new Dictionary<int, string>();
+        private Dictionary<int, string> nomsRolesAffectation = new Dictionary<int, string>();
 
         // Ligne sélectionnée sur les pages Employés par projet et Projets d'un employé
         private LigneAffectation? ligneEmployeProjetSel = null;
@@ -390,32 +450,34 @@ namespace SGBDJOSEPH
         {
             using (var context = new PostgreSQLDbContext())
             {
-                cboEmployeAffectation.DisplayMember = "idEmploye";
+                // Affichage « ID - Nom » : l'ID comme dans la table, le nom pour reconnaître l'élément
+                cboEmployeAffectation.DisplayMember = "texte";
                 cboEmployeAffectation.ValueMember = "idEmploye";
                 cboEmployeAffectation.DataSource = await context.Employes
                     .OrderBy(emp => emp.idEmploye)
                     .Take(50)
-                    .Select(emp => new { emp.idEmploye })
+                    .Select(emp => new { emp.idEmploye, texte = emp.idEmploye + " - " + emp.prenom + " " + emp.nom })
                     .ToListAsync();
 
-                cboProjetAffectation.DisplayMember = "idProjet";
+                cboProjetAffectation.DisplayMember = "texte";
                 cboProjetAffectation.ValueMember = "idProjet";
                 cboProjetAffectation.DataSource = await context.Projets
                     .OrderBy(p => p.idProjet)
+                    .Select(p => new { p.idProjet, texte = p.idProjet + " - " + p.nomProjet })
                     .ToListAsync();
 
-                cboRoleAffectation.DisplayMember = "idRole";
+                cboRoleAffectation.DisplayMember = "texte";
                 cboRoleAffectation.ValueMember = "idRole";
                 cboRoleAffectation.DataSource = await context.Roles
                     .OrderBy(r => r.idRole)
+                    .Select(r => new { r.idRole, texte = r.idRole + " - " + r.nomRole })
                     .ToListAsync();
 
                 ViderFicheAffectation();
             }
         }
 
-        // Recherche pendant la frappe dans la liste des employés de la fiche affectation :
-        // les ID qui commencent par les chiffres tapés (ex. 12 -> 12, 120, 1203...)
+        // Recherche pendant la frappe dans la liste des employés de la fiche affectation (par ID ou par nom)
         private async void cboEmployeAffectation_TextUpdate(object sender, EventArgs e)
         {
             string texte = cboEmployeAffectation.Text.Trim();
@@ -423,10 +485,10 @@ namespace SGBDJOSEPH
             using (var context = new PostgreSQLDbContext())
             {
                 var employes = await context.Employes
-                    .Where(emp => emp.idEmploye.ToString().StartsWith(texte))
+                    .Where(emp => (emp.idEmploye.ToString() + " " + emp.prenom + " " + emp.nom).ToLower().Contains(texte.ToLower()))
                     .OrderBy(emp => emp.idEmploye)
                     .Take(50)
-                    .Select(emp => new { emp.idEmploye })
+                    .Select(emp => new { emp.idEmploye, texte = emp.idEmploye + " - " + emp.prenom + " " + emp.nom })
                     .ToListAsync();
 
                 // L'utilisateur a tapé autre chose pendant la requête : on ignore ce résultat
@@ -476,6 +538,21 @@ namespace SGBDJOSEPH
 
                     // Les lignes supprimées et pas encore enregistrées ne s'affichent plus
                     RetirerSupprimes(affectations, (a, b) => a.idEmploye == b.idEmploye && a.idProjet == b.idProjet);
+
+                    // Noms des employés, projets et rôles des lignes affichées, pour afficher « ID - Nom »
+                    var idsEmployes = affectations.Select(ep => ep.idEmploye).Distinct().ToList();
+                    var idsProjets = affectations.Select(ep => ep.idProjet).Distinct().ToList();
+                    var idsRoles = affectations.Select(ep => ep.idRole).Distinct().ToList();
+
+                    nomsEmployesAffectation = await context.Employes
+                        .Where(emp => idsEmployes.Contains(emp.idEmploye))
+                        .ToDictionaryAsync(emp => emp.idEmploye, emp => emp.prenom + " " + emp.nom);
+                    nomsProjetsAffectation = await context.Projets
+                        .Where(p => idsProjets.Contains(p.idProjet))
+                        .ToDictionaryAsync(p => p.idProjet, p => p.nomProjet);
+                    nomsRolesAffectation = await context.Roles
+                        .Where(r => idsRoles.Contains(r.idRole))
+                        .ToDictionaryAsync(r => r.idRole, r => r.nomRole);
 
                     dgvEmployesProjets.DataSource = affectations;
 
@@ -1701,6 +1778,29 @@ namespace SGBDJOSEPH
             employe.salaire = nudSalaire.Value;
         }
 
+        // Grille Employés_Projets : affiche « ID - Nom » au lieu de l'ID seul (la valeur reste l'ID)
+        private void dgvEmployesProjets_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.Value is not int id)
+                return;
+
+            string colonne = dgvEmployesProjets.Columns[e.ColumnIndex].DataPropertyName;
+
+            Dictionary<int, string>? noms = null;
+            if (colonne == "idEmploye")
+                noms = nomsEmployesAffectation;
+            else if (colonne == "idProjet")
+                noms = nomsProjetsAffectation;
+            else if (colonne == "idRole")
+                noms = nomsRolesAffectation;
+
+            if (noms != null && noms.TryGetValue(id, out string? nom))
+            {
+                e.Value = id + " - " + nom;
+                e.FormattingApplied = true;
+            }
+        }
+
         // Après chaque chargement : aucune ligne sélectionnée au départ (grilles des pages de tables)
         private void dgvSansSelection_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
@@ -2504,18 +2604,30 @@ namespace SGBDJOSEPH
         // ----- Modification d'une affectation (Employés_Projets)
         // La clé primaire (id_employe, id_projet) ne change pas : seul id_role peut être modifié.
 
-        private void RemplirFicheAffectation(EmployeProjet affectation)
+        private async void RemplirFicheAffectation(EmployeProjet affectation)
         {
             affectationSelectionnee = affectation;
 
-            // La liste des employés n'en contient que 50 : on écrit l'ID directement
-            cboEmployeAffectation.SelectedIndex = -1;
-            cboEmployeAffectation.Text = affectation.idEmploye.ToString();
             cboProjetAffectation.SelectedValue = affectation.idProjet;
             cboRoleAffectation.SelectedValue = affectation.idRole;
-
             cboEmployeAffectation.Enabled = false;
             cboProjetAffectation.Enabled = false;
+
+            // La liste des employés n'en contient que 50 : on écrit directement « ID - Prénom Nom »
+            cboEmployeAffectation.SelectedIndex = -1;
+            cboEmployeAffectation.Text = affectation.idEmploye.ToString();
+
+            using (var context = new PostgreSQLDbContext())
+            {
+                string? nomComplet = await context.Employes
+                    .Where(emp => emp.idEmploye == affectation.idEmploye)
+                    .Select(emp => emp.prenom + " " + emp.nom)
+                    .FirstOrDefaultAsync();
+
+                // L'utilisateur a choisi une autre ligne pendant la requête : on ne change rien
+                if (affectationSelectionnee == affectation && nomComplet != null)
+                    cboEmployeAffectation.Text = affectation.idEmploye + " - " + nomComplet;
+            }
         }
 
         private async void ModifierRoleAffectation()

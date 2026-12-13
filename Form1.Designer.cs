@@ -2243,27 +2243,28 @@
             dgvEmployesProjets.ReadOnly = true;
             dgvEmployesProjets.Size = new Size(641, 486);
             dgvEmployesProjets.TabIndex = 11;
+            dgvEmployesProjets.CellFormatting += dgvEmployesProjets_CellFormatting;
             dgvEmployesProjets.DataBindingComplete += dgvSansSelection_DataBindingComplete;
             dgvEmployesProjets.SelectionChanged += dgvTable_SelectionChanged;
             // 
             // colEmployesProjetsIdEmploye
             // 
             colEmployesProjetsIdEmploye.DataPropertyName = "idEmploye";
-            colEmployesProjetsIdEmploye.HeaderText = "ID_Employé";
+            colEmployesProjetsIdEmploye.HeaderText = "Employé";
             colEmployesProjetsIdEmploye.Name = "colEmployesProjetsIdEmploye";
             colEmployesProjetsIdEmploye.ReadOnly = true;
             // 
             // colEmployesProjetsIdProjet
             // 
             colEmployesProjetsIdProjet.DataPropertyName = "idProjet";
-            colEmployesProjetsIdProjet.HeaderText = "ID_Projet";
+            colEmployesProjetsIdProjet.HeaderText = "Projet";
             colEmployesProjetsIdProjet.Name = "colEmployesProjetsIdProjet";
             colEmployesProjetsIdProjet.ReadOnly = true;
             // 
             // colEmployesProjetsIdRole
             // 
             colEmployesProjetsIdRole.DataPropertyName = "idRole";
-            colEmployesProjetsIdRole.HeaderText = "ID_Rôle";
+            colEmployesProjetsIdRole.HeaderText = "Rôle";
             colEmployesProjetsIdRole.Name = "colEmployesProjetsIdRole";
             colEmployesProjetsIdRole.ReadOnly = true;
             // 
