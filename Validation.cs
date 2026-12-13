@@ -160,6 +160,29 @@ namespace SGBDJOSEPH
             return true;
         }
 
+        // Contrainte d'unicité sur un nom (ex. projets.nom_projet).
+        // L'interface cherche le nom dans la base et transmet le résultat.
+        public static bool ValiderNomUnique(bool nomDejaUtilise, string element, string nom, Action<string> signalerErreur)
+        {
+            if (nomDejaUtilise)
+            {
+                signalerErreur(element + " porte déjà le nom « " + nom + " ». Ce nom doit être unique.");
+                return false;
+            }
+            return true;
+        }
+
+        // Contrainte d'unicité sur le couple (prénom, nom) de la table employes (uq_nom_complet)
+        public static bool ValiderNomCompletUnique(bool dejaUtilise, string element, string prenom, string nom, Action<string> signalerErreur)
+        {
+            if (dejaUtilise)
+            {
+                signalerErreur(element + " s'appelle déjà « " + prenom + " " + nom + " ». Le couple prénom et nom doit être unique.");
+                return false;
+            }
+            return true;
+        }
+
         // Clé étrangère : l'élément choisi doit encore exister dans sa table.
         // L'interface fait la recherche dans la base et transmet le résultat.
         public static bool ValiderExistence(bool existe, string elementChoisi, Action<string> signalerErreur)

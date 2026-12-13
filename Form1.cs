@@ -1504,6 +1504,21 @@ namespace SGBDJOSEPH
 
             var employe = new Employe { prenom = "", nom = "" };
             CopierFicheDans(employe);
+
+            // Contrainte d'unicité uq_nom_complet : le couple (prénom, nom) ne doit pas déjà exister
+            using (var context = new PostgreSQLDbContext())
+            {
+                bool dejaPris = await context.Employes.AnyAsync(emp => emp.prenom == employe.prenom && emp.nom == employe.nom)
+                                || ValeurEnAttente<Employe>(emp => emp.prenom == employe.prenom && emp.nom == employe.nom, emp => false);
+
+                List<string> erreurs = new List<string>();
+                if (!Validation.ValiderNomCompletUnique(dejaPris, "Un employé", employe.prenom, employe.nom, message => erreurs.Add("- " + message)))
+                {
+                    AfficherErreurs("L'employé n'a pas été ajouté", erreurs);
+                    return;
+                }
+            }
+
             contexteModifications.Employes.Add(employe);
 
             ConfirmerAjout("L'employé " + employe.prenom + " " + employe.nom + " a été ajouté.");
@@ -1537,6 +1552,24 @@ namespace SGBDJOSEPH
                         AfficherErreurs("L'employé n'a pas été modifié", erreurs);
                         return;
                     }
+                }
+            }
+
+            // Contrainte d'unicité uq_nom_complet : aucun autre employé ne doit avoir ce prénom et ce nom
+            string prenom = rtbPrenom.Text.Trim();
+            string nom = rtbNom.Text.Trim();
+            using (var context = new PostgreSQLDbContext())
+            {
+                int idActuel = employeSelectionne.idEmploye;
+                bool dejaPris = await context.Employes.AnyAsync(emp => emp.prenom == prenom && emp.nom == nom && emp.idEmploye != idActuel)
+                                || ValeurEnAttente<Employe>(emp => emp.prenom == prenom && emp.nom == nom,
+                                                           emp => emp == employeSelectionne || (idActuel != 0 && emp.idEmploye == idActuel));
+
+                List<string> erreursNom = new List<string>();
+                if (!Validation.ValiderNomCompletUnique(dejaPris, "Un autre employé", prenom, nom, message => erreursNom.Add("- " + message)))
+                {
+                    AfficherErreurs("L'employé n'a pas été modifié", erreursNom);
+                    return;
                 }
             }
 
@@ -1755,7 +1788,7 @@ namespace SGBDJOSEPH
 
         // ----- Départements
 
-        private void AjouterDepartement()
+        private async void AjouterDepartement()
         {
             if (departementSelectionne != null)
             {
@@ -1773,6 +1806,19 @@ namespace SGBDJOSEPH
             if (AfficherErreurs("Le département n'a pas été ajouté", erreurs))
                 return;
 
+            // Contrainte d'unicité sur nom_departement
+            using (var context = new PostgreSQLDbContext())
+            {
+                bool nomPris = await context.Set<Departement>().AnyAsync(d => d.nomDepartement == nom)
+                               || ValeurEnAttente<Departement>(d => d.nomDepartement == nom, d => false);
+
+                if (!Validation.ValiderNomUnique(nomPris, "Un département", nom, message => erreurs.Add("- " + message)))
+                {
+                    AfficherErreurs("Le département n'a pas été ajouté", erreurs);
+                    return;
+                }
+            }
+
             contexteModifications.Set<Departement>().Add(new Departement { nomDepartement = nom });
 
             ConfirmerAjout("Le département " + nom + " a été ajouté.");
@@ -1789,7 +1835,7 @@ namespace SGBDJOSEPH
 
         // ----- Projets
 
-        private void AjouterProjet()
+        private async void AjouterProjet()
         {
             if (projetSelectionne != null)
             {
@@ -1812,6 +1858,19 @@ namespace SGBDJOSEPH
             if (AfficherErreurs("Le projet n'a pas été ajouté", erreurs))
                 return;
 
+            // Contrainte d'unicité projets_nom_projet_key : le nom ne doit pas déjà être utilisé
+            using (var context = new PostgreSQLDbContext())
+            {
+                bool nomPris = await context.Projets.AnyAsync(p => p.nomProjet == nom)
+                               || ValeurEnAttente<Projet>(p => p.nomProjet == nom, p => false);
+
+                if (!Validation.ValiderNomUnique(nomPris, "Un projet", nom, message => erreurs.Add("- " + message)))
+                {
+                    AfficherErreurs("Le projet n'a pas été ajouté", erreurs);
+                    return;
+                }
+            }
+
             contexteModifications.Projets.Add(new Projet
             {
                 nomProjet = nom,
@@ -1822,6 +1881,16 @@ namespace SGBDJOSEPH
             ConfirmerAjout("Le projet " + nom + " a été ajouté.");
             ViderFicheProjet();
             ChargerProjets();
+        }
+
+        // Contraintes d'unicité : un élément ajouté ou modifié, pas encore enregistré,
+        // a-t-il déjà cette valeur ? estLuiMeme exclut l'élément qu'on est en train de modifier.
+        private bool ValeurEnAttente<T>(Func<T, bool> memeValeur, Func<T, bool> estLuiMeme) where T : class
+        {
+            return contexteModifications.ChangeTracker.Entries<T>()
+                .Where(entree => entree.State == EntityState.Added || entree.State == EntityState.Modified)
+                .Select(entree => entree.Entity)
+                .Any(element => !estLuiMeme(element) && memeValeur(element));
         }
 
         private void ViderFicheProjet()
@@ -1836,7 +1905,7 @@ namespace SGBDJOSEPH
 
         // ----- Rôles
 
-        private void AjouterRole()
+        private async void AjouterRole()
         {
             if (roleSelectionne != null)
             {
@@ -1853,6 +1922,19 @@ namespace SGBDJOSEPH
 
             if (AfficherErreurs("Le rôle n'a pas été ajouté", erreurs))
                 return;
+
+            // Contrainte d'unicité sur nom_role
+            using (var context = new PostgreSQLDbContext())
+            {
+                bool nomPris = await context.Roles.AnyAsync(r => r.nomRole == nom)
+                               || ValeurEnAttente<Role>(r => r.nomRole == nom, r => false);
+
+                if (!Validation.ValiderNomUnique(nomPris, "Un rôle", nom, message => erreurs.Add("- " + message)))
+                {
+                    AfficherErreurs("Le rôle n'a pas été ajouté", erreurs);
+                    return;
+                }
+            }
 
             contexteModifications.Roles.Add(new Role { nomRole = nom });
 
@@ -2253,6 +2335,21 @@ namespace SGBDJOSEPH
             if (AfficherErreurs("Le département n'a pas été modifié", erreurs))
                 return;
 
+            // Contrainte d'unicité sur nom_departement : aucun autre département ne doit porter ce nom
+            using (var context = new PostgreSQLDbContext())
+            {
+                int idActuel = departementSelectionne.idDepartement;
+                bool nomPris = await context.Set<Departement>().AnyAsync(d => d.nomDepartement == nom && d.idDepartement != idActuel)
+                               || ValeurEnAttente<Departement>(d => d.nomDepartement == nom,
+                                                               d => d == departementSelectionne || (idActuel != 0 && d.idDepartement == idActuel));
+
+                if (!Validation.ValiderNomUnique(nomPris, "Un autre département", nom, message => erreurs.Add("- " + message)))
+                {
+                    AfficherErreurs("Le département n'a pas été modifié", erreurs);
+                    return;
+                }
+            }
+
             Departement? cible = departementSelectionne;
             if (!EstAjoutEnAttente(cible))
                 cible = await contexteModifications.Set<Departement>().FindAsync(departementSelectionne.idDepartement);
@@ -2313,6 +2410,21 @@ namespace SGBDJOSEPH
             if (AfficherErreurs("Le projet n'a pas été modifié", erreurs))
                 return;
 
+            // Contrainte d'unicité projets_nom_projet_key : aucun autre projet ne doit porter ce nom
+            using (var context = new PostgreSQLDbContext())
+            {
+                int idActuel = projetSelectionne.idProjet;
+                bool nomPris = await context.Projets.AnyAsync(p => p.nomProjet == nom && p.idProjet != idActuel)
+                               || ValeurEnAttente<Projet>(p => p.nomProjet == nom,
+                                                          p => p == projetSelectionne || (idActuel != 0 && p.idProjet == idActuel));
+
+                if (!Validation.ValiderNomUnique(nomPris, "Un autre projet", nom, message => erreurs.Add("- " + message)))
+                {
+                    AfficherErreurs("Le projet n'a pas été modifié", erreurs);
+                    return;
+                }
+            }
+
             Projet? cible = projetSelectionne;
             if (!EstAjoutEnAttente(cible))
                 cible = await contexteModifications.Projets.FindAsync(projetSelectionne.idProjet);
@@ -2357,6 +2469,21 @@ namespace SGBDJOSEPH
 
             if (AfficherErreurs("Le rôle n'a pas été modifié", erreurs))
                 return;
+
+            // Contrainte d'unicité sur nom_role : aucun autre rôle ne doit porter ce nom
+            using (var context = new PostgreSQLDbContext())
+            {
+                int idActuel = roleSelectionne.idRole;
+                bool nomPris = await context.Roles.AnyAsync(r => r.nomRole == nom && r.idRole != idActuel)
+                               || ValeurEnAttente<Role>(r => r.nomRole == nom,
+                                                        r => r == roleSelectionne || (idActuel != 0 && r.idRole == idActuel));
+
+                if (!Validation.ValiderNomUnique(nomPris, "Un autre rôle", nom, message => erreurs.Add("- " + message)))
+                {
+                    AfficherErreurs("Le rôle n'a pas été modifié", erreurs);
+                    return;
+                }
+            }
 
             Role? cible = roleSelectionne;
             if (!EstAjoutEnAttente(cible))
