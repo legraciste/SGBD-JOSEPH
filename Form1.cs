@@ -1,4 +1,4 @@
-/*
+/********************************************************************************
     Auteur : Joseph Legraciste Kamdem
     Projet : SGBD - Joseph
     Date de dernière mise à jour : 12 décembre 2026
@@ -9,7 +9,7 @@
     modifier et supprimer les employés, départements, projets, rôles et
     affectations, en respectant les contraintes de la base. Les changements
     sont envoyés à la base avec le bouton Enregistrer.
-*/
+*********************************************************************************/
 
 /*
     Choix de la programmation asynchrone (async / await)

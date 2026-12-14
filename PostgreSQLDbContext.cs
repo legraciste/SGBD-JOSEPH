@@ -12,13 +12,13 @@ public class PostgreSQLDbContext : DbContext
     public DbSet<Departement> Departements { get; set; }
 
 	public static string? MotDePassePostgres =>
-        Environment.GetEnvironmentVariable("BdPostgresSQLPostgres");
+        Environment.GetEnvironmentVariable("MotDePasseBD");
 
     public PostgreSQLDbContext() : base(UsePostgreSqlServerOptions()) { }
 
     protected static DbContextOptions UsePostgreSqlServerOptions()
     {
-        string chaineConnexion = "Host=localhost; Database=postgres; Username=postgres; Password=" + "admin";
+        string chaineConnexion = "Host=localhost; Database=postgres; Username=postgres; Password=" + MotDePassePostgres;
         return new DbContextOptionsBuilder().UseNpgsql(chaineConnexion).Options;
 
     }
